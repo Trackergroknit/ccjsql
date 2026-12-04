@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 120) rotate(35) scale(520 340)">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 480) rotate(-25) scale(460 300)">
+      <stop offset="0%" stop-color="#14b897" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentPill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b4c5ff"/>
+      <stop offset="100%" stop-color="#8da4ff"/>
+    </linearGradient>
+    <linearGradient id="chartBg" x1="680" y1="76" x2="1136" y2="554" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1017"/>
+      <stop offset="100%" stop-color="#07080c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- OLED Pitch-Black Canvas -->
+  <rect width="1200" height="630" fill="#000000"/>
+  <rect width="1200" height="630" fill="url(#glowLeft)"/>
+  <rect width="1200" height="630" fill="url(#glowRight)"/>
+
+  <!-- Main MA-Music Outer Island -->
+  <rect x="36" y="36" width="1128" height="558" rx="28" fill="#0a0a0a" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+
+  <!-- Brand Wordmark + v6.1.0 GA Pill -->
+  <g transform="translate(78, 78)">
+    <path d="M16.5 2.5C8.1 2.5 1.2 9.1 1.2 17.2C1.2 25.3 8.1 31.9 16.5 31.9C20.7 31.9 24.4 30.3 27.1 27.6L22.4 23.1C20.9 24.5 18.8 25.4 16.5 25.4C11.7 25.4 7.9 21.7 7.9 17.2C7.9 12.7 11.7 9.0 16.5 9.0C18.8 9.0 20.9 9.9 22.4 11.3L27.1 6.8C24.4 4.1 20.7 2.5 16.5 2.5Z" fill="#f3f5fa"/>
+    <rect x="30" y="5" width="6.4" height="24.5" rx="3.2" fill="#f3f5fa"/>
+    <rect x="38.8" y="11" width="4.4" height="12.5" rx="2.2" fill="#b4c5ff"/>
+    <text x="54" y="25" fill="#f3f5fa" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.03em">Candel</text>
+
+    <rect x="160" y="3" width="126" height="30" rx="15" fill="rgba(20,184,151,0.16)" stroke="rgba(20,184,151,0.45)" stroke-width="1.2"/>
+    <circle cx="176" cy="18" r="4.5" fill="#14b897"/>
+    <text x="188" y="23" fill="#5eead4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700">v6.1.0 GA</text>
+
+    <rect x="296" y="3" width="194" height="30" rx="15" fill="rgba(180,197,255,0.13)" stroke="rgba(180,197,255,0.34)" stroke-width="1.2"/>
+    <text x="312" y="23" fill="#b4c5ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600">100% Pure Rust · AGPL-3</text>
+  </g>
+
+  <!-- Left Headline & Subcopy -->
+  <text x="78" y="182" fill="#f3f5fa" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.035em">Institutional Charting,</text>
+  <text x="78" y="234" fill="#f3f5fa" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.035em">Quant, Macro RAG</text>
+  <text x="78" y="286" fill="#b4c5ff" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.035em">&amp; FIX 4.4 Terminal.</text>
+
+  <text x="78" y="334" fill="#9ca3b8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="500">WebGL2/WebGPU 120 FPS engine · Live Multi-Venue WS · L3 .clake &amp; VPIN</text>
+  <text x="78" y="360" fill="#9ca3b8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="500">3D SVI+SABR Vol · Almgren-Chriss SOR/TCA · 5-Agent Alpha + HMM/BOCPD</text>
+  <text x="78" y="386" fill="#9ca3b8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="500">Sovereign NSS + Temporal RAG · FIDO2 Prop CRO · CLI, stdio MCP &amp; Docker</text>
+
+  <!-- 1-Command Install Terminal Box -->
+  <rect x="78" y="420" width="556" height="58" rx="14" fill="#111319" stroke="rgba(180,197,255,0.28)" stroke-width="1.2"/>
+  <text x="98" y="455" fill="#5eead4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15.5" font-weight="600">$</text>
+  <text x="118" y="455" fill="#f3f5fa" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15.5" font-weight="500">curl -fsSL https://candel.app/install.sh | sh</text>
+
+  <!-- Bottom Endpoint Pills -->
+  <g transform="translate(78, 504)">
+    <rect x="0" y="0" width="164" height="38" rx="19" fill="url(#accentPill)"/>
+    <text x="24" y="24" fill="#071028" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700">candel.app/app</text>
+
+    <rect x="176" y="0" width="176" height="38" rx="19" fill="#141720" stroke="rgba(255,255,255,0.14)"/>
+    <text x="200" y="24" fill="#f3f5fa" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600">candel.app/docs</text>
+
+    <rect x="364" y="0" width="190" height="38" rx="19" fill="#141720" stroke="rgba(255,255,255,0.14)"/>
+    <text x="386" y="24" fill="#5eead4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600">candel.app/mobile</text>
+  </g>
+
+  <!-- Right Interactive Terminal Preview Island -->
+  <g transform="translate(672, 74)">
+    <rect x="0" y="0" width="454" height="482" rx="20" fill="url(#chartBg)" stroke="rgba(255,255,255,0.11)" stroke-width="1.2"/>
+
+    <!-- Window Header -->
+    <circle cx="24" cy="24" r="5" fill="#ef4444" fill-opacity="0.75"/>
+    <circle cx="40" cy="24" r="5" fill="#f59e0b" fill-opacity="0.75"/>
+    <circle cx="56" cy="24" r="5" fill="#14b897" fill-opacity="0.75"/>
+    <text x="78" y="28" fill="#e5e9f5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700">BTCUSDT · 15m · WebGL2</text>
+    <text x="320" y="28" fill="#14b897" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700">● BINANCE WS LIVE</text>
+    <line x1="0" y1="46" x2="454" y2="46" stroke="rgba(255,255,255,0.08)"/>
+
+    <!-- Grid Lines -->
+    <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+      <line x1="16" y1="96" x2="438" y2="96"/>
+      <line x1="16" y1="152" x2="438" y2="152"/>
+      <line x1="16" y1="208" x2="438" y2="208"/>
+      <line x1="16" y1="264" x2="438" y2="264"/>
+    </g>
+
+    <!-- AI Liquidity Zone -->
+    <rect x="24" y="196" width="356" height="44" rx="4" fill="rgba(180,197,255,0.09)" stroke="rgba(180,197,255,0.34)" stroke-dasharray="4 4"/>
+    <text x="34" y="213" fill="#b4c5ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600">AI DEMAND · VPIN 0.24 · GEX +Γ</text>
+
+    <!-- Candlesticks -->
+    <g stroke-width="2">
+      <!-- Bar 1 -->
+      <line x1="48" y1="226" x2="48" y2="276" stroke="#f43f5e"/>
+      <rect x="41" y="238" width="14" height="26" rx="2" fill="#f43f5e"/>
+      <!-- Bar 2 -->
+      <line x1="82" y1="210" x2="82" y2="264" stroke="#14b897"/>
+      <rect x="75" y="220" width="14" height="34" rx="2" fill="#14b897"/>
+      <!-- Bar 3 -->
+      <line x1="116" y1="188" x2="116" y2="236" stroke="#14b897"/>
+      <rect x="109" y="196" width="14" height="28" rx="2" fill="#14b897"/>
+      <!-- Bar 4 -->
+      <line x1="150" y1="194" x2="150" y2="238" stroke="#f43f5e"/>
+      <rect x="143" y="202" width="14" height="22" rx="2" fill="#f43f5e"/>
+      <!-- Bar 5 -->
+      <line x1="184" y1="162" x2="184" y2="216" stroke="#14b897"/>
+      <rect x="177" y="170" width="14" height="36" rx="2" fill="#14b897"/>
+      <!-- Bar 6 -->
+      <line x1="218" y1="142" x2="218" y2="190" stroke="#14b897"/>
+      <rect x="211" y="150" width="14" height="28" rx="2" fill="#14b897"/>
+      <!-- Bar 7 -->
+      <line x1="252" y1="148" x2="252" y2="186" stroke="#f43f5e"/>
+      <rect x="245" y="154" width="14" height="20" rx="2" fill="#f43f5e"/>
+      <!-- Bar 8 -->
+      <line x1="286" y1="112" x2="286" y2="168" stroke="#14b897"/>
+      <rect x="279" y="122" width="14" height="36" rx="2" fill="#14b897"/>
+      <!-- Bar 9 -->
+      <line x1="320" y1="92" x2="320" y2="140" stroke="#14b897"/>
+      <rect x="313" y="102" width="14" height="26" rx="2" fill="#14b897"/>
+      <!-- Bar 10 -->
+      <line x1="354" y1="76" x2="354" y2="124" stroke="#14b897"/>
+      <rect x="347" y="84" width="14" height="28" rx="2" fill="#14b897"/>
+    </g>
+
+    <!-- EMA Smooth Ribbon -->
+    <path d="M48 252 C 116 226, 184 196, 252 164 C 296 142, 326 116, 354 96" stroke="#b4c5ff" stroke-width="2.4" fill="none"/>
+
+    <!-- Right-Edge VPVR Volume Profile -->
+    <g fill="#14b897" fill-opacity="0.24">
+      <rect x="410" y="84" width="28" height="10" rx="2"/>
+      <rect x="396" y="100" width="42" height="10" rx="2"/>
+      <rect x="382" y="116" width="56" height="10" rx="2"/>
+      <rect x="368" y="132" width="70" height="10" rx="2" fill="#f59e0b" fill-opacity="0.48"/>
+      <rect x="386" y="148" width="52" height="10" rx="2"/>
+      <rect x="402" y="164" width="36" height="10" rx="2"/>
+      <rect x="376" y="180" width="62" height="10" rx="2"/>
+      <rect x="392" y="196" width="46" height="10" rx="2"/>
+    </g>
+
+    <!-- Telemetry Sub-Deck Cards inside Preview -->
+    <rect x="18" y="302" width="204" height="74" rx="12" fill="#12151e" stroke="rgba(255,255,255,0.08)"/>
+    <text x="32" y="324" fill="#8f96a8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">NSS 2s10s · TEMPORAL RAG</text>
+    <text x="32" y="346" fill="#f3f5fa" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">+18.4 bps · 0 Leak</text>
+    <text x="32" y="364" fill="#5eead4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">&lt;= bar.ts_ns · EDGAR + On-Chain</text>
+
+    <rect x="232" y="302" width="204" height="74" rx="12" fill="#12151e" stroke="rgba(255,255,255,0.08)"/>
+    <text x="246" y="324" fill="#8f96a8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">FIX 4.4 · FIDO2 · PROP CRO</text>
+    <text x="246" y="346" fill="#f3f5fa" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">35=D→8 · Cross @ Mid</text>
+    <text x="246" y="364" fill="#b4c5ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">99% CVaR 1.82% · QUIC mTLS</text>
+
+    <rect x="18" y="388" width="418" height="76" rx="12" fill="#12151e" stroke="rgba(180,197,255,0.22)"/>
+    <text x="32" y="410" fill="#b4c5ff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">CLI + CLAUDE / CURSOR STDIO MCP + DOCKER STACK</text>
+    <text x="32" y="432" fill="#f3f5fa" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5">candel mcp · candel backtest · candel alpha · candel fix</text>
+    <text x="32" y="451" fill="#5eead4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5">docker compose up -d · brew · winget · XChaCha20-Poly1305</text>
+  </g>
+</svg>

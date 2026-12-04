@@ -1,0 +1,15 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "candel-alpha"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Phase 10 (v4.0): 5-Agent Autonomous Alpha Discovery Lab, Barra Factor Risk Model, and Pure-Rust HMM/BOCPD/Tensor Regime Inference."
+
+[dependencies]
+candel-core = { path = "../candel-core" }
+serde.workspace = true
+serde_json.workspace = true

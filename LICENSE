@@ -1,0 +1,46 @@
+                    GNU AFFERO GENERAL PUBLIC LICENSE
+                       Version 3, 19 November 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU Affero General Public License is a free, copyleft license for
+software and other kinds of works, specifically designed to ensure
+cooperation with the community in the case of network server software.
+
+  This program ("Candel") is copyright (C) 2026 MahanYTT.
+
+  This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version, subject to the Section 7(b) additional
+attribution preservation requirement stated below and in the NOTICE file.
+
+  This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+  You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+  ADDITIONAL TERMS PURSUANT TO SECTION 7(b) OF THE GNU AGPL-3.0:
+  In accordance with Section 7(b) of the GNU Affero General Public License
+version 3, all copies, modified versions, and network-accessible deployments
+of Candel must preserve reasonable legal notices and author attributions
+("Candel — Copyright (C) 2026 MahanYTT", and the NOTICE file) in source
+distributions, documentation, and the application's About / legal notice
+interface.
+
+  TRADEMARK NOTICE (SECTION 7(e)):
+  This license does not grant permission to use the trade names, trademarks,
+service marks, or product names of the Licensor ("Candel", "candel.app",
+and associated logos), except as required for reasonable and customary use
+in describing the origin of the Work and reproducing the content of the
+NOTICE file.
+
+  Full text of the GNU Affero General Public License v3.0:
+  https://www.gnu.org/licenses/agpl-3.0.txt

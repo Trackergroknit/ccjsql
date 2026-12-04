@@ -1,0 +1,36 @@
+# Candel v6.0.0 GA — Caddy Auto-TLS & HTTP/3 Reverse Proxy Configuration
+#
+# Exposes:
+#   - Blinded XChaCha20-Poly1305 E2EE CRDT Sync Relay  (/api/v1/sync/push, /api/v1/sync/pull)
+#   - Distributed rayon / wgpu Quant Cluster Worker    (/api/v1/cluster/*)
+#   - Installable 1-Tap Emergency Kill-Switch PWA      (/mobile/)
+#   - Live WebSocket Multiplex & MCP JSON-RPC Endpoint (/api/v1/ws, /mcp)
+#
+# Usage with Docker Compose:
+#   CANDEL_DOMAIN=relay.yourdomain.com CANDEL_ACME_EMAIL=ops@yourdomain.com \
+#     docker compose --profile caddy up -d
+#
+# Usage on Bare-Metal / Raspberry Pi 5 systemd:
+#   Set CANDEL_UPSTREAM=127.0.0.1:8787 in /etc/default/caddy or edit reverse_proxy below.
+
+{
+	email {$CANDEL_ACME_EMAIL:admin@example.com}
+}
+
+{$CANDEL_DOMAIN:localhost} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy {$CANDEL_UPSTREAM:candel-daemon:8787} {
+		health_uri /health
+		health_interval 15s
+		health_timeout 5s
+	}
+}

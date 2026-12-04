@@ -1,0 +1,45 @@
+[package]
+name = "candel-desktop"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Native desktop charting, L2 orderflow, accounts, E2EE CRDT sync & AI trading terminal for Candel (candel.app)."
+
+[dependencies]
+axum.workspace = true
+base64.workspace = true
+candel-ai = { path = "../../crates/candel-ai" }
+candel-auth = { path = "../../crates/candel-auth" }
+candel-backtest = { path = "../../crates/candel-backtest" }
+candel-broker = { path = "../../crates/candel-broker" }
+candel-compute = { path = "../../crates/candel-compute" }
+candel-core = { path = "../../crates/candel-core" }
+candel-feed = { path = "../../crates/candel-feed" }
+candel-intel = { path = "../../crates/candel-intel" }
+candel-orderflow = { path = "../../crates/candel-orderflow" }
+candel-script = { path = "../../crates/candel-script" }
+candel-store = { path = "../../crates/candel-store" }
+candel-sync = { path = "../../crates/candel-sync" }
+candel-lake = { path = "../../crates/candel-lake" }
+candel-options = { path = "../../crates/candel-options" }
+candel-exec = { path = "../../crates/candel-exec" }
+candel-alpha = { path = "../../crates/candel-alpha" }
+candel-macro = { path = "../../crates/candel-macro" }
+candel-fix = { path = "../../crates/candel-fix" }
+candel-stream = { path = "../../crates/candel-stream" }
+candel-wasm = { path = "../../crates/candel-wasm" }
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tao.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+webbrowser.workspace = true
+wry.workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

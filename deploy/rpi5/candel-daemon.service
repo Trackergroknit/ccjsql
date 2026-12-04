@@ -1,0 +1,27 @@
+[Unit]
+Description=Candel Ultra-Lean Trading Backend Daemon (candel.app)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=candel
+Group=candel
+ExecStart=/usr/local/bin/candel-daemon
+Restart=on-failure
+RestartSec=3
+Environment=CANDEL_PORT=8787
+Environment=RUST_LOG=candel_daemon=info
+
+# Hard Raspberry Pi 5 resource guardrails so other services never starve
+MemoryMax=256M
+MemoryHigh=180M
+CPUQuota=40%
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

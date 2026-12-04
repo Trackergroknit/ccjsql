@@ -1,0 +1,6 @@
+# Drop into /etc/caddy/Caddyfile on your Raspberry Pi 5
+# Automatic Let's Encrypt HTTPS + WebSocket support for api.candel.app
+api.candel.app {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8787
+}

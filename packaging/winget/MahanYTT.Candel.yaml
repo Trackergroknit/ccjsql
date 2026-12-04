@@ -1,0 +1,49 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Created for Windows Package Manager (winget) — Candel v6.1.0 GA
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.6.0.schema.json
+
+PackageIdentifier: MahanYTT.Candel
+PackageVersion: 6.1.0
+PackageLocale: en-US
+Publisher: MahanYTT
+PublisherUrl: https://github.com/MahanYTT
+PublisherSupportUrl: https://github.com/MahanYTT/candel/issues
+Author: MahanYTT
+PackageName: Candel
+PackageUrl: https://candel.app
+License: AGPL-3.0-or-later
+LicenseUrl: https://github.com/MahanYTT/candel/blob/main/LICENSE
+Copyright: Copyright (C) 2026 MahanYTT
+ShortDescription: Native Rust & WebGPU charting, L3 MBO quant, Macro Temporal RAG, FIX 4.4 & AI trading terminal
+Description: >-
+  Candel v6.1.0 GA is a ~5 MB native Rust charting, L2/L3 orderflow, 3D SVI+SABR Options Volatility,
+  Almgren-Chriss Multi-Venue SOR & TCA, 5-Agent Autonomous Alpha Lab + 3-State HMM/BOCPD, Sovereign
+  NSS Yield Curves & Zero-Lookahead Temporal RAG, FIX 4.4 Wire Gateway + FIDO2 Enclave + Prop CRO
+  Internal Crossing, E2EE XChaCha20-Poly1305 CRDT Sync, and AI Copilot trading workstation.
+Moniker: candel
+Tags:
+  - trading
+  - charting
+  - quant
+  - finance
+  - rust
+  - options
+  - fix
+  - backtesting
+  - mcp
+ReleaseNotesUrl: https://github.com/MahanYTT/candel/releases/tag/v6.1.0
+Documentations:
+  - DocumentLabel: Candel Docs & Quant SDK
+    DocumentUrl: https://candel.app/docs/
+InstallerType: inno
+Scope: user
+InstallerSwitches:
+  Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+  SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-Setup-windows-x86_64.exe
+    # Populated automatically from https://github.com/MahanYTT/candel/releases/download/v6.1.0/SHA256SUMS.txt on release
+    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+ManifestType: singleton
+ManifestVersion: 1.6.0

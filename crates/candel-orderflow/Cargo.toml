@@ -1,0 +1,19 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "candel-orderflow"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "L2 orderbook reconstruction, DOM execution ladder, BidxAsk Footprint clusters, CME TPO Market Profile, and historical liquidity heatmaps for Candel."
+
+[dependencies]
+candel-core = { path = "../candel-core" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+reqwest.workspace = true

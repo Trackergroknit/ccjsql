@@ -1,0 +1,15 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "candel-options"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Phase 8 (v3.5): Arbitrage-Free 3D SVI & SABR Volatility Surface, BSM & Barone-Adesi-Whaley American Pricing, 1st-3rd Order Greeks (Vanna/Charm/Vomma/Speed), and Multi-Leg Payoff Desk."
+
+[dependencies]
+candel-core = { path = "../candel-core" }
+serde.workspace = true
+serde_json.workspace = true

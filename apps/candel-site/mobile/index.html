@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Candel Mobile Companion v6.1.0 — Live PnL, Prop CRO Telemetry &amp; FIDO2 Kill-Switch</title>
+  <meta property="og:title" content="Candel Mobile Companion v6.1.0 — 1-Tap FIDO2 Kill-Switch PWA" />
+  <meta property="og:description" content="Installable OLED Mobile Companion for Candel v6.1.0: 100% live multi-venue WebSocket pulse, Prop CRO equity telemetry, E2EE CRDT pairing &amp; 1-Tap Flatten-All Kill-Switch." />
+  <meta property="og:url" content="https://candel.app/mobile/" />
+  <meta property="og:image" content="https://candel.app/og-card.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg-outer: #000000;
+      --bg-island: #0a0a0a;
+      --bg-surface: #121318;
+      --bg-elevated: #191b22;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(180, 197, 255, 0.28);
+      --text: #f3f5fa;
+      --muted: #8f96a8;
+      --accent: #b4c5ff;
+      --accent-ink: #071028;
+      --bull: #14b897;
+      --bear: #f43f5e;
+      --amber: #f59e0b;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-outer);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 24px;
+    }
+
+    .island {
+      background: var(--bg-island);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, rgba(180, 197, 255, 0.24), rgba(20, 184, 151, 0.2));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(20, 184, 151, 0.14);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 151, 0.32);
+      font-family: var(--font-mono);
+    }
+
+    .status-pill.locked {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .bull { color: var(--bull); }
+    .bear { color: var(--bear); }
+    .accent { color: var(--accent); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cdd5e8;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .sym-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sym-chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .chart-wrap {
+      margin-top: 10px;
+      background: #06070a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .quote-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .quote-price {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .quote-chg {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    canvas {
+      width: 100%;
+      height: 136px;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    canvas.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* EMERGENCY KILL SWITCH ISLAND */
+    .kill-island {
+      background: linear-gradient(165deg, rgba(48, 10, 18, 0.92), rgba(14, 10, 12, 0.98));
+      border: 1px solid rgba(244, 63, 94, 0.42);
+    }
+
+    .kill-desc {
+      font-size: 12px;
+      color: #fecdd3;
+      line-height: 1.45;
+      margin-bottom: 11px;
+    }
+
+    .kill-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 180, 192, 0.45);
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.32);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .kill-btn:active {
+      transform: scale(0.985);
+    }
+
+    .disarm-btn {
+      margin-top: 8px;
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: rgba(180, 197, 255, 0.12);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    .item-sym {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .item-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .pair-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    input {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .pill-btn {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .meta-foot {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      text-align: center;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-shell">
+    <header class="island topbar">
+      <div class="brand">
+        <div class="brand-mark">C6</div>
+        <div>
+          <div class="brand-title">Candel Companion</div>
+          <div class="brand-sub" id="nodeBadge">v6.1.0 • XChaCha20-Poly1305 • FIDO2</div>
+        </div>
+      </div>
+      <div class="status-pill" id="riskStatusPill">
+        <span class="dot"></span>
+        <span id="riskStatusText">ARMED • LIVE</span>
+      </div>
+    </header>
+
+    <section class="island">
+      <div class="section-head">
+        <span class="section-title">Desk Equity &amp; Prop CRO Telemetry</span>
+        <span class="brand-sub" id="syncClockLabel">Lamport L1</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Net Account Equity</div>
+          <div class="kpi-val" id="kpiEquity">$100,000.00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Open Unrealized PnL</div>
+          <div class="kpi-val bull" id="kpiUpnl">+$0.00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Session Realized PnL</div>
+          <div class="kpi-val" id="kpiRpnl">$0.00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Open Positions / Alerts</div>
+          <div class="kpi-val accent" id="kpiCounts">0 Pos • 0 Alerts</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="island kill-island">
+      <div class="section-head">
+        <span class="section-title" style="color:#fda4af;">FIDO2 Hardware Kill-Switch</span>
+        <span class="brand-sub" id="killStateTag" style="color:#fecdd3;">READY</span>
+      </div>
+      <p class="kill-desc" id="killDesc">
+        Cancels all working FIX 4.4 &amp; SOR child orders, market-flattens every open position across paired Candel v6.1.0 nodes &amp; prop pods, and engages a pre-trade RiskEngine lockout.
+      </p>
+      <button class="kill-btn" id="killSwitchBtn" type="button">
+        ⚡ FLATTEN ALL POSITIONS &amp; LOCK DESK
+      </button>
+      <button class="disarm-btn" id="disarmBtn" type="button">
+        Unlock Pre-Trade Risk Guardrails (FIDO2)
+      </button>
+    </section>
+
+    <section class="island">
+      <div class="section-head">
+        <span class="section-title">Live Pulse Monitor (15m)</span>
+        <span class="brand-sub" id="feedSourceLabel">Connecting…</span>
+      </div>
+      <div class="chip-row" id="symChips">
+        <button class="sym-chip active" data-sym="BTCUSDT">BTCUSDT</button>
+        <button class="sym-chip" data-sym="ETHUSDT">ETHUSDT</button>
+        <button class="sym-chip" data-sym="SOLUSDT">SOLUSDT</button>
+        <button class="sym-chip" data-sym="NVDA">NVDA</button>
+        <button class="sym-chip" data-sym="SP500">SP500</button>
+        <button class="sym-chip" data-sym="GOLD">GOLD</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="quote-row">
+          <div class="quote-price" id="livePrice">—</div>
+          <div class="quote-chg bull" id="liveChg">LIVE</div>
+        </div>
+        <canvas id="miniCanvas" width="400" height="136"></canvas>
+      </div>
+    </section>
+
+    <section class="island">
+      <div class="section-head">
+        <span class="section-title">Open Positions &amp; Active Alerts</span>
+        <button class="sym-chip" id="refreshBtn" type="button">Sync Now</button>
+      </div>
+      <div class="list-stack" id="positionsList"></div>
+    </section>
+
+    <section class="island">
+      <div class="section-head">
+        <span class="section-title">E2EE Relay &amp; Desktop Pairing</span>
+        <span class="brand-sub" id="channelBadge">ch_unpaired</span>
+      </div>
+      <div class="pair-form">
+        <div class="input-row">
+          <input id="nodeUrlInput" type="text" placeholder="Desktop / Daemon URL (auto-detected)" />
+        </div>
+        <div class="input-row">
+          <input id="syncPassInput" type="password" placeholder="E2EE Sync Passphrase (XChaCha20)" />
+          <button class="pill-btn" id="pairBtn" type="button">Pair Node</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="meta-foot">
+      Candel v6.1.0 GA • AGPL-3.0 • E2EE CRDT, Temporal RAG &amp; FIX 4.4 Companion
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const originIsLocalNode = location.protocol.startsWith("http") &&
+        (location.pathname.startsWith("/mobile") || location.hostname === "127.0.0.1" || location.hostname === "localhost");
+      const defaultNode = localStorage.getItem("candel_mobile_node") || (originIsLocalNode ? location.origin : "");
+      const nodeUrlInput = document.getElementById("nodeUrlInput");
+      const syncPassInput = document.getElementById("syncPassInput");
+      nodeUrlInput.value = defaultNode;
+      syncPassInput.value = localStorage.getItem("candel_mobile_pass") || "";
+
+      const MOBILE_SYMS = {
+        BTCUSDT: { kind: "binance", binanceSym: "BTCUSDT", hlCoin: "BTC", hlDex: null, dec: 2, prefix: "$" },
+        ETHUSDT: { kind: "binance", binanceSym: "ETHUSDT", hlCoin: "ETH", hlDex: null, dec: 2, prefix: "$" },
+        SOLUSDT: { kind: "binance", binanceSym: "SOLUSDT", hlCoin: "SOL", hlDex: null, dec: 2, prefix: "$" },
+        NVDA:    { kind: "hl_xyz",  hlCoin: "xyz:NVDA",  hlDex: "xyz", dec: 2, prefix: "$" },
+        SP500:   { kind: "hl_xyz",  hlCoin: "xyz:SP500", hlDex: "xyz", dec: 1, prefix: ""  },
+        GOLD:    { kind: "gold",    hlCoin: "xyz:GOLD",  hlDex: "xyz", binanceSym: "PAXGUSDT", dec: 2, prefix: "$" },
+      };
+
+      const TF_MS = 15 * 60 * 1000;
+      const miniCanvas = document.getElementById("miniCanvas");
+      const feedLabel = document.getElementById("feedSourceLabel");
+      const livePriceEl = document.getElementById("livePrice");
+      const liveChgEl = document.getElementById("liveChg");
+
+      let activeSym = "BTCUSDT";
+      let series = [];
+      let chgPct = null;
+      let prevDayPx = null;
+      let ws = null;
+      let pollTimer = null;
+      let lastWsTickAt = 0;
+      let reqSeq = 0;
+      let lockedState = false;
+      let loadErrMsg = "";
+
+      // Non-inverted touch & mouse drag-pan viewport state for #miniCanvas
+      const view = {
+        barSpacing: 9,
+        spacingInit: false,
+        rightOffsetBars: 1.5,
+        mouseDrag: null, // { startX, rightOffset }
+        touchDrag: null, // { startX, startY, rightOffset, lockAxis }
+        pinch: null,     // { dist, midX, spacing, rightOffset }
+      };
+
+      function fmtPrice(v, sym) {
+        if (!Number.isFinite(v)) return "—";
+        const cfg = MOBILE_SYMS[sym || activeSym] || MOBILE_SYMS.BTCUSDT;
+        return cfg.prefix + v.toLocaleString("en-US", {
+          minimumFractionDigits: cfg.dec,
+          maximumFractionDigits: cfg.dec,
+        });
+      }
+
+      function defaultSpacing(w) {
+        return Math.max(5.5, Math.min(13, (w - 14) / 38));
+      }
+
+      function clampSpacing(sp) {
+        return Math.max(3.5, Math.min(28, sp));
+      }
+
+      function clampOffset(offset, w, n, spacing) {
+        if (!n) return 1.5;
+        const lastIdx = n - 1;
+        const maxOff = Math.max(4, (w - 40) / spacing);
+        const minOff = Math.min(0, -(lastIdx - Math.max(3, 40 / spacing)));
+        return Math.max(minOff, Math.min(maxOff, offset));
+      }
+
+      async function fetchJson(url, init, timeoutMs = 6000) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const r = await fetch(url, { ...init, signal: ctrl.signal });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return await r.json();
+        } finally {
+          clearTimeout(t);
+        }
+      }
+
+      async function fetchBinance60(bSym) {
+        const [rows, t24] = await Promise.all([
+          fetchJson(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(bSym)}&interval=15m&limit=60`),
+          fetchJson(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${encodeURIComponent(bSym)}`).catch(() => null),
+        ]);
+        if (!Array.isArray(rows) || !rows.length) throw new Error("Empty Binance klines");
+        const bars = rows
+          .map((r) => ({
+            t: Number(r[0]),
+            o: parseFloat(r[1]),
+            h: parseFloat(r[2]),
+            l: parseFloat(r[3]),
+            c: parseFloat(r[4]),
+          }))
+          .filter((b) => Number.isFinite(b.c) && Number.isFinite(b.o));
+        if (!bars.length) throw new Error("No valid Binance bars");
+        const lastC = bars[bars.length - 1].c;
+        let pct = t24 ? parseFloat(t24.priceChangePercent) : NaN;
+        let prev = t24 ? parseFloat(t24.prevClosePrice || t24.openPrice) : NaN;
+        if (!Number.isFinite(pct)) {
+          prev = bars[0].o;
+          pct = prev > 0 ? ((lastC - prev) / prev) * 100 : 0;
+        }
+        if (!Number.isFinite(prev) || prev <= 0) {
+          prev = lastC / (1 + pct / 100);
+        }
+        return { bars, chgPct: pct, prevDayPx: prev, mode: "binance", target: bSym, label: "Binance WS • Live" };
+      }
+
+      async function fetchHyperliquid60(hlCoin, hlDex) {
+        const now = Date.now();
+        const candleReq = fetchJson("https://api.hyperliquid.xyz/info", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "candleSnapshot",
+            req: {
+              coin: hlCoin,
+              interval: "15m",
+              startTime: now - TF_MS * 90,
+              endTime: now + 60_000,
+            },
+          }),
+        });
+        const metaBody = hlDex ? { type: "metaAndAssetCtxs", dex: hlDex } : { type: "metaAndAssetCtxs" };
+        const metaReq = fetchJson("https://api.hyperliquid.xyz/info", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(metaBody),
+        }).catch(() => null);
+
+        const [rows, metaArr] = await Promise.all([candleReq, metaReq]);
+        if (!Array.isArray(rows) || !rows.length) throw new Error("Empty Hyperliquid snapshot");
+        const bars = rows
+          .map((r) => ({
+            t: Number(r.t),
+            o: parseFloat(r.o),
+            h: parseFloat(r.h),
+            l: parseFloat(r.l),
+            c: parseFloat(r.c),
+          }))
+          .filter((b) => Number.isFinite(b.c) && Number.isFinite(b.o))
+          .sort((a, b) => a.t - b.t)
+          .slice(-60);
+        if (!bars.length) throw new Error("No valid Hyperliquid bars");
+
+        const lastC = bars[bars.length - 1].c;
+        let prev = NaN;
+        let pct = NaN;
+        if (Array.isArray(metaArr) && metaArr.length >= 2 && metaArr[0]?.universe) {
+          const idx = metaArr[0].universe.findIndex((u) => u && u.name === hlCoin);
+          const ctxObj = idx >= 0 && metaArr[1] ? metaArr[1][idx] : null;
+          if (ctxObj) {
+            const mark = parseFloat(ctxObj.markPx);
+            const p0 = parseFloat(ctxObj.prevDayPx);
+            if (Number.isFinite(p0) && p0 > 0) {
+              prev = p0;
+              pct = (((Number.isFinite(mark) && mark > 0 ? mark : lastC) - p0) / p0) * 100;
+            }
+          }
+        }
+        if (!Number.isFinite(pct)) {
+          prev = bars[0].o;
+          pct = prev > 0 ? ((lastC - prev) / prev) * 100 : 0;
+        }
+        return { bars, chgPct: pct, prevDayPx: prev, mode: "hyperliquid", target: hlCoin, label: "Hyperliquid L1 • Live" };
+      }
+
+      function updateQuoteHeader() {
+        if (!series.length) {
+          livePriceEl.textContent = "—";
+          liveChgEl.textContent = "LIVE";
+          liveChgEl.className = "quote-chg bull";
+          return;
+        }
+        const last = series[series.length - 1].c;
+        livePriceEl.textContent = fmtPrice(last, activeSym);
+        if (Number.isFinite(chgPct)) {
+          liveChgEl.textContent = (chgPct >= 0 ? "+" : "") + chgPct.toFixed(2) + "%";
+          liveChgEl.className = "quote-chg " + (chgPct >= 0 ? "bull" : "bear");
+        }
+      }
+
+      function renderMiniChart() {
+        const ctx = miniCanvas.getContext("2d");
+        const dpr = window.devicePixelRatio || 1;
+        const rect = miniCanvas.getBoundingClientRect();
+        const w = Math.max(260, rect.width);
+        const h = 136;
+        miniCanvas.width = Math.round(w * dpr);
+        miniCanvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        if (!view.spacingInit) {
+          view.barSpacing = defaultSpacing(w);
+          view.spacingInit = true;
+        }
+
+        if (!series.length) {
+          ctx.fillStyle = "#8f96a8";
+          ctx.font = '11px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.fillText(loadErrMsg || `Loading live ${activeSym} 15m…`, w / 2, h / 2);
+          ctx.textAlign = "start";
+          return;
+        }
+
+        const n = series.length;
+        const lastIdx = n - 1;
+        view.rightOffsetBars = clampOffset(view.rightOffsetBars, w, n, view.barSpacing);
+        const rightAnchorX = w - view.rightOffsetBars * view.barSpacing;
+        const barToX = (i) => rightAnchorX - (lastIdx - i) * view.barSpacing;
+
+        let visStart = lastIdx;
+        let visEnd = 0;
+        for (let i = 0; i < n; i++) {
+          const x = barToX(i);
+          if (x >= -view.barSpacing && x <= w + view.barSpacing) {
+            if (i < visStart) visStart = i;
+            if (i > visEnd) visEnd = i;
+          }
+        }
+        if (visStart > visEnd) {
+          visStart = Math.max(0, n - 30);
+          visEnd = lastIdx;
+        }
+
+        let minP = Infinity;
+        let maxP = -Infinity;
+        for (let i = visStart; i <= visEnd; i++) {
+          const b = series[i];
+          if (b.l < minP) minP = b.l;
+          if (b.h > maxP) maxP = b.h;
+        }
+        const span = Math.max(1e-6, maxP - minP);
+        const padY = 12;
+        const plotH = h - 16;
+        const yOf = (val) => padY + (1 - (val - minP) / span) * (plotH - padY * 2);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.05)";
+        ctx.lineWidth = 1;
+        for (let g = 1; g <= 3; g++) {
+          const gy = (plotH / 4) * g;
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        const bodyW = Math.max(2, view.barSpacing * 0.62);
+        for (let i = visStart; i <= visEnd; i++) {
+          const b = series[i];
+          const cx = barToX(i);
+          const bull = b.c >= b.o;
+          ctx.strokeStyle = bull ? "#14b897" : "#f43f5e";
+          ctx.fillStyle = bull ? "#14b897" : "#f43f5e";
+          ctx.beginPath();
+          ctx.moveTo(cx, yOf(b.h));
+          ctx.lineTo(cx, yOf(b.l));
+          ctx.stroke();
+          const top = yOf(Math.max(b.o, b.c));
+          const bot = yOf(Math.min(b.o, b.c));
+          ctx.fillRect(cx - bodyW / 2, top, bodyW, Math.max(1.5, bot - top));
+        }
+
+        // Subtle live last-price dashed line
+        const lastBar = series[lastIdx];
+        const ly = Math.max(4, Math.min(plotH - 4, yOf(lastBar.c)));
+        ctx.strokeStyle = lastBar.c >= lastBar.o ? "rgba(20,184,151,0.42)" : "rgba(244,63,94,0.42)";
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(0, ly);
+        ctx.lineTo(w, ly);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Time stamps footer inside miniCanvas
+        ctx.fillStyle = "#6e7688";
+        ctx.font = '9.5px "JetBrains Mono", monospace';
+        const tLeft = series[visStart]?.t;
+        const tRight = series[visEnd]?.t;
+        const fmtHm = (ts) => {
+          if (!ts) return "";
+          const d = new Date(ts);
+          return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+        };
+        if (tLeft) ctx.fillText(fmtHm(tLeft), 4, h - 3);
+        if (tRight) {
+          ctx.textAlign = "right";
+          ctx.fillText(fmtHm(tRight) + " · swipe to pan", w - 4, h - 3);
+          ctx.textAlign = "start";
+        }
+      }
+
+      function stopStream() {
+        if (ws) {
+          try {
+            ws.onopen = null;
+            ws.onmessage = null;
+            ws.onerror = null;
+            ws.close();
+          } catch (_) {}
+          ws = null;
+        }
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      }
+
+      function applyTick(px, tickTs = Date.now()) {
+        if (!Number.isFinite(px) || px <= 0 || !series.length) return;
+        const bucket = Math.floor(tickTs / TF_MS) * TF_MS;
+        const cur = series[series.length - 1];
+        if (cur.t && bucket > cur.t) {
+          series.push({ t: bucket, o: px, h: px, l: px, c: px });
+          if (series.length > 90) series.shift();
+        } else {
+          cur.c = px;
+          if (px > cur.h) cur.h = px;
+          if (px < cur.l) cur.l = px;
+        }
+        if (Number.isFinite(prevDayPx) && prevDayPx > 0) {
+          chgPct = ((px - prevDayPx) / prevDayPx) * 100;
+        }
+        updateQuoteHeader();
+        renderMiniChart();
+      }
+
+      function openHlStream(hlCoin, seq) {
+        if (seq !== reqSeq) return;
+        try {
+          ws = new WebSocket("wss://api.hyperliquid.xyz/ws");
+          ws.onopen = () => {
+            if (seq !== reqSeq) return;
+            feedLabel.textContent = "Hyperliquid WS • Live";
+            try {
+              ws.send(JSON.stringify({ method: "subscribe", subscription: { type: "trades", coin: hlCoin } }));
+              ws.send(JSON.stringify({ method: "subscribe", subscription: { type: "l2Book", coin: hlCoin } }));
+            } catch (_) {}
+          };
+          ws.onmessage = (ev) => {
+            if (seq !== reqSeq) return;
+            try {
+              const msg = JSON.parse(ev.data);
+              if (msg.channel === "trades" && Array.isArray(msg.data) && msg.data.length) {
+                const tr = msg.data[msg.data.length - 1];
+                const p = parseFloat(tr.px);
+                if (Number.isFinite(p) && p > 0) {
+                  lastWsTickAt = Date.now();
+                  applyTick(p, Number(tr.time) || Date.now());
+                }
+              } else if (msg.channel === "l2Book" && msg.data && Array.isArray(msg.data.levels)) {
+                const b0 = msg.data.levels[0];
+                const a0 = msg.data.levels[1];
+                if (b0?.length && a0?.length) {
+                  const mid = (parseFloat(b0[0].px) + parseFloat(a0[0].px)) / 2;
+                  if (Number.isFinite(mid) && mid > 0) {
+                    lastWsTickAt = Date.now();
+                    applyTick(mid, Number(msg.data.time) || Date.now());
+                  }
+                }
+              }
+            } catch (_) {}
+          };
+        } catch (_) {}
+      }
+
+      async function pollHlBook(hlCoin, seq) {
+        if (seq !== reqSeq) return;
+        try {
+          const book = await fetchJson("https://api.hyperliquid.xyz/info", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "l2Book", coin: hlCoin }),
+          }, 3800);
+          if (seq !== reqSeq || !book?.levels) return;
+          const b0 = book.levels[0];
+          const a0 = book.levels[1];
+          if (b0?.length && a0?.length) {
+            const mid = (parseFloat(b0[0].px) + parseFloat(a0[0].px)) / 2;
+            if (Number.isFinite(mid) && mid > 0) applyTick(mid, Date.now());
+          }
+        } catch (_) {}
+      }
+
+      function connectLiveStream(snap, cfg, seq) {
+        stopStream();
+        lastWsTickAt = 0;
+
+        if (snap.mode === "binance") {
+          const bSym = snap.target;
+          let fallbackUsed = false;
+          try {
+            ws = new WebSocket("wss://data-stream.binance.vision/ws/" + bSym.toLowerCase() + "@trade");
+            ws.onopen = () => {
+              if (seq === reqSeq) feedLabel.textContent = "Binance WS • Live";
+            };
+            ws.onmessage = (ev) => {
+              if (seq !== reqSeq) return;
+              try {
+                const d = JSON.parse(ev.data);
+                const p = parseFloat(d.p);
+                if (Number.isFinite(p) && p > 0) {
+                  lastWsTickAt = Date.now();
+                  applyTick(p, Number(d.T) || Date.now());
+                }
+              } catch (_) {}
+            };
+            ws.onerror = () => {
+              if (seq !== reqSeq || fallbackUsed || !cfg.hlCoin) return;
+              fallbackUsed = true;
+              openHlStream(cfg.hlCoin, seq);
+            };
+          } catch (_) {
+            if (cfg.hlCoin) openHlStream(cfg.hlCoin, seq);
+          }
+
+          pollTimer = setInterval(async () => {
+            if (seq !== reqSeq || Date.now() - lastWsTickAt < 3800) return;
+            try {
+              const tk = await fetchJson(
+                `https://data-api.binance.vision/api/v3/ticker/price?symbol=${encodeURIComponent(bSym)}`,
+                undefined,
+                3600
+              );
+              if (seq !== reqSeq) return;
+              const p = tk ? parseFloat(tk.price) : NaN;
+              if (Number.isFinite(p) && p > 0) applyTick(p, Date.now());
+            } catch (_) {
+              if (cfg.hlCoin) pollHlBook(cfg.hlCoin, seq);
+            }
+          }, 4000);
+          return;
+        }
+
+        const hlCoin = snap.target;
+        openHlStream(hlCoin, seq);
+        pollTimer = setInterval(() => {
+          if (seq !== reqSeq || Date.now() - lastWsTickAt < 3800) return;
+          pollHlBook(hlCoin, seq);
+        }, 4000);
+      }
+
+      async function loadMobileSym(sym) {
+        const seq = ++reqSeq;
+        stopStream();
+        activeSym = sym;
+        series = [];
+        chgPct = null;
+        prevDayPx = null;
+        loadErrMsg = "";
+        feedLabel.textContent = "Connecting…";
+        const w = Math.max(260, miniCanvas.getBoundingClientRect().width);
+        view.barSpacing = defaultSpacing(w);
+        view.spacingInit = true;
+        view.rightOffsetBars = 1.5;
+        updateQuoteHeader();
+        renderMiniChart();
+
+        const cfg = MOBILE_SYMS[sym] || MOBILE_SYMS.BTCUSDT;
+        try {
+          let snap;
+          if (cfg.kind === "binance") {
+            try {
+              snap = await fetchBinance60(cfg.binanceSym);
+            } catch (_) {
+              snap = await fetchHyperliquid60(cfg.hlCoin, null);
+            }
+          } else if (cfg.kind === "gold") {
+            try {
+              snap = await fetchHyperliquid60(cfg.hlCoin, "xyz");
+            } catch (_) {
+              snap = await fetchBinance60(cfg.binanceSym);
+            }
+          } else {
+            snap = await fetchHyperliquid60(cfg.hlCoin, "xyz");
+          }
+
+          if (seq !== reqSeq) return;
+          series = snap.bars;
+          chgPct = snap.chgPct;
+          prevDayPx = snap.prevDayPx;
+          feedLabel.textContent = snap.label;
+          updateQuoteHeader();
+          renderMiniChart();
+          connectLiveStream(snap, cfg, seq);
+        } catch (_) {
+          if (seq !== reqSeq) return;
+          loadErrMsg = "Live feed offline";
+          feedLabel.textContent = "Offline";
+          renderMiniChart();
+        }
+      }
+
+      // Non-inverted Touch & Mouse Drag-Panning + Pinch/Wheel Zoom on #miniCanvas
+      miniCanvas.addEventListener("touchstart", (e) => {
+        if (!series.length) return;
+        const r = miniCanvas.getBoundingClientRect();
+        const w = Math.max(260, r.width);
+        if (e.touches.length === 2) {
+          const t0 = e.touches[0], t1 = e.touches[1];
+          view.pinch = {
+            dist: Math.max(12, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY)),
+            midX: Math.max(0, Math.min(w, (t0.clientX + t1.clientX) / 2 - r.left)),
+            spacing: view.barSpacing,
+            rightOffset: view.rightOffsetBars,
+          };
+          view.touchDrag = null;
+        } else if (e.touches.length === 1) {
+          const t0 = e.touches[0];
+          view.touchDrag = {
+            startX: t0.clientX - r.left,
+            startY: t0.clientY - r.top,
+            rightOffset: view.rightOffsetBars,
+            lockAxis: null,
+          };
+          view.pinch = null;
+        }
+      }, { passive: true });
+
+      miniCanvas.addEventListener("touchmove", (e) => {
+        if (!series.length) return;
+        const r = miniCanvas.getBoundingClientRect();
+        const w = Math.max(260, r.width);
+        if (e.touches.length === 2 && view.pinch) {
+          if (e.cancelable) e.preventDefault();
+          const t0 = e.touches[0], t1 = e.touches[1];
+          const dist = Math.max(12, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY));
+          const midX = Math.max(0, Math.min(w, (t0.clientX + t1.clientX) / 2 - r.left));
+          const newSp = clampSpacing(view.pinch.spacing * (dist / view.pinch.dist));
+          const newOff = view.pinch.rightOffset + (w - midX) / newSp - (w - view.pinch.midX) / view.pinch.spacing;
+          view.barSpacing = newSp;
+          view.rightOffsetBars = clampOffset(newOff, w, series.length, newSp);
+          renderMiniChart();
+          return;
+        }
+        if (e.touches.length === 1 && view.touchDrag) {
+          const t0 = e.touches[0];
+          const dx = (t0.clientX - r.left) - view.touchDrag.startX;
+          const dy = (t0.clientY - r.top) - view.touchDrag.startY;
+          if (!view.touchDrag.lockAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+            view.touchDrag.lockAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+          }
+          if (view.touchDrag.lockAxis === "x") {
+            if (e.cancelable) e.preventDefault();
+            // Non-inverted: swiping finger RIGHT (dx > 0) moves candles RIGHT
+            view.rightOffsetBars = clampOffset(
+              view.touchDrag.rightOffset - dx / view.barSpacing,
+              w,
+              series.length,
+              view.barSpacing
+            );
+            renderMiniChart();
+          }
+        }
+      }, { passive: false });
+
+      miniCanvas.addEventListener("touchend", () => {
+        view.touchDrag = null;
+        view.pinch = null;
+      });
+
+      miniCanvas.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || !series.length) return;
+        const r = miniCanvas.getBoundingClientRect();
+        view.mouseDrag = {
+          startX: e.clientX - r.left,
+          rightOffset: view.rightOffsetBars,
+        };
+        miniCanvas.classList.add("is-dragging");
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!view.mouseDrag || !series.length) return;
+        const r = miniCanvas.getBoundingClientRect();
+        const w = Math.max(260, r.width);
+        const dx = (e.clientX - r.left) - view.mouseDrag.startX;
+        view.rightOffsetBars = clampOffset(
+          view.mouseDrag.rightOffset - dx / view.barSpacing,
+          w,
+          series.length,
+          view.barSpacing
+        );
+        renderMiniChart();
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (view.mouseDrag) {
+          view.mouseDrag = null;
+          miniCanvas.classList.remove("is-dragging");
+        }
+      });
+
+      miniCanvas.addEventListener("dblclick", () => {
+        const w = Math.max(260, miniCanvas.getBoundingClientRect().width);
+        view.barSpacing = defaultSpacing(w);
+        view.rightOffsetBars = 1.5;
+        renderMiniChart();
+      });
+
+      window.addEventListener("resize", renderMiniChart);
+
+      function setLockUi(locked, reason) {
+        lockedState = !!locked;
+        const pill = document.getElementById("riskStatusPill");
+        const txt = document.getElementById("riskStatusText");
+        const tag = document.getElementById("killStateTag");
+        const disarm = document.getElementById("disarmBtn");
+        const desc = document.getElementById("killDesc");
+        if (lockedState) {
+          pill.classList.add("locked");
+          txt.textContent = "KILL-LOCKED";
+          tag.textContent = "LOCKOUT ENGAGED";
+          disarm.style.display = "block";
+          desc.textContent = reason || "Emergency Kill-Switch active: all positions flattened and new orders blocked by RiskEngine.";
+        } else {
+          pill.classList.remove("locked");
+          txt.textContent = "ARMED • LIVE";
+          tag.textContent = "READY";
+          disarm.style.display = "none";
+          desc.textContent = "Cancels all working FIX 4.4 & SOR child orders, market-flattens every open position across paired Candel v6.1.0 nodes & prop pods, and engages a pre-trade RiskEngine lockout.";
+        }
+      }
+
+      function renderPositionsAndAlerts(positions, alerts) {
+        const box = document.getElementById("positionsList");
+        const rows = [];
+        for (const p of (positions || [])) {
+          const pnl = Number(p.unrealized_pnl || 0);
+          rows.push(
+            `<div class="item-row">
+              <div>
+                <div class="item-sym">${p.side === "short" ? "SHORT" : "LONG"} ${p.symbol_key}</div>
+                <div class="item-sub">Qty ${Number(p.quantity).toFixed(4)} @ $${Number(p.entry_price).toFixed(2)}</div>
+              </div>
+              <div class="item-sym ${pnl >= 0 ? "bull" : "bear"}">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}</div>
+            </div>`
+          );
+        }
+        for (const a of (alerts || []).slice(0, 5)) {
+          rows.push(
+            `<div class="item-row">
+              <div>
+                <div class="item-sym">ALERT • ${a.symbol_key}</div>
+                <div class="item-sub">${a.condition} ${Number(a.target_price || 0).toFixed(2)}</div>
+              </div>
+              <div class="brand-sub">${a.triggered ? "TRIGGERED" : "ACTIVE"}</div>
+            </div>`
+          );
+        }
+        if (!rows.length) {
+          box.innerHTML = `<div class="item-row"><div class="item-sub">No open risk exposure — desk is flat.</div><div class="brand-sub">0.00R</div></div>`;
+        } else {
+          box.innerHTML = rows.join("");
+        }
+      }
+
+      async function deriveChannelHash(pass) {
+        if (!pass || !window.crypto || !crypto.subtle) return "ch_local";
+        const enc = new TextEncoder().encode("candel-e2ee-v3-channel:" + pass);
+        const buf = await crypto.subtle.digest("SHA-256", enc);
+        const hex = Array.from(new Uint8Array(buf)).slice(0, 6).map((b) => b.toString(16).padStart(2, "0")).join("");
+        return "ch_" + hex;
+      }
+
+      async function pollNodeStatus() {
+        const base = (nodeUrlInput.value || "").trim().replace(/\/+$/, "");
+        const pass = (syncPassInput.value || "").trim();
+        if (pass) {
+          document.getElementById("channelBadge").textContent = await deriveChannelHash(pass);
+        }
+        if (!base) {
+          renderPositionsAndAlerts([], []);
+          return;
+        }
+        try {
+          const res = await fetch(base + "/api/v1/mobile/status");
+          if (!res.ok) return;
+          const st = await res.json();
+          const eq = Number(st.equity ?? 100000);
+          const upnl = Number(st.unrealized_pnl ?? 0);
+          const rpnl = Number(st.realized_pnl ?? 0);
+          document.getElementById("kpiEquity").textContent = "$" + eq.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const uEl = document.getElementById("kpiUpnl");
+          uEl.textContent = (upnl >= 0 ? "+$" : "-$") + Math.abs(upnl).toFixed(2);
+          uEl.className = "kpi-val " + (upnl >= 0 ? "bull" : "bear");
+          const rEl = document.getElementById("kpiRpnl");
+          rEl.textContent = (rpnl >= 0 ? "+$" : "-$") + Math.abs(rpnl).toFixed(2);
+          rEl.className = "kpi-val " + (rpnl >= 0 ? "bull" : "bear");
+          const posList = st.positions || [];
+          const alertList = st.alerts || [];
+          document.getElementById("kpiCounts").textContent = `${posList.length} Pos • ${alertList.length} Alerts`;
+          if (st.lamport_clock) {
+            document.getElementById("syncClockLabel").textContent = "Lamport L" + st.lamport_clock;
+          }
+          if (st.channel_id) {
+            document.getElementById("channelBadge").textContent = st.channel_id;
+          }
+          document.getElementById("nodeBadge").textContent = `${st.service || "candel"} v${st.version || "6.1.0"}`;
+          setLockUi(st.emergency_kill_locked, st.kill_lock_reason);
+          renderPositionsAndAlerts(posList, alertList);
+        } catch (_) {}
+      }
+
+      document.getElementById("killSwitchBtn").addEventListener("click", async () => {
+        const base = (nodeUrlInput.value || "").trim().replace(/\/+$/, "");
+        setLockUi(true, "Kill-Switch dispatched from Mobile Companion v6.1.0 — all open risk flattened & locked.");
+        if (!base) {
+          document.getElementById("kpiUpnl").textContent = "+$0.00";
+          renderPositionsAndAlerts([], []);
+          return;
+        }
+        try {
+          const res = await fetch(base + "/api/v1/mobile/kill-switch", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              lock_trading: true,
+              reason: "Mobile Companion v6.1.0 1-Tap Emergency Kill-Switch"
+            })
+          });
+          if (res.ok) {
+            await pollNodeStatus();
+          }
+        } catch (_) {}
+      });
+
+      document.getElementById("disarmBtn").addEventListener("click", async () => {
+        const base = (nodeUrlInput.value || "").trim().replace(/\/+$/, "");
+        setLockUi(false, "");
+        if (!base) return;
+        try {
+          await fetch(base + "/api/v1/mobile/kill-switch", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ lock_trading: false, disarm_only: true })
+          });
+          await pollNodeStatus();
+        } catch (_) {}
+      });
+
+      document.getElementById("pairBtn").addEventListener("click", async () => {
+        localStorage.setItem("candel_mobile_node", nodeUrlInput.value.trim());
+        localStorage.setItem("candel_mobile_pass", syncPassInput.value.trim());
+        await pollNodeStatus();
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", pollNodeStatus);
+
+      document.querySelectorAll("#symChips .sym-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#symChips .sym-chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadMobileSym(btn.dataset.sym);
+        });
+      });
+
+      loadMobileSym("BTCUSDT");
+      pollNodeStatus();
+      setInterval(pollNodeStatus, 5000);
+    })();
+  </script>
+</body>
+</html>

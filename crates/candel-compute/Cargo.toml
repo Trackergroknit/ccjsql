@@ -1,0 +1,14 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "candel-compute"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Incremental O(1) streaming indicators, Volume Profile (VPVR/FRVP), Heikin Ashi / Renko / Kagi / Line Break transforms, and drawing geometry for Candel."
+
+[dependencies]
+candel-core = { path = "../candel-core" }
+serde.workspace = true

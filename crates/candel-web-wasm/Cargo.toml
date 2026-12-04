@@ -1,0 +1,32 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "candel-web-wasm"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Standalone wasm32-unknown-unknown browser WebAssembly engine for Candel (candel.app/app) combining CommandBus, Compute, Orderflow, Intel, Script, Backtest, and XChaCha20-Poly1305 Sync/Hub."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+candel-core = { path = "../candel-core" }
+candel-compute = { path = "../candel-compute" }
+candel-orderflow = { path = "../candel-orderflow" }
+candel-intel = { path = "../candel-intel" }
+candel-script = { path = "../candel-script" }
+candel-backtest = { path = "../candel-backtest" }
+candel-sync = { path = "../candel-sync" }
+candel-lake = { path = "../candel-lake" }
+candel-options = { path = "../candel-options" }
+candel-exec = { path = "../candel-exec" }
+candel-alpha = { path = "../candel-alpha" }
+candel-macro = { path = "../candel-macro" }
+candel-fix = { path = "../candel-fix" }
+candel-stream = { path = "../candel-stream" }
+serde.workspace = true
+serde_json.workspace = true
+uuid = { version = "1.11", default-features = false, features = ["std", "serde"] }

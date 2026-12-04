@@ -1,0 +1,19 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "candel-lake"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Phase 7 (v3.2): Columnar delta-varint Tick & L3 MBO Lakehouse, Lock-Free SPSC ring buffer, Information-Driven VPIN Bars, and WGSL Compute Shader 3D Sweeps."
+
+[dependencies]
+candel-core = { path = "../candel-core" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon.workspace = true

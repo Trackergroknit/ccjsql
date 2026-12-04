@@ -1,0 +1,1738 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Candel v6.1.0 Docs &amp; Quant SDK — CLI, MCP, Docker, Candel Script, .wasm ABI &amp; Institutional Engines</title>
+  <meta name="description" content="Official Candel v6.1.0 GA Documentation &amp; Quant SDK Hub: 1-command install, Docker &amp; Raspberry Pi 5 E2EE relay self-hosting, candel CLI &amp; Claude/Cursor stdio MCP, Candel Script &amp; Pine v5 transpiler, #![no_std] .wasm indicator ABI, and Gen I–III Rust institutional engines." />
+  <meta property="og:title" content="Candel v6.1.0 Docs &amp; Quant SDK Hub" />
+  <meta property="og:description" content="1-Command Install, Docker E2EE CRDT Relay, candel CLI + stdio MCP, Pine v5 &amp; .wasm Plugin ABI, L3 .clake, 3D SVI+SABR, SOR/TCA, 5-Agent Alpha, NSS Temporal RAG &amp; FIX 4.4." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://candel.app/docs/" />
+  <meta property="og:image" content="https://candel.app/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://candel.app/og-card.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=12" />
+  <style>
+    :root {
+      --bg-oled: #000000;
+      --bg-island: #0a0a0a;
+      --bg-surface: #111319;
+      --bg-elevated: #171a23;
+      --bg-code: #06080d;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(180, 197, 255, 0.30);
+      --text: #f3f5fa;
+      --text-soft: #c7cede;
+      --muted: #8b93a7;
+      --accent: #b4c5ff;
+      --accent-ink: #071028;
+      --emerald: #14b897;
+      --emerald-soft: #5eead4;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-oled);
+      color: var(--text);
+    }
+
+    body {
+      background: var(--bg-oled);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 12px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: rgba(180, 197, 255, 0.10);
+      color: #dbe4ff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(180, 197, 255, 0.16);
+    }
+
+    pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e6ecfa;
+      font-size: 12.5px;
+    }
+
+    /* Top Sticky OLED Header Island */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      max-width: 1440px;
+      margin: 0 auto 12px;
+      background: rgba(10, 10, 10, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.025em;
+      text-decoration: none !important;
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(20, 184, 151, 0.15);
+      color: var(--emerald-soft);
+      border: 1px solid rgba(20, 184, 151, 0.38);
+      white-space: nowrap;
+    }
+
+    .badge-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent);
+      color: var(--accent-ink);
+      white-space: nowrap;
+    }
+
+    .badge-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(180, 197, 255, 0.09);
+      color: var(--accent);
+      border: 1px solid rgba(180, 197, 255, 0.25);
+      white-space: nowrap;
+    }
+
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .search-box {
+      flex: 1 1 300px;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(180, 197, 255, 0.12);
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      text-decoration: none !important;
+      transition: all 0.14s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .nav-pill.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .nav-pill.primary:hover {
+      opacity: 0.92;
+    }
+
+    /* Main 2-Column Layout */
+    .docs-layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* Sticky Left Sidebar Island */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+      background: var(--bg-island);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-group-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      padding: 0 8px;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-decoration: none !important;
+      border: 1px solid transparent;
+      transition: all 0.12s ease;
+    }
+
+    .side-link:hover {
+      background: var(--bg-surface);
+      color: var(--text);
+    }
+
+    .side-link.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .side-sub {
+      padding-left: 20px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .side-meta-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .side-meta-card strong {
+      color: var(--text);
+    }
+
+    /* Main Content Stack */
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .island {
+      background: var(--bg-island);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      scroll-margin-top: 84px;
+    }
+
+    .hero-island {
+      background:
+        radial-gradient(560px 220px at 8% 0%, rgba(180, 197, 255, 0.12), transparent 70%),
+        radial-gradient(460px 220px at 92% 100%, rgba(20, 184, 151, 0.10), transparent 70%),
+        var(--bg-island);
+      border: 1px solid rgba(180, 197, 255, 0.22);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 18px 0 8px;
+      color: var(--text);
+    }
+
+    .lead {
+      color: var(--text-soft);
+      font-size: 14.5px;
+      max-width: 860px;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: var(--text-soft);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Interactive Pill Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 12px 0 10px;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Code Blocks with Copy-to-Clipboard */
+    .code-card {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .copy-btn {
+      background: rgba(180, 197, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(180, 197, 255, 0.28);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .copy-btn.copied {
+      background: rgba(20, 184, 151, 0.22);
+      color: var(--emerald-soft);
+      border-color: rgba(20, 184, 151, 0.5);
+    }
+
+    .code-card pre {
+      padding: 13px 15px;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    /* Reference Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 12px 0;
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 13px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-soft);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .method-get {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--emerald-soft);
+      background: rgba(20, 184, 151, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .method-post {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(180, 197, 255, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .method-ws {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .callout {
+      background: rgba(180, 197, 255, 0.07);
+      border: 1px solid rgba(180, 197, 255, 0.25);
+      border-radius: 13px;
+      padding: 12px 15px;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin: 12px 0;
+    }
+
+    .callout strong {
+      color: var(--accent);
+    }
+
+    .empty-filter {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .footer-island {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 16px 22px;
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    @media (max-width: 1024px) {
+      .docs-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .side-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .side-sub {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .island {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar Island -->
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="brand-link" href="../" aria-label="Candel Home">
+        <svg width="26" height="20" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+          <path d="M13.5 2C6.6 2 1 7.4 1 14C1 20.6 6.6 26 13.5 26C16.9 26 19.9 24.7 22.1 22.5L18.3 18.8C17.1 20 15.4 20.7 13.5 20.7C9.6 20.7 6.5 17.7 6.5 14C6.5 10.3 9.6 7.3 13.5 7.3C15.4 7.3 17.1 8 18.3 9.2L22.1 5.5C19.9 3.3 16.9 2 13.5 2Z" fill="#f3f5fa"/>
+          <rect x="24.5" y="4" width="5.2" height="20" rx="2.6" fill="#f3f5fa"/>
+          <rect x="31.5" y="9" width="3.5" height="10" rx="1.75" fill="#b4c5ff"/>
+        </svg>
+        <span>Candel Docs</span>
+      </a>
+      <span class="badge-emerald"><span class="dot-live"></span> v6.1.0 GA</span>
+      <span class="badge-outline" id="searchCountBadge">6 Sections</span>
+    </div>
+
+    <div class="search-box" role="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b93a7" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="docSearchInput" type="search" placeholder="Filter CLI, MCP, Docker, Pine v5, .wasm ABI, FIX 4.4, REST endpoints..." aria-label="Filter documentation" />
+      <span class="kbd-hint" id="searchClearHint" title="Press / to focus or Esc to clear">/</span>
+    </div>
+
+    <nav class="top-actions" aria-label="Quick Launch">
+      <a class="nav-pill" href="../">Home</a>
+      <a class="nav-pill primary" href="../app/">Launch /app</a>
+      <a class="nav-pill" href="../app/?dock=macro">Macro RAG</a>
+      <a class="nav-pill" href="../app/?dock=fix">FIX 4.4 &amp; CRO</a>
+      <a class="nav-pill" href="../mobile/">Mobile PWA</a>
+      <a class="nav-pill" href="https://github.com/MahanYTT/candel/releases/tag/v6.1.0" target="_blank" rel="noopener">GitHub v6.1.0</a>
+    </nav>
+  </header>
+
+  <div class="docs-layout">
+    <!-- Sticky Left Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Documentation Navigation">
+      <div>
+        <div class="side-group-title">Developer &amp; Quant Portal</div>
+        <nav class="side-nav" id="sideNav">
+          <a class="side-link active" href="#quickstart" data-sec="quickstart">1. Quickstart &amp; Install</a>
+          <a class="side-link side-sub" href="#installers-matrix" data-sec="quickstart">v6.1.0 Native Installers</a>
+          <a class="side-link" href="#self-host" data-sec="self-host">2. Docker &amp; Self-Hosting</a>
+          <a class="side-link side-sub" href="#e2ee-relay" data-sec="self-host">E2EE CRDT Relay &amp; Mailcow</a>
+          <a class="side-link" href="#cli-mcp" data-sec="cli-mcp">3. CLI &amp; stdio MCP</a>
+          <a class="side-link side-sub" href="#mcp-configs" data-sec="cli-mcp">Claude Desktop &amp; Cursor</a>
+          <a class="side-link" href="#dsl-wasm" data-sec="dsl-wasm">4. Script DSL &amp; .wasm ABI</a>
+          <a class="side-link side-sub" href="#wasm-tutorial" data-sec="dsl-wasm">#![no_std] Rust .wasm Plugin</a>
+          <a class="side-link" href="#engines" data-sec="engines">5. Institutional Engines</a>
+          <a class="side-link side-sub" href="#engines-gen2" data-sec="engines">Lake, Vol, SOR, Alpha, Macro, FIX</a>
+          <a class="side-link" href="#api-ref" data-sec="api-ref">6. REST, WS &amp; WASM RPC</a>
+        </nav>
+      </div>
+
+      <div class="side-meta-card">
+        <div><strong>Release:</strong> <code>v6.1.0</code> GA</div>
+        <div style="margin-top:4px;"><strong>License:</strong> <code>AGPL-3.0-or-later</code></div>
+        <div style="margin-top:4px;"><strong>Checksums:</strong> <a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a></div>
+        <div style="margin-top:4px;"><strong>Roadmap:</strong> <a href="https://github.com/MahanYTT/candel/blob/main/ROADMAP.md">Gen I–III (100%)</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Column -->
+    <main class="content-col" id="docsMain">
+      <!-- Hero Banner Island -->
+      <section class="island hero-island" data-searchable>
+        <div class="eyebrow">
+          <span class="badge-accent">Candel v6.1.0 GA</span>
+          <span class="badge-emerald">Generation I + II + III — 100% Shipped</span>
+          <span class="badge-outline">Pure Rust · WebGL2 / WebGPU · WASM · FIX 4.4</span>
+        </div>
+        <h1>Developer, Self-Hosting &amp; Institutional Quant SDK Hub</h1>
+        <p class="lead">
+          Everything required to deploy Candel across desktop, browser WebAssembly (<a href="../app/">candel.app/app</a>), installable Mobile Kill-Switch (<a href="../mobile/">candel.app/mobile</a>), Docker / Raspberry Pi 5 blinded E2EE relays, Claude Desktop &amp; Cursor <code>stdio</code> MCP agents, Pine Script v5 strategies, and zero-ambient-authority <code>#![no_std]</code> Rust <code>.wasm</code> indicators.
+        </p>
+
+        <div class="code-card" style="margin-bottom:0;">
+          <div class="code-bar">
+            <span class="code-lang">1-Command POSIX Installer (Linux &amp; macOS · SHA-256 Verified)</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>curl -fsSL https://candel.app/install.sh | sh</code></pre>
+        </div>
+      </section>
+
+      <!-- Empty Filter State -->
+      <section class="island empty-filter" id="emptyFilterState">
+        <h3>No documentation sections matched your filter.</h3>
+        <p style="margin-top:6px;">Try searching for <code>mcp</code>, <code>docker</code>, <code>mailcow</code>, <code>on_bar</code>, <code>svi</code>, <code>almgren</code>, <code>fix</code>, or <code>macro</code>.</p>
+        <button class="tab-btn active" id="resetFilterBtn" type="button" style="margin-top:10px;">Reset Search Filter</button>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 1: QUICKSTART & 1-COMMAND INSTALL                          -->
+      <!-- ================================================================== -->
+      <section class="island doc-section" id="quickstart" data-searchable>
+        <div class="eyebrow">
+          <span class="badge-outline">01 / QUICKSTART</span>
+          <span class="badge-emerald">SHA-256 Verified Releases</span>
+        </div>
+        <h2>1. Quickstart &amp; 1-Command Install</h2>
+        <p>
+          Install Candel <code>v6.1.0</code> natively in one command via our POSIX <code>sh</code> installer, Homebrew, Windows Package Manager (<code>winget</code>), Docker Compose, or launch zero-install directly inside your browser.
+        </p>
+
+        <div class="tab-bar" data-tabs="install">
+          <button class="tab-btn active" type="button" data-tab-target="inst-sh">POSIX sh (Linux / macOS)</button>
+          <button class="tab-btn" type="button" data-tab-target="inst-brew">Homebrew (macOS)</button>
+          <button class="tab-btn" type="button" data-tab-target="inst-winget">Winget (Windows)</button>
+          <button class="tab-btn" type="button" data-tab-target="inst-docker">Docker Compose</button>
+          <button class="tab-btn" type="button" data-tab-target="inst-cargo">Cargo Source</button>
+        </div>
+
+        <div class="tab-panel active" id="inst-sh" data-tab-group="install">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-lang">sh — Auto-detects Linux/Darwin &amp; x86_64/aarch64 + verifies SHA256SUMS.txt</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code># Default user-local install (~/.local/bin or /Applications/Candel.app)
+curl -fsSL https://candel.app/install.sh | sh
+
+# Headless Raspberry Pi 5 / VPS daemon-only install into /usr/local/bin
+curl -fsSL https://candel.app/install.sh | CANDEL_COMPONENT=daemon CANDEL_INSTALL_DIR=/usr/local/bin sudo -E sh</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="inst-brew" data-tab-group="install">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-lang">Homebrew Cask (packaging/homebrew/candel.rb)</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>brew install --cask packaging/homebrew/candel.rb
+# Or install directly via the official tap:
+brew tap mahanytt/tap https://github.com/MahanYTT/candel
+brew install --cask candel</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="inst-winget" data-tab-group="install">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-lang">PowerShell — Windows Package Manager (packaging/winget/MahanYTT.Candel.yaml)</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>winget install --id MahanYTT.Candel --version 6.1.0
+# Or install directly from the local manifest:
+winget install --manifest .\packaging\winget\MahanYTT.Candel.yaml</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="inst-docker" data-tab-group="install">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-lang">Docker Compose — Headless Daemon + Blinded E2EE Relay + Quant Worker</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>git clone https://github.com/MahanYTT/candel.git &amp;&amp; cd candel
+cp deploy/.env.example .env
+docker compose up -d
+curl -fsS http://127.0.0.1:8787/health</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="inst-cargo" data-tab-group="install">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-lang">Rust Stable Toolchain — Native Desktop, Daemon, CLI &amp; WASM</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>git clone https://github.com/MahanYTT/candel.git &amp;&amp; cd candel
+cargo run --release -p candel-desktop
+cargo run --release -p candel-daemon
+cargo build --profile rpi5 --target wasm32-unknown-unknown -p candel-web-wasm</code></pre>
+          </div>
+        </div>
+
+        <h3 id="installers-matrix">Direct <code>v6.1.0</code> GA Artifacts &amp; Instant Web Surfaces</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform / Surface</th>
+                <th>Architecture</th>
+                <th>Artifact / Live Endpoint</th>
+                <th>Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Browser WebGL2 + WASM Terminal</strong></td>
+                <td>Universal</td>
+                <td><a href="https://candel.app/app/"><code>https://candel.app/app/</code></a> (Deep-links: <a href="https://candel.app/app/?dock=macro"><code>?dock=macro</code></a> · <a href="https://candel.app/app/?dock=fix"><code>?dock=fix</code></a>)</td>
+                <td>Zero-install <code>wasm32</code></td>
+              </tr>
+              <tr>
+                <td><strong>Mobile 1-Tap Kill-Switch PWA</strong></td>
+                <td>iOS / Android</td>
+                <td><a href="https://candel.app/mobile/"><code>https://candel.app/mobile/</code></a> &amp; <code>http://&lt;node&gt;:8787/mobile</code></td>
+                <td>E2EE + FIDO2 Lockout</td>
+              </tr>
+              <tr>
+                <td><strong>Windows Native Setup</strong></td>
+                <td><code>x86_64</code></td>
+                <td><a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-Setup-windows-x86_64.exe"><code>Candel-Setup-windows-x86_64.exe</code></a></td>
+                <td><a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>macOS Disk Image</strong></td>
+                <td>Apple Silicon (<code>aarch64</code>)</td>
+                <td><a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-macos-aarch64.dmg"><code>Candel-macos-aarch64.dmg</code></a></td>
+                <td><a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>Linux Portable &amp; Debian</strong></td>
+                <td><code>x86_64</code> / <code>amd64</code></td>
+                <td><a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-linux-x86_64.AppImage"><code>Candel-linux-x86_64.AppImage</code></a> · <a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-linux-amd64.deb"><code>Candel-linux-amd64.deb</code></a></td>
+                <td><a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>Headless Daemon &amp; CLI</strong></td>
+                <td><code>x86_64</code> &amp; <code>aarch64</code> (RPi 5)</td>
+                <td><a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/candel-daemon-v6.1.0-linux-x86_64.tar.gz"><code>candel-daemon-v6.1.0-linux-x86_64.tar.gz</code></a> · <a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/candel-daemon-v6.1.0-linux-aarch64.tar.gz"><code>candel-daemon-v6.1.0-linux-aarch64.tar.gz</code></a></td>
+                <td><a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 2: DOCKER & RASPBERRY PI 5 / VPS SELF-HOSTING              -->
+      <!-- ================================================================== -->
+      <section class="island doc-section" id="self-host" data-searchable>
+        <div class="eyebrow">
+          <span class="badge-outline">02 / CLOUD &amp; EDGE SELF-HOSTING</span>
+          <span class="badge-emerald">--profile rpi5 · &lt; 45 MB RSS</span>
+        </div>
+        <h2>2. Docker &amp; Raspberry Pi 5 / VPS Self-Hosting</h2>
+        <p>
+          The root multi-stage <code>Dockerfile</code> compiles <code>candel-daemon</code> and the <code>candel</code> CLI with Cargo's fat-LTO symbol-stripped <code>--profile rpi5</code> inside <code>rust:1-bookworm</code> and packages them into a hardened, non-root <code>debian:bookworm-slim</code> runtime container with a persistent <code>/data</code> volume and built-in <code>/health</code> probe.
+        </p>
+
+        <div class="code-card">
+          <div class="code-bar">
+            <span class="code-lang">bash — Launch Production Stack + Optional Caddy Auto-TLS Profile</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code># 1. Copy environment template and configure optional Mailcow / domain settings
+cp deploy/.env.example .env
+
+# 2A. Local / WireGuard / Tailscale / SSH-tunneled mode (binds 127.0.0.1:8787)
+docker compose up -d
+
+# 2B. Public VPS / Home-Lab with automatic Let's Encrypt HTTPS &amp; HTTP/3 QUIC (deploy/Caddyfile)
+CANDEL_DOMAIN=relay.yourdomain.com CANDEL_ACME_EMAIL=ops@yourdomain.com \
+  docker compose --profile caddy up -d
+
+# 3. Verify daemon health &amp; execute CLI inside container
+curl -fsS http://127.0.0.1:8787/health
+docker exec -it candel-daemon candel --help</code></pre>
+        </div>
+
+        <div class="grid-3" id="e2ee-relay">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Blinded E2EE CRDT Relay</span>
+              <span class="badge-outline">XChaCha20-Poly1305</span>
+            </div>
+            <p>
+              Clients derive a 256-bit AEAD key and a blinded <code>ch_&lt;20 hex&gt;</code> channel ID via 100,000-round <code>PBKDF2-HMAC-SHA256</code>. <code>candel-daemon</code> stores opaque 192-bit-nonce <code>EncryptedSyncEnvelope</code> blobs at <code>/data/e2ee_relay_v3.json</code> and never sees your passphrase, drawings, watchlists, or alerts.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">LAN &amp; Cloud Quant Worker</span>
+              <span class="badge-outline">rayon + wgpu</span>
+            </div>
+            <p>
+              Offload heavy 2D <code>CPCV</code>/<code>DSR</code> parameter sweeps (<code>/api/v1/cluster/sweep</code>), 3D <code>.clake</code> parameter cube sweeps (<code>/api/v1/cluster/cube-sweep</code>), and cross-sectional <code>1/σ</code> risk-parity portfolio runs (<code>/api/v1/cluster/portfolio</code>) from laptops onto multi-core servers.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Mailcow SMTPS / STARTTLS</span>
+              <span class="badge-emerald">:465 &amp; :587</span>
+            </div>
+            <p>
+              Pure-Rust <code>tokio-rustls</code> (<code>ring</code>) SMTP client supporting Port <code>465</code> Implicit TLS (<code>SMTPS</code>) and Port <code>587</code> <code>STARTTLS</code> for multipart HTML+text 6-digit OTP registration emails, plus <code>X-API-Key</code> Mailcow REST health diagnostics.
+            </p>
+          </div>
+        </div>
+
+        <h3>Mailcow &amp; Daemon Environment Reference (<code>deploy/.env.example</code>)</h3>
+        <div class="code-card">
+          <div class="code-bar">
+            <span class="code-lang">dotenv — Mailcow Implicit TLS (:465 SMTPS) or STARTTLS (:587) Configuration</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>CANDEL_DATA_DIR=/data
+CANDEL_BIND=0.0.0.0:8787
+CANDEL_PORT=8787
+CANDEL_UPSTREAM_SYMBOL=BTCUSDT
+
+# Mailcow SMTP (:465 Implicit TLS SMTPS or :587 STARTTLS) + REST Health API
+CANDEL_MAILCOW_HOST=mail.yourdomain.com
+CANDEL_MAILCOW_PORT=465
+CANDEL_MAILCOW_USER=noreply@yourdomain.com
+CANDEL_MAILCOW_PASS=your-app-specific-mailcow-password
+CANDEL_MAILCOW_FROM="Candel Security &lt;noreply@yourdomain.com&gt;"
+CANDEL_MAILCOW_API_URL=https://mail.yourdomain.com
+CANDEL_MAILCOW_API_KEY=your-mailcow-read-only-api-key</code></pre>
+        </div>
+
+        <div class="callout">
+          <strong>Bare-Metal Raspberry Pi 5 systemd Option:</strong> Running natively without Docker? Copy <code>deploy/rpi5/candel-daemon.service</code> to <code>/etc/systemd/system/</code> (enforces <code>MemoryMax=256M</code>, <code>CPUQuota=40%</code>, and <code>ProtectSystem=strict</code>) alongside <code>deploy/Caddyfile</code>.
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 3: CANDEL CLI & CLAUDE DESKTOP / CURSOR STDIO MCP          -->
+      <!-- ================================================================== -->
+      <section class="island doc-section" id="cli-mcp" data-searchable>
+        <div class="eyebrow">
+          <span class="badge-outline">03 / CLI &amp; MODEL CONTEXT PROTOCOL</span>
+          <span class="badge-accent">MCP 2024-11-05 · stdio &amp; HTTP</span>
+        </div>
+        <h2>3. <code>candel</code> CLI &amp; Claude Desktop / Cursor <code>stdio</code> MCP Setup</h2>
+        <p>
+          The standalone <code>candel</code> binary gives quant developers and AI coding agents direct command-line access to zero-lookahead backtesting, 5-Agent autonomous alpha discovery, pure-Rust <code>FIX 4.4</code> + <code>CRO</code> crossing simulation, <code>.wasm</code> plugin scaffolding, and a native <code>stdio</code> JSON-RPC 2.0 <strong>Model Context Protocol (MCP)</strong> server.
+        </p>
+
+        <h3 id="mcp-configs">Paste-Ready MCP Configuration (Claude Desktop &amp; Cursor)</h3>
+        <div class="tab-bar" data-tabs="mcp">
+          <button class="tab-btn active" type="button" data-tab-target="mcp-claude">claude_desktop_config.json</button>
+          <button class="tab-btn" type="button" data-tab-target="mcp-cursor">.cursor/mcp.json</button>
+          <button class="tab-btn" type="button" data-tab-target="mcp-http">Daemon HTTP /mcp</button>
+        </div>
+
+        <div class="tab-panel active" id="mcp-claude" data-tab-group="mcp">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-lang">json — ~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%\Claude\claude_desktop_config.json</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>{
+  "mcpServers": {
+    "candel-quant": {
+      "command": "candel",
+      "args": ["mcp"],
+      "env": {
+        "CANDEL_DATA_DIR": "/Users/you/.local/share/candel"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="mcp-cursor" data-tab-group="mcp">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-lang">json — .cursor/mcp.json (Workspace or ~/.cursor/mcp.json Global)</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>{
+  "mcpServers": {
+    "candel": {
+      "command": "candel",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="mcp-http" data-tab-group="mcp">
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-lang">bash — Query Headless candel-daemon JSON-RPC 2.0 MCP Endpoint Over HTTP</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>curl -fsS -X POST http://127.0.0.1:8787/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</code></pre>
+          </div>
+        </div>
+
+        <h3><code>candel</code> Quant CLI Subcommands</h3>
+        <div class="code-card">
+          <div class="code-bar">
+            <span class="code-lang">bash — Backtesting, 5-Agent Alpha Discovery, FIX 4.4 Validation &amp; .wasm Toolchain</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code># 1. Run deterministic zero-lookahead Candel Script / Pine v5 backtest + 500-path Monte Carlo
+candel backtest --symbol BTCUSDT --bars 500 --script ./strategies/ema_rsi.candel
+candel backtest --symbol NVDA --pine ./strategies/bb_rsi.pine --json
+
+# 2. Run 5-Agent Autonomous Alpha Pipeline (CPCV/DSR + Barra 6-Factor + 3-State HMM/BOCPD)
+candel alpha --symbol ETHUSDT --generations 12 --bars 600 --json
+
+# 3. Frame &amp; verify FIX 4.4 session/orders + FIDO2 attestation + 4-Pod Prop CRO Crossing
+candel fix --symbol NVDA --side buy --qty 2500 --enclave fido2
+
+# 4. Institutional Execution SOR/TCA, 3D Options Vol, Sovereign NSS Macro RAG &amp; .clake L3 MBO
+candel exec --symbol BTCUSDT --algo almgren_chriss --side buy --notional 250000
+candel options --symbol SPY --preset iron_condor --bars 250
+candel macro --symbol BTCUSDT --shock -25 --query "FOMC liquidity breakout"
+candel lake --symbol BTCUSDT --bars 500 --events-per-bar 64
+
+# 5. Scaffold &amp; verify a zero-ambient-authority #![no_std] Rust .wasm indicator plugin
+candel wasm init adaptive_kalman_z
+cargo build --manifest-path adaptive_kalman_z/Cargo.toml --release --target wasm32-unknown-unknown
+candel wasm verify adaptive_kalman_z/target/wasm32-unknown-unknown/release/adaptive_kalman_z.wasm
+candel wasm verify --builtin
+
+# 6. Launch native line-delimited JSON-RPC 2.0 stdio MCP server (7 quant tools)
+candel mcp</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exposed MCP Tool</th>
+                <th>Engine Crate</th>
+                <th>Capabilities Returned to AI Agent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>candel_backtest_strategy</code></td>
+                <td><code>candel-script</code> / <code>backtest</code></td>
+                <td>Runs zero-lookahead Candel Script or auto-transpiled Pine Script v5 with spread/slippage/fees and a 500-path Monte Carlo tear sheet.</td>
+              </tr>
+              <tr>
+                <td><code>candel_discover_alpha_hmm</code></td>
+                <td><code>candel-alpha</code></td>
+                <td>Executes the 5-Agent Autonomous Alpha pipeline (<code>CPCV</code>, <code>DSR</code>, <code>3×</code> spread stress), Barra 6-Factor neutralization, and 3-State Gaussian <code>HMM</code>/<code>BOCPD</code> regime inference.</td>
+              </tr>
+              <tr>
+                <td><code>candel_simulate_algo_sor</code></td>
+                <td><code>candel-exec</code></td>
+                <td>Simulates <code>TWAP</code>, <code>VWAP</code>, <code>POV</code>, <code>Iceberg</code>, and <code>Almgren-Chriss</code> Optimal IS slicing, 9-venue <code>SOR</code>, <code>OFI</code> guards, and Perold Post-Trade <code>TCA</code>.</td>
+              </tr>
+              <tr>
+                <td><code>candel_calibrate_options_3d</code></td>
+                <td><code>candel-options</code></td>
+                <td>Calibrates arbitrage-free 119-node Gatheral <code>SVI</code> + Hagan <code>SABR</code> 3D vol surfaces with 1st–3rd order portfolio Greeks and <code>Spot × IV</code> stress matrices.</td>
+              </tr>
+              <tr>
+                <td><code>candel_macro_temporal_rag</code></td>
+                <td><code>candel-macro</code></td>
+                <td>Builds Svensson 6-parameter <code>NSS</code> US Treasury &amp; ECB Bund yield curves with shocks, Fed Net Liquidity, and Zero-Lookahead Candle-Pinned Temporal Vector RAG.</td>
+              </tr>
+              <tr>
+                <td><code>candel_fix44_prop_cro</code></td>
+                <td><code>candel-fix</code></td>
+                <td>Executes verified <code>FIX 4.4</code> Prime/ECN sessions (<code>35=A/2/D/8</code>), <code>FIDO2</code>/TPM2/Secure Enclave attestation, and Prop-Desk <code>CRO</code> internal mid crossing.</td>
+              </tr>
+              <tr>
+                <td><code>candel_lake_benchmark</code></td>
+                <td><code>candel-lake</code></td>
+                <td>Benchmarks <code>.clake</code> (<code>CLK1</code>) columnar L3 Market-By-Order compression, orderbook <code>OFI</code>/<code>VPIN</code> replay, and WGSL <code>@compute</code> 3D cube sweeps (plus Daemon HTTP <code>/mcp</code> exposes <code>candel_get_command_schema</code>, <code>candel_council_convene</code> &amp; <code>candel_strategy_lab</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 4: CANDEL SCRIPT DSL, PINE V5 & .WASM INDICATOR ABI        -->
+      <!-- ================================================================== -->
+      <section class="island doc-section" id="dsl-wasm" data-searchable>
+        <div class="eyebrow">
+          <span class="badge-outline">04 / QUANT PROGRAMMING &amp; SANDBOX</span>
+          <span class="badge-emerald">Zero Lookahead · Fuel Metered</span>
+        </div>
+        <h2>4. Candel Script DSL, Pine Script v5 Transpiler &amp; <code>.wasm</code> Indicator ABI</h2>
+        <p>
+          Candel ships two deterministic, fuel-metered execution runtimes: <strong>Candel Script</strong> (with a built-in TradingView <strong>Pine Script v5</strong> transpiler in <code>crates/candel-script</code>) and a pure-Rust zero-import <strong>WebAssembly (<code>\0asm</code>) Indicator VM</strong> (<code>crates/candel-wasm</code>).
+        </p>
+
+        <div class="grid-2">
+          <div>
+            <h3>TradingView Pine Script v5 Input</h3>
+            <div class="code-card">
+              <div class="code-bar">
+                <span class="code-lang">pine — //@version=5 Strategy</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>//@version=5
+strategy("Pine v5 Institutional BB + RSI", overlay=true)
+len = input.int(20, "BB Length")
+mult = input.float(2.0, "BB StdDev")
+rsiLen = input.int(14, "RSI Length")
+
+[basis, upper, lower] = ta.bb(close, len, mult)
+r = ta.rsi(close, rsiLen)
+
+plot(basis, title="BB Basis", color=color.amber)
+plot(upper, title="BB Upper", color=color.aqua)
+plot(lower, title="BB Lower", color=color.purple)
+
+longCond = ta.crossover(close, lower) and r &lt; 42
+shortCond = ta.crossunder(close, upper) and r &gt; 58
+
+if longCond
+    strategy.entry("Long", strategy.long)
+if shortCond
+    strategy.entry("Short", strategy.short)</code></pre>
+            </div>
+          </div>
+
+          <div>
+            <h3>Native Candel Script DSL (Zero-Lookahead <code>[1]</code>)</h3>
+            <div class="code-card">
+              <div class="code-bar">
+                <span class="code-lang">candel-script — Strict Historical Indexing</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>// Built-in series: open, high, low, close, volume
+let fast = ema(close, 9)
+let slow = ema(close, 21)
+let mom  = close - close[1]   // Valid: prior bar [1]
+// let bad = close[-1]        // REJECTED: zero-lookahead invariant!
+
+let trend_rsi = rsi(close, 14)
+let vol_atr   = atr(14)
+
+plot(fast, "EMA 9", "#14b897")
+plot(slow, "EMA 21", "#b4c5ff")
+
+let go_long  = crossover(fast, slow) and trend_rsi &gt; 45 and mom &gt; 0
+let go_short = crossunder(fast, slow) and trend_rsi &lt; 55
+
+signal_long(go_long, "EMA 9/21 Bullish Cross")
+signal_short(go_short, "EMA 9/21 Bearish Cross")
+alert(go_long, "Momentum Long Triggered")</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>DSL Category</th>
+                <th>Built-In Identifiers &amp; Functions</th>
+                <th>Determinism &amp; Sandbox Guarantee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bar Series &amp; Lookback</strong></td>
+                <td><code>open</code>, <code>high</code>, <code>low</code>, <code>close</code>, <code>volume</code>, <code>series[k]</code> (<code>k &gt;= 1</code>)</td>
+                <td>Returns <code>None</code> during warmup (<code>bar_idx &lt; k</code>); strictly rejects negative future offsets (<code>close[-1]</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Indicators &amp; Volatility</strong></td>
+                <td><code>sma(s, n)</code>, <code>ema(s, n)</code>, <code>wma(s, n)</code>, <code>rsi(s, n)</code>, <code>atr(n)</code>, <code>stdev(s, n)</code>, <code>vwap()</code>, <code>bb_basis/upper/lower(s, n, k)</code>, <code>macd_line/signal/hist(s, f, sl, sig)</code></td>
+                <td>Exact <code>O(1)</code> recurrence matching <code>candel-compute</code> across live charts and walk-forward backtests.</td>
+              </tr>
+              <tr>
+                <td><strong>Signals, Plots &amp; Fuel</strong></td>
+                <td><code>crossover(a, b)</code>, <code>crossunder(a, b)</code>, <code>plot(s, name, hex)</code>, <code>hline(val, name, hex)</code>, <code>signal_long(c, msg)</code>, <code>signal_short(c, msg)</code>, <code>alert(c, msg)</code></td>
+                <td>Enforces <code>SandboxLimits</code> CPU fuel budget, max plots, and next-bar open / slippage-adjusted execution fills.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="wasm-tutorial"><code>#![no_std]</code> Rust <code>.wasm</code> Indicator Plugin ABI Tutorial</h3>
+        <p>
+          Custom binary indicators run inside <code>crates/candel-wasm</code> with <strong>zero WASI filesystem or socket imports</strong>, bounded linear memory (<code>&lt;= 1 MiB</code>), and per-bar instruction fuel metering. Drop any compiled <code>.wasm</code> module exporting <code>on_bar(f64, f64, f64, f64, f64) -&gt; f64</code> (and optional <code>init(f64)</code>) into <code>&lt;CANDEL_DATA_DIR&gt;/plugins/</code> alongside the built-in <code>kalman_adaptive_trend.wasm</code>, <code>ehlers_supersmoother.wasm</code>, and <code>orderflow_delta_z.wasm</code> modules.
+        </p>
+
+        <div class="code-card">
+          <div class="code-bar">
+            <span class="code-lang">rust — src/lib.rs (#![no_std] wasm32-unknown-unknown Indicator ABI)</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>#![no_std]
+
+use core::panic::PanicInfo;
+
+#[panic_handler]
+fn panic(_info: &amp;PanicInfo) -&gt; ! {
+    loop {}
+}
+
+static mut ALPHA: f64 = 0.125;
+static mut STATE: f64 = f64::NAN;
+
+/// Optional lifecycle hook invoked once before bar streaming with user parameter.
+#[no_mangle]
+pub extern "C" fn init(period: f64) {
+    let n = if period &lt; 1.0 { 1.0 } else { period };
+    unsafe {
+        ALPHA = 2.0 / (n + 1.0);
+        STATE = f64::NAN;
+    }
+}
+
+/// Required bar callback evaluated on every OHLCV candle under per-bar CPU fuel cap.
+/// Return `f64::NAN` during warmup bars; finite values render automatically on chart panes.
+#[no_mangle]
+pub extern "C" fn on_bar(open: f64, high: f64, low: f64, close: f64, volume: f64) -&gt; f64 {
+    let typical = (high + low + close) / 3.0;
+    let body_impulse = if high &gt; low { (close - open) / (high - low) } else { 0.0 };
+    let v_boost = if volume &gt; 0.0 { 1.0 + 0.05 * body_impulse } else { 1.0 };
+
+    unsafe {
+        if STATE.is_nan() {
+            STATE = typical;
+        } else {
+            let k = (ALPHA * v_boost).clamp(0.01, 0.95);
+            STATE = k * typical + (1.0 - k) * STATE;
+        }
+        STATE
+    }
+}</code></pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-bar">
+            <span class="code-lang">toml &amp; bash — Cargo.toml + Compile, Verify &amp; Hot-Reload</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code># Cargo.toml:
+# [package]
+# name = "my_vwma_filter"
+# version = "0.1.0"
+# edition = "2021"
+# [lib]
+# crate-type = ["cdylib"]
+# [profile.release]
+# opt-level = "s"
+# lto = true
+# strip = "symbols"
+# panic = "abort"
+
+rustup target add wasm32-unknown-unknown
+cargo build --release --target wasm32-unknown-unknown
+candel wasm verify target/wasm32-unknown-unknown/release/my_vwma_filter.wasm
+cp target/wasm32-unknown-unknown/release/my_vwma_filter.wasm ~/.local/share/candel/plugins/</code></pre>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 5: INSTITUTIONAL ENGINES REFERENCE                         -->
+      <!-- ================================================================== -->
+      <section class="island doc-section" id="engines" data-searchable>
+        <div class="eyebrow">
+          <span class="badge-outline">05 / INSTITUTIONAL ENGINES REFERENCE</span>
+          <span class="badge-emerald">23+ Workspace Crates · Pure Rust</span>
+        </div>
+        <h2 id="engines-gen2">5. Institutional Quant, Macro &amp; Execution Engines Reference</h2>
+        <p>
+          Every institutional engine compiles identically to native <code>x86_64</code>/<code>ARM64</code> machine code (<code>candel-desktop</code>, <code>candel-daemon</code>, <code>candel</code> CLI) and standalone <code>wasm32-unknown-unknown</code> WebAssembly (<code>candel.app/app/</code>).
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title"><code>candel-lake</code> — Columnar <code>.clake</code> L3 MBO &amp; VPIN</span>
+              <span class="badge-outline">Phase 7</span>
+            </div>
+            <p>
+              Lossless <code>CLK1</code> Structure-of-Arrays L3 Market-By-Order (<code>Add</code>/<code>Modify</code>/<code>Cancel</code>/<code>Trade</code>) lakehouse with SHA-256 block manifests, 64-byte cache-line-aligned (<code>#[repr(align(64))]</code>) lock-free <code>SPSC</code> tick ring buffers, López de Prado Volume / Dollar / Tick-Imbalance Bars, <strong>VPIN</strong> order-flow toxicity alerts, and <code>@compute @workgroup_size(64)</code> WGSL 3D parameter cube sweeps.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title"><code>candel-options</code> — 3D <code>SVI</code>+<code>SABR</code> &amp; 3rd-Order Greeks</span>
+              <span class="badge-outline">Phase 8</span>
+            </div>
+            <p>
+              Calibrates arbitrage-free 119-node (<code>0DTE</code>–<code>180D</code> × <code>0.80</code>–<code>1.20</code> moneyness) Gatheral raw <code>SVI</code> and Hagan <code>SABR</code> implied volatility surfaces with <code>25Δ Risk Reversal</code>/<code>25Δ Butterfly</code>, Barone-Adesi-Whaley American pricing, exact <strong>Δ, Γ, Θ/day, ν/1%, ρ, Vanna, Charm, Vomma &amp; Speed</strong>, multi-leg payoff builder, and <code>5 × 7</code> <code>Spot × IV</code> Stress Matrix.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title"><code>candel-exec</code> — Almgren-Chriss <code>SOR</code> &amp; Perold <code>TCA</code></span>
+              <span class="badge-outline">Phase 9</span>
+            </div>
+            <p>
+              Parent→child institutional trajectory slicers (<code>TWAP</code>, Intraday U-Curve <code>VWAP</code>, <code>POV</code>, Synthetic <code>Iceberg</code>, and <strong>Almgren-Chriss Optimal Implementation Shortfall</strong>), <code>FIFO</code> queue-position &amp; <code>OFI</code> adverse-selection re-pegging, 9-venue Crypto + US Equities Smart Order Router (Binance, Bybit, Coinbase, Hyperliquid, OKX, NASDAQ, Arca, BZX, IEX), and Perold post-trade <strong>TCA</strong> attribution.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title"><code>candel-alpha</code> — 5-Agent CPCV/DSR, Barra &amp; <code>HMM</code>/<code>BOCPD</code></span>
+              <span class="badge-outline">Phase 10</span>
+            </div>
+            <p>
+              Closed-loop 5-Agent pipeline (<strong>Hypothesis → Symbolic AST Genetic Evolver → Purged CPCV/DSR Auditor → 3× Spread Stress-Tester → Shadow-Paper Candel Script Promoter</strong>), cross-sectional <strong>Barra 6-Factor Risk Neutralizer</strong> (Beta, Size, Momentum, Reversal, Vol, Liquidity), and pure-Rust <strong>3-State Gaussian HMM + Adams-MacKay BOCPD + 2-Layer GELU/tanh Tensor Regime Scorer</strong>.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title"><code>candel-macro</code> — Svensson <code>NSS</code> &amp; Zero-Lookahead RAG</span>
+              <span class="badge-emerald">Phase 11 · ?dock=macro</span>
+            </div>
+            <p>
+              Svensson (1994) 6-parameter Nelson-Siegel-Svensson (<code>NSS</code>) sovereign US Treasury &amp; ECB Bund yield curves (<code>1M</code>–<code>30Y</code>) with FOMC/CPI shock deltas, <code>2s10s</code>/<code>3m10y</code>, SOFR-IORB, Fed Net Liquidity (<code>Walcl - TGA - RRP</code>), Point-in-Time SEC EDGAR (<code>10-Q</code>/<code>8-K</code>/<code>Form 4</code>/<code>13F</code>) + On-Chain Whale/Hyperliquid overlays, and strict <code>&lt;= bar.timestamp_ns</code> <strong>Zero-Lookahead Candle-Pinned Temporal Vector RAG</strong>.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title"><code>candel-fix</code> — <code>FIX 4.4</code>, <code>FIDO2</code> Enclave &amp; Prop <code>CRO</code></span>
+              <span class="badge-emerald">Phase 12 · ?dock=fix</span>
+            </div>
+            <p>
+              Pure-Rust deterministic <code>FIX 4.4</code> wire engine (<code>8=FIX.4.4</code>, exact <code>9=BodyLength</code>, modulo-256 <code>10=CheckSum</code>, <code>35=A/0/2/D/8</code>), cryptographic hardware enclave attestation (<code>FIDO2 / YubiKey</code>, <code>Windows Hello TPM 2.0</code>, <code>macOS Secure Enclave</code>), and <code>QUIC / TLS 1.3 mTLS</code> 4-Pod Prop <code>CRO</code> Risk Mesh computing <code>99% VaR</code>/<code>CVaR</code> with <strong>Internal Pod Crossing at Mid</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 6: REST, WEBSOCKET & WASM JSON-RPC API REFERENCE           -->
+      <!-- ================================================================== -->
+      <section class="island doc-section" id="api-ref" data-searchable>
+        <div class="eyebrow">
+          <span class="badge-outline">06 / API &amp; WIRE REFERENCE</span>
+          <span class="badge-accent">REST · WebSocket · WASM ABI</span>
+        </div>
+        <h2>6. REST, WebSocket &amp; WASM JSON-RPC API Reference</h2>
+        <p>
+          <code>candel-daemon</code> exposes all quant, sync, cluster, mobile kill-switch, WebSocket, and MCP endpoints on <code>http://127.0.0.1:8787</code> (and behind <code>deploy/Caddyfile</code> TLS). Browser clients at <a href="../app/">candel.app/app/</a> invoke the exact same Rust engines directly in linear memory via <code>candel_wasm_rpc</code>.
+        </p>
+
+        <h3><code>candel-daemon</code> HTTP REST &amp; WebSocket Endpoints</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Route</th>
+                <th>Purpose &amp; Payload Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="method-get">GET</span></td>
+                <td><code>/health</code></td>
+                <td>Liveness probe returning <code>service</code>, <code>version</code>, <code>status: "ok"</code>, and active <code>feed_subscribers</code> (used by Docker <code>HEALTHCHECK</code>).</td>
+              </tr>
+              <tr>
+                <td><span class="method-get">GET</span></td>
+                <td><code>/api/v1/candles?exchange=BINANCE&amp;ticker=BTCUSDT&amp;tf=15m&amp;limit=250</code></td>
+                <td>Fetches multi-asset OHLCV bars via <code>MarketRouter</code> (Binance, Coinbase, Hyperliquid, Yahoo Finance Stocks/ETFs) with local binary store cache.</td>
+              </tr>
+              <tr>
+                <td><span class="method-ws">WS</span></td>
+                <td><code>/api/v1/ws</code></td>
+                <td>Real-time bidirectional WebSocket streaming live trade/candle ticks and broadcasting <code>CommandEnvelope</code> Human–AI chart mutations.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/script/run</code> · <code>/api/v1/backtest/run</code></td>
+                <td>Executes sandboxed Candel Script / transpiled Pine v5 and returns plots, signals, Sharpe, Sortino, equity curve, and Monte Carlo percentiles.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/lake/benchmark</code> · <code>/api/v1/cluster/cube-sweep</code></td>
+                <td>Synthesizes/replays <code>CLK1</code> L3 MBO ticks, computes <code>VPIN</code> toxicity series, and runs parallel 3D parameter cube sweeps.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/options/analyze</code></td>
+                <td>Calibrates 119-node 3D <code>SVI</code>+<code>SABR</code> surface, BAW American prices, 1st–3rd order Greeks, and multi-leg <code>5×7</code> <code>Spot×IV</code> stress matrices.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/exec/simulate</code></td>
+                <td>Runs <code>TWAP</code>/<code>U-VWAP</code>/<code>POV</code>/<code>Iceberg</code>/<code>Almgren-Chriss</code> child slicing, 9-venue <code>SOR</code> routing, and Perold <code>TCA</code> decomposition.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/alpha/run</code></td>
+                <td>Executes 5-Agent Autonomous Alpha discovery (<code>CPCV</code>/<code>DSR</code>), Barra 6-Factor neutralization, and 3-State <code>HMM</code> + <code>BOCPD</code> regime scoring.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/macro/analyze</code></td>
+                <td>Runs Svensson 6-param <code>NSS</code> US/ECB yield curves, FOMC/CPI shocks, SEC EDGAR + On-Chain overlays, and <code>&lt;= bar.timestamp_ns</code> Temporal Vector RAG.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/fix/simulate</code></td>
+                <td>Frames pure-Rust <code>FIX 4.4</code> messages (<code>35=A/0/2/D/8</code>), verifies <code>FIDO2</code>/TPM/Enclave attestation, and runs 4-Pod <code>CRO</code> Internal Crossing at Mid.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/sync/push</code> · <code>/api/v1/sync/pull</code></td>
+                <td>Blinded <code>XChaCha20-Poly1305</code> CRDT envelope sync keyed strictly by <code>ch_&lt;20 hex&gt;</code> channel hash.</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/api/v1/mobile/kill-switch</code> · <span class="method-get">GET</span> <code>/api/v1/mobile/status</code></td>
+                <td>1-Tap Emergency Flatten-All &amp; Pre-Trade <code>RiskEngine</code> Lockout controlled from the OLED Mobile Companion PWA (<code>/mobile</code>).</td>
+              </tr>
+              <tr>
+                <td><span class="method-post">POST</span></td>
+                <td><code>/mcp</code></td>
+                <td>JSON-RPC 2.0 Model Context Protocol endpoint (<code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>REST Example: Sovereign <code>NSS</code> &amp; Temporal RAG + <code>FIX 4.4</code></h3>
+            <div class="code-card">
+              <div class="code-bar">
+                <span class="code-lang">bash — curl against candel-daemon (:8787)</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code># Sovereign NSS Yield Curve + Zero-Lookahead Temporal Vector RAG
+curl -fsS -X POST http://127.0.0.1:8787/api/v1/macro/analyze \
+  -H "Content-Type: application/json" \
+  -d '{
+    "exchange": "BINANCE",
+    "ticker": "BTCUSDT",
+    "tf": "15m",
+    "fomc_shock_bps": -25.0,
+    "cpi_surprise_bps": -15.0,
+    "query": "Explain multi-sigma breakout liquidity catalyst"
+  }'
+
+# Pure-Rust FIX 4.4 + FIDO2 Enclave + 4-Pod Prop CRO Crossing
+curl -fsS -X POST http://127.0.0.1:8787/api/v1/fix/simulate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "symbol": "BTCUSDT",
+    "side": "BUY",
+    "quantity": 4.5,
+    "limit_price": 96400.0,
+    "enclave_provider": "Fido2YubiKey"
+  }'</code></pre>
+            </div>
+          </div>
+
+          <div>
+            <h3>Browser <code>candel-web-wasm</code> Linear-Memory JSON-RPC ABI</h3>
+            <div class="code-card">
+              <div class="code-bar">
+                <span class="code-lang">javascript — Direct Zero-Import wasm32-unknown-unknown RPC</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>// Supported methods in candel_web_wasm.wasm:
+//   engine_info, compute_chart_bundle, dispatch_command, undo, redo,
+//   transpile_pine, run_backtest, run_parameter_sweep, run_portfolio_backtest,
+//   lake_mbo_benchmark, options_analyze, exec_simulate, alpha_run,
+//   macro_analyze, fix_simulate, sync_derive_channel, sync_seal, sync_open,
+//   hub_list, hub_publish
+
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+function callCandelWasm(exports, method, params = {}) {
+  const reqBytes = enc.encode(JSON.stringify({ method, params }));
+  const reqPtr = exports.candel_wasm_alloc(reqBytes.length);
+  new Uint8Array(exports.memory.buffer, reqPtr, reqBytes.length).set(reqBytes);
+
+  const packed = exports.candel_wasm_rpc(reqPtr, reqBytes.length);
+  exports.candel_wasm_free(reqPtr, reqBytes.length);
+
+  const outPtr = Number(packed &gt;&gt; 32n);
+  const outLen = Number(packed &amp; 0xffffffffn);
+  const json = dec.decode(new Uint8Array(exports.memory.buffer, outPtr, outLen));
+  exports.candel_wasm_free(outPtr, outLen);
+  return JSON.parse(json);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Island -->
+      <footer class="island footer-island">
+        <div>&copy; 2026 <strong>MahanYTT</strong> · Candel <code>v6.1.0</code> GA Documentation &amp; Quant SDK · Licensed under <code>GNU AGPL-3.0-or-later</code></div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="../">candel.app</a>
+          <a href="../app/">Web Terminal (/app)</a>
+          <a href="../mobile/">Mobile Kill-Switch (/mobile)</a>
+          <a href="../install.sh">install.sh</a>
+          <a href="https://github.com/MahanYTT/candel/releases/tag/v6.1.0">Release v6.1.0</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Copy-to-Clipboard for all code cards
+      document.querySelectorAll(".code-card").forEach((card) => {
+        const btn = card.querySelector(".copy-btn");
+        const code = card.querySelector("pre code");
+        if (!btn || !code) return;
+        btn.addEventListener("click", async () => {
+          const text = code.textContent || "";
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+            }
+            btn.textContent = "Copied ✓";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = "Copy";
+              btn.classList.remove("copied");
+            }, 1600);
+          } catch (_) {}
+        });
+      });
+
+      // 2. Interactive Tab Switchers (Install & MCP Configs)
+      document.querySelectorAll("[data-tabs]").forEach((bar) => {
+        const group = bar.getAttribute("data-tabs");
+        const buttons = bar.querySelectorAll(".tab-btn");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab-target");
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.querySelectorAll(`.tab-panel[data-tab-group="${group}"]`).forEach((panel) => {
+              panel.classList.toggle("active", panel.id === targetId);
+            });
+          });
+        });
+      });
+
+      // 3. Instant Client-Side Search Filter + Keyboard Shortcut (/ or Cmd/Ctrl+K)
+      const searchInput = document.getElementById("docSearchInput");
+      const countBadge = document.getElementById("searchCountBadge");
+      const clearHint = document.getElementById("searchClearHint");
+      const emptyState = document.getElementById("emptyFilterState");
+      const resetBtn = document.getElementById("resetFilterBtn");
+      const sections = Array.from(document.querySelectorAll(".doc-section"));
+      const sideLinks = Array.from(document.querySelectorAll("#sideNav .side-link"));
+
+      function applySearchFilter() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        if (!q) {
+          sections.forEach((sec) => sec.classList.remove("hidden-by-search"));
+          sideLinks.forEach((lnk) => lnk.classList.remove("hidden-by-search"));
+          emptyState.style.display = "none";
+          countBadge.textContent = sections.length + " Sections";
+          clearHint.textContent = "/";
+          return;
+        }
+
+        const tokens = q.split(/\s+/).filter(Boolean);
+        let matchedIds = new Set();
+        sections.forEach((sec) => {
+          const hay = (sec.textContent || "").toLowerCase();
+          const hit = tokens.every((t) => hay.includes(t));
+          sec.classList.toggle("hidden-by-search", !hit);
+          if (hit) matchedIds.add(sec.id);
+        });
+
+        sideLinks.forEach((lnk) => {
+          const secId = lnk.getAttribute("data-sec");
+          lnk.classList.toggle("hidden-by-search", !matchedIds.has(secId));
+        });
+
+        const count = matchedIds.size;
+        countBadge.textContent = count + (count === 1 ? " Match" : " Matches");
+        clearHint.textContent = "Esc";
+        emptyState.style.display = count === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", applySearchFilter);
+      clearHint.addEventListener("click", () => {
+        if (searchInput.value) {
+          searchInput.value = "";
+          applySearchFilter();
+        } else {
+          searchInput.focus();
+        }
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          applySearchFilter();
+          searchInput.focus();
+        });
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.key === "/" && document.activeElement !== searchInput) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (tag !== "INPUT" && tag !== "TEXTAREA") {
+            e.preventDefault();
+            searchInput.focus();
+            searchInput.select();
+          }
+        } else if (e.key === "Escape" && document.activeElement === searchInput) {
+          searchInput.value = "";
+          applySearchFilter();
+          searchInput.blur();
+        }
+      });
+
+      // 4. Sticky Sidebar Scrollspy
+      const mainLinks = Array.from(document.querySelectorAll("#sideNav .side-link:not(.side-sub)"));
+      function setActiveSection(id) {
+        mainLinks.forEach((lnk) => {
+          lnk.classList.toggle("active", lnk.getAttribute("href") === "#" + id);
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((en) => en.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              setActiveSection(visible[0].target.id);
+            }
+          },
+          { rootMargin: "-90px 0px -60% 0px", threshold: 0.05 }
+        );
+        sections.forEach((sec) => obs.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>

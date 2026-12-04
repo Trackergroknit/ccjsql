@@ -1,0 +1,76 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[workspace]
+resolver = "2"
+members = [
+    "crates/candel-core",
+    "crates/candel-store",
+    "crates/candel-feed",
+    "crates/candel-compute",
+    "crates/candel-orderflow",
+    "crates/candel-auth",
+    "crates/candel-broker",
+    "crates/candel-intel",
+    "crates/candel-sync",
+    "crates/candel-lake",
+    "crates/candel-options",
+    "crates/candel-exec",
+    "crates/candel-alpha",
+    "crates/candel-macro",
+    "crates/candel-fix",
+    "crates/candel-stream",
+    "crates/candel-ai",
+    "crates/candel-script",
+    "crates/candel-wasm",
+    "crates/candel-backtest",
+    "crates/candel-web-wasm",
+    "crates/candel-render",
+    "apps/candel-desktop",
+    "apps/candel-daemon",
+    "apps/candel-cli",
+]
+
+[workspace.package]
+version = "6.1.0"
+edition = "2021"
+authors = ["MahanYTT <https://github.com/MahanYTT>"]
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/MahanYTT/candel"
+homepage = "https://candel.app"
+
+[workspace.dependencies]
+base64 = "0.22"
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+schemars = { version = "0.8", features = ["uuid1"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+thiserror = "2.0"
+bytemuck = { version = "1.19", features = ["derive"] }
+wgpu = "23.0"
+tao = "0.38"
+wry = "0.58"
+tokio = { version = "1.41", features = ["rt-multi-thread", "macros", "net", "io-util", "signal", "sync", "time"] }
+axum = { version = "0.7", features = ["ws"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "rustls-tls-native-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+webpki-roots = "0.26"
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+sha2 = "0.10"
+webbrowser = "1.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+
+# Ultra-lean profile for ARM64 / low-memory server & wasm32 deployments
+[profile.rpi5]
+inherits = "release"
+lto = "fat"
+opt-level = "s"
+strip = "symbols"
+panic = "abort"

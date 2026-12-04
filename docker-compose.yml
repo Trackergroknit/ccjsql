@@ -1,0 +1,80 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Candel v6.1.0 GA — Self-Hosted Cloud, VPS & Raspberry Pi 5 Stack
+#
+# Quickstart (Local / LAN / SSH-tunneled / Reverse-proxied on 127.0.0.1:8787):
+#   cp deploy/.env.example .env
+#   docker compose up -d
+#
+# Automatic Let's Encrypt HTTPS + HTTP/3 Reverse Proxy (E2EE Relay, Cluster Worker & Mobile PWA):
+#   CANDEL_DOMAIN=relay.yourdomain.com docker compose --profile caddy up -d
+
+services:
+  candel-daemon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/mahanytt/candel-daemon:v6.1.0
+    container_name: candel-daemon
+    restart: unless-stopped
+    ports:
+      - "${CANDEL_HOST_BIND:-127.0.0.1}:8787:8787"
+    volumes:
+      - candel_data:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CANDEL_DATA_DIR: /data
+      CANDEL_BIND: ${CANDEL_BIND:-0.0.0.0:8787}
+      CANDEL_PORT: ${CANDEL_PORT:-8787}
+      CANDEL_UPSTREAM_SYMBOL: ${CANDEL_UPSTREAM_SYMBOL:-BTCUSDT}
+      RUST_LOG: ${RUST_LOG:-candel_daemon=info,candel_feed=info,candel_ai=info}
+      # Pure-Rust Mailcow SMTPS (:465) / STARTTLS (:587) OTP Verification & API Diagnostics
+      CANDEL_MAILCOW_HOST: ${CANDEL_MAILCOW_HOST:-}
+      CANDEL_MAILCOW_PORT: ${CANDEL_MAILCOW_PORT:-465}
+      CANDEL_MAILCOW_USER: ${CANDEL_MAILCOW_USER:-}
+      CANDEL_MAILCOW_PASS: ${CANDEL_MAILCOW_PASS:-}
+      CANDEL_MAILCOW_FROM: ${CANDEL_MAILCOW_FROM:-}
+      CANDEL_MAILCOW_API_URL: ${CANDEL_MAILCOW_API_URL:-}
+      CANDEL_MAILCOW_API_KEY: ${CANDEL_MAILCOW_API_KEY:-}
+      # Optional BYOK AI Providers for headless Copilot, 4-Agent Council & MCP tools
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OLLAMA_HOST: ${OLLAMA_HOST:-}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8787/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: candel-caddy
+    profiles: ["caddy", "tls"]
+    restart: unless-stopped
+    depends_on:
+      candel-daemon:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      CANDEL_DOMAIN: ${CANDEL_DOMAIN:-localhost}
+      CANDEL_ACME_EMAIL: ${CANDEL_ACME_EMAIL:-admin@example.com}
+      CANDEL_UPSTREAM: candel-daemon:8787
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  candel_data:
+    name: candel_data
+  caddy_data:
+    name: candel_caddy_data
+  caddy_config:
+    name: candel_caddy_config

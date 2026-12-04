@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candel — Open-Source Rust Charting &amp; Execution Terminal</title>
+  <meta name="description" content="Fast, open-source trading terminal built in Rust for desktop and web. Live market data, orderflow, backtesting, and local AI." />
+  <meta property="og:title" content="Candel — Open-Source Rust Charting &amp; Execution Terminal" />
+  <meta property="og:description" content="Fast, open-source trading terminal built in Rust for desktop and web. Live market data, orderflow, backtesting, and local AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://candel.app/" />
+  <meta property="og:image" content="https://candel.app/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://candel.app/og-card.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=14" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+<body>
+  <header class="hb">
+    <div class="hb-fade" aria-hidden="true"></div>
+    <div class="hb-glow" aria-hidden="true"></div>
+    <div class="hb-row">
+      <a class="hb-logo" href="#" aria-label="Candel">
+        <svg class="hb-mark" width="28" height="22" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+          <path d="M13.5 2C6.6 2 1 7.4 1 14C1 20.6 6.6 26 13.5 26C16.9 26 19.9 24.7 22.1 22.5L18.3 18.8C17.1 20 15.4 20.7 13.5 20.7C9.6 20.7 6.5 17.7 6.5 14C6.5 10.3 9.6 7.3 13.5 7.3C15.4 7.3 17.1 8 18.3 9.2L22.1 5.5C19.9 3.3 16.9 2 13.5 2Z" fill="currentColor"/>
+          <rect x="24.5" y="4" width="5.2" height="20" rx="2.6" fill="currentColor"/>
+          <rect x="31.5" y="9" width="3.5" height="10" rx="1.75" fill="#4f46e5"/>
+        </svg>
+        <span class="hb-wordmark">Candel</span>
+      </a>
+
+      <div class="hb-center">
+        <div class="hb-dock">
+          <nav class="hb-links" aria-label="Primary">
+            <span class="hb-pill" id="hb-pill" aria-hidden="true"></span>
+            <a class="hb-link" href="#features">Features</a>
+            <a class="hb-link" href="#install">Install</a>
+            <a class="hb-link" href="docs/">Docs</a>
+            <a class="hb-link" href="app/">Web App</a>
+          </nav>
+          <span class="hb-sep" aria-hidden="true"></span>
+          <a class="hb-github" href="https://github.com/MahanYTT/candel" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hb-right">
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" class="theme-opt" data-theme-set="light" aria-pressed="false" aria-label="Light mode">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="theme-opt" data-theme-set="dark" aria-pressed="true" aria-label="Dark mode">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <a class="hb-cta" data-smart-dl href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-Setup-windows-x86_64.exe">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Fast, open-source charting and execution.</h1>
+        <p class="hero-sub">
+          Native Rust terminal for desktop and web. Live market feeds, orderflow, backtesting, and local AI.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" id="hero-dl-btn" data-smart-dl href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-Setup-windows-x86_64.exe">Download for Windows</a>
+          <a class="btn btn-light" href="app/">Open Web App</a>
+        </div>
+
+        <div class="app-stage" aria-label="Candel live chart preview">
+          <div class="app-topbar">
+            <div class="app-topbar-left">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="seg-group" aria-label="Symbols">
+                <button class="seg-btn active" data-sym="BTC/USDT">BTC</button>
+                <button class="seg-btn" data-sym="ETH/USDT">ETH</button>
+                <button class="seg-btn" data-sym="NVDA">NVDA</button>
+                <button class="seg-btn" data-sym="SP500">SP500</button>
+                <button class="seg-btn" data-sym="EUR/USD">EUR/USD</button>
+              </div>
+              <div class="seg-group" aria-label="Timeframes">
+                <button class="seg-btn" data-tf="5m">5m</button>
+                <button class="seg-btn active" data-tf="15m">15m</button>
+                <button class="seg-btn" data-tf="1H">1H</button>
+                <button class="seg-btn" data-tf="4H">4H</button>
+              </div>
+            </div>
+            <div class="app-topbar-right">
+              <span class="venue-pill is-loading" id="hud-venue">● LIVE</span>
+              <div class="hud-price-wrap">
+                <span class="hud-price" id="hud-price">—</span>
+                <span class="hud-chg up" id="hud-chg">LIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-workspace">
+            <div class="tool-rail" aria-label="Tools">
+              <button class="tool-btn active" title="Pan &amp; Crosshair">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+              </button>
+              <button class="tool-btn" title="Trendline">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="20" x2="20" y2="4"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/></svg>
+              </button>
+              <button class="tool-btn" title="Fibonacci">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <button class="tool-btn" title="Zone">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/></svg>
+              </button>
+            </div>
+
+            <div class="chart-area">
+              <div class="chart-subbar">
+                <div class="ohlc-line" id="ohlc-line">
+                  <span>O <strong>—</strong></span>
+                  <span>H <strong>—</strong></span>
+                  <span>L <strong>—</strong></span>
+                  <span>C <strong>—</strong></span>
+                  <span>V <strong>—</strong></span>
+                </div>
+                <div class="layer-pills">
+                  <button class="layer-pill on" data-layer="ema">EMA</button>
+                  <button class="layer-pill on" data-layer="fib">Fibs</button>
+                  <button class="layer-pill on" data-layer="liquidity">Zones</button>
+                </div>
+              </div>
+              <div class="canvas-box">
+                <canvas id="chart-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap">
+        <h2 class="section-title">Built for speed and clarity.</h2>
+
+        <div class="bento-grid">
+          <div class="bento-tile">
+            <div class="tile-stage">
+              <div class="search-input-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7e8699" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="demo-search" type="text" placeholder="Search BTC, NVDA, SP500, GOLD, EUR/USD..." />
+              </div>
+              <div class="search-results" id="demo-results"></div>
+            </div>
+            <div>
+              <div class="tile-caption">Live multi-venue feeds.</div>
+              <div class="tile-sub">Stream real-time crypto, equities, indices, commodities, and FX with zero setup.</div>
+            </div>
+          </div>
+
+          <div class="bento-tile">
+            <div class="tile-stage">
+              <div class="layer-list">
+                <div class="layer-row">
+                  <div>
+                    <div class="layer-name">Liquidity Zones</div>
+                    <div class="layer-meta">Swing demand &amp; supply clusters</div>
+                  </div>
+                  <button class="switch on" data-switch="liquidity" aria-label="Toggle Liquidity Zones"></button>
+                </div>
+                <div class="layer-row">
+                  <div>
+                    <div class="layer-name">Fibonacci Levels</div>
+                    <div class="layer-meta">Visible swing retracements</div>
+                  </div>
+                  <button class="switch on" data-switch="fib" aria-label="Toggle Fibonacci Levels"></button>
+                </div>
+                <div class="layer-row">
+                  <div>
+                    <div class="layer-name">2.5R Risk Plan</div>
+                    <div class="layer-meta">ATR-calibrated stop &amp; target</div>
+                  </div>
+                  <button class="switch" data-switch="rr" aria-label="Toggle 2.5R Plan"></button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="tile-caption">Isolated AI overlays.</div>
+              <div class="tile-sub">Toggle or clear AI levels anytime without touching your own drawings.</div>
+            </div>
+          </div>
+
+          <div class="bento-tile">
+            <div class="tile-stage">
+              <div class="prov-pills">
+                <button class="prov-pill active" data-prov="openai">OpenAI</button>
+                <button class="prov-pill" data-prov="anthropic">Anthropic</button>
+                <button class="prov-pill" data-prov="gemini">Gemini</button>
+                <button class="prov-pill" data-prov="ollama">Ollama</button>
+              </div>
+              <div class="prov-readout">
+                <div class="prov-row">
+                  <span style="color: var(--ink-muted);">MODEL</span>
+                  <strong id="prov-model">gpt-4o</strong>
+                </div>
+                <div class="prov-row">
+                  <span style="color: var(--ink-muted);">MODE</span>
+                  <span id="prov-mode">BYOK · Vision</span>
+                </div>
+                <div class="prov-row">
+                  <span style="color: var(--ink-muted);">LATENCY</span>
+                  <span class="status-dot" id="prov-lat">420 ms</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="tile-caption">Bring your own model.</div>
+              <div class="tile-sub">Use your own API keys, run local Ollama models offline, or connect Claude and Cursor via MCP.</div>
+            </div>
+          </div>
+
+          <div class="bento-tile">
+            <div class="tile-stage dark-stage">
+              <div class="api-log">
+                <div><span class="api-ok">WASM</span> 120 FPS WebGL2 · Fixed-point 1e-8 pricing</div>
+                <div class="api-dim">L2 DOM · Footprints · 3D Options Vol · Smart Order Routing</div>
+                <div class="api-hi" style="margin-top:10px;" id="bt-summary">EMA 9/21 · Computing on live bars…</div>
+              </div>
+              <div class="mc-bar-wrap">
+                <span class="api-dim">Zero-lookahead live bar engine</span>
+                <button class="mini-run-btn" id="rerun-bt">Cycle EMA</button>
+              </div>
+            </div>
+            <div>
+              <div class="tile-caption">Instant backtesting &amp; execution.</div>
+              <div class="tile-sub">Run Pine v5, Candel Script, and WebAssembly indicators on live candles in milliseconds.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="install-card">
+          <div>
+            <h2 class="section-title" style="font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin-bottom: 10px;">Install in one command.</h2>
+            <p class="section-lead" style="margin-bottom: 18px;">
+              ~5 MB native app for Windows, macOS, and Linux — or self-host anywhere with Docker.
+            </p>
+            <div class="platform-links">
+              <a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-Setup-windows-x86_64.exe">Windows (.exe)</a>
+              <span>·</span>
+              <a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-macos-aarch64.dmg">macOS (.dmg)</a>
+              <span>·</span>
+              <a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-linux-x86_64.AppImage">Linux (.AppImage)</a>
+              <span>·</span>
+              <a href="https://github.com/MahanYTT/candel/releases/download/v6.1.0/Candel-linux-amd64.deb">Debian (.deb)</a>
+            </div>
+          </div>
+          <div class="cmd-box">
+            <div class="cmd-box-bar">
+              <div class="seg-group">
+                <button class="seg-btn active" data-cmd="shell">Shell</button>
+                <button class="seg-btn" data-cmd="docker">Docker</button>
+                <button class="seg-btn" data-cmd="source">Cargo</button>
+              </div>
+              <button class="copy-btn" id="copy-cmd">Copy</button>
+            </div>
+            <pre><code id="install-cmd">curl -fsSL https://candel.app/install.sh | sh</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>&copy; 2026 <strong>MahanYTT</strong> · AGPL-3.0</div>
+      <div class="footer-links">
+        <a href="app/">Web App</a>
+        <a href="mobile/">Mobile</a>
+        <a href="docs/">Docs</a>
+        <a href="https://github.com/MahanYTT/candel">GitHub</a>
+        <a href="https://github.com/MahanYTT/candel/releases/latest">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=14"></script>
+</body>
+</html>

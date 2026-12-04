@@ -1,0 +1,33 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "candel-daemon"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Ultra-lean ARM64/x86_64 backend daemon, Mailcow account server, E2EE XChaCha20-Poly1305 CRDT relay & MCP host for Candel (candel.app)."
+
+[dependencies]
+candel-ai = { path = "../../crates/candel-ai" }
+candel-auth = { path = "../../crates/candel-auth" }
+candel-backtest = { path = "../../crates/candel-backtest" }
+candel-core = { path = "../../crates/candel-core" }
+candel-feed = { path = "../../crates/candel-feed" }
+candel-script = { path = "../../crates/candel-script" }
+candel-store = { path = "../../crates/candel-store" }
+candel-sync = { path = "../../crates/candel-sync" }
+candel-lake = { path = "../../crates/candel-lake" }
+candel-options = { path = "../../crates/candel-options" }
+candel-exec = { path = "../../crates/candel-exec" }
+candel-alpha = { path = "../../crates/candel-alpha" }
+candel-macro = { path = "../../crates/candel-macro" }
+candel-fix = { path = "../../crates/candel-fix" }
+candel-stream = { path = "../../crates/candel-stream" }
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

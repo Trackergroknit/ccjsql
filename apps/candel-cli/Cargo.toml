@@ -1,0 +1,27 @@
+[package]
+name = "candel-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Command-line quant runner, .wasm plugin SDK scaffolder & native stdio MCP server for Candel (candel.app)."
+
+[[bin]]
+name = "candel"
+path = "src/main.rs"
+
+[dependencies]
+candel-alpha = { path = "../../crates/candel-alpha" }
+candel-backtest = { path = "../../crates/candel-backtest" }
+candel-core = { path = "../../crates/candel-core" }
+candel-exec = { path = "../../crates/candel-exec" }
+candel-fix = { path = "../../crates/candel-fix" }
+candel-lake = { path = "../../crates/candel-lake" }
+candel-macro = { path = "../../crates/candel-macro" }
+candel-options = { path = "../../crates/candel-options" }
+candel-script = { path = "../../crates/candel-script" }
+candel-wasm = { path = "../../crates/candel-wasm" }
+serde.workspace = true
+serde_json.workspace = true

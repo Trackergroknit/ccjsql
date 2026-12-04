@@ -1,0 +1,1852 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candel</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- ====================================================================
+         TOP HEADER BAR ISLAND (TradingView Controls + Frameless Titlebar)
+         ==================================================================== -->
+    <header class="island topbar-island" data-drag-region>
+      <div class="topbar-left">
+        <!-- Candel Vector Brand Mark -->
+        <div class="brand-chip" id="brandHomeBtn" title="Candel — Native Rust Trading & AI Terminal">
+          <span class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M13.5 5.2A7.5 7.5 0 1 0 13.5 18.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="16.5" y="7" width="3" height="10" rx="1.5" fill="#b4c5ff"/>
+            </svg>
+          </span>
+          <span class="brand-title">Candel</span>
+        </div>
+
+        <div class="v-sep"></div>
+
+        <!-- Symbol Search Trigger (Ctrl+K) -->
+        <button class="symbol-trigger" id="symbolSearchBtn" title="Symbol Search (Ctrl+K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20L16.2 16.2"/>
+          </svg>
+          <span id="topTickerText">NVDA</span>
+          <span id="topClassBadge" class="symbol-badge stock">STOCK</span>
+        </button>
+
+        <!-- Compare Symbol Overlay (+) -->
+        <button class="tb-btn icon-only" id="compareBtn" title="Compare or Overlay Symbol (%)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>
+          </svg>
+        </button>
+
+        <div class="v-sep"></div>
+
+        <!-- Timeframe Strip -->
+        <div class="tf-strip" id="tfStrip">
+          <button class="tf-btn" data-tf="1m">1m</button>
+          <button class="tf-btn" data-tf="5m">5m</button>
+          <button class="tf-btn is-active" data-tf="15m">15m</button>
+          <button class="tf-btn" data-tf="30m">30m</button>
+          <button class="tf-btn" data-tf="1h">1H</button>
+          <button class="tf-btn" data-tf="4h">4H</button>
+          <button class="tf-btn" data-tf="1D">1D</button>
+          <button class="tf-btn" data-tf="1W">1W</button>
+        </div>
+
+        <div class="v-sep"></div>
+
+        <!-- Chart Type Dropdown Trigger -->
+        <button class="tb-btn" id="chartTypeBtn" title="Chart Style">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M7 4v3M7 15v5M5 7h4v8H5zM17 3v5M17 16v5M15 8h4v8h-4z"/>
+          </svg>
+          <span id="chartTypeLabel">Candles</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+
+        <!-- Indicators (fx) Modal Trigger -->
+        <button class="tb-btn" id="indicatorsModalBtn" title="Indicators & Metrics (/)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l5-5 4 4 9-11"/><path d="M16 5h5v5"/>
+          </svg>
+          <span>Indicators</span>
+        </button>
+
+        <!-- Visible Range Volume Profile (VPVR) Quick Toggle -->
+        <button class="tb-btn is-active" id="vpvrToggleBtn" title="Toggle Visible Range Volume Profile (POC & 70% Value Area)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M20 5h-9M20 10H7M20 15h-6M20 19h-11"/>
+          </svg>
+          <span>VPVR</span>
+        </button>
+
+        <!-- Historical L2 Resting Liquidity Heatmap Layer Toggle -->
+        <button class="tb-btn" id="heatmapToggleBtn" title="Toggle Resting L2 Liquidity Heatmap Layer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M3 15h18"/>
+          </svg>
+          <span>Heatmap</span>
+        </button>
+
+        <!-- Options Gamma Exposure (GEX Walls + ±1σ Cone + Catalysts) -->
+        <button class="tb-btn" id="gexToggleBtn" title="Toggle Options GEX Walls, ±1σ Expiry Cone & Macro Catalysts">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4"/>
+          </svg>
+          <span>GEX</span>
+        </button>
+
+        <!-- Create Price Alert -->
+        <button class="tb-btn" id="quickAlertBtn" title="Add Price Alert (Alt+A)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span>Alert</span>
+        </button>
+
+        <!-- Bar Replay Mode -->
+        <button class="tb-btn" id="replayModeBtn" title="Bar Replay — Click any historical candle to slice & replay">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/>
+          </svg>
+          <span>Replay</span>
+        </button>
+
+        <!-- Open Quant Hub (SHA-256 Verified Strategy & Tear-Sheet Registry) -->
+        <button class="tb-btn" id="topQuantHubBtn" title="Open Quant Hub — SHA-256 Verified Strategies, Pine v5 & Walk-Forward Tear Sheets">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b4c5ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><path d="M12 22v-6.5M22 8.5l-10 7-10-7"/>
+          </svg>
+          <span>Quant Hub</span>
+        </button>
+      </div>
+
+      <!-- Native OS Window Drag Region -->
+      <div class="topbar-drag-spacer" data-drag-region></div>
+
+      <div class="topbar-right">
+        <!-- Multi-Chart Split Layout Switcher (1x1 / 2x1 / 2x2) -->
+        <button class="tb-btn" id="layoutMenuBtn" title="Multi-Chart Split Grid (1×1 / 2×1 / 2×2)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M12 3v18"/>
+          </svg>
+          <span id="layoutLabel" class="mono">1×1</span>
+        </button>
+
+        <!-- Inline AI Copilot Command Trigger (Ctrl+J) -->
+        <button class="tb-btn is-expressive" id="inlineAiToggleBtn" title="Inline Chart AI Command Bar (Ctrl+J)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+            <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+          </svg>
+          <span>Ask AI</span>
+        </button>
+
+        <div class="v-sep"></div>
+
+        <!-- Undo / Redo (CommandBus) -->
+        <button class="tb-btn icon-only" id="undoBtn" title="Undo (Ctrl+Z)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+          </svg>
+        </button>
+        <button class="tb-btn icon-only" id="redoBtn" title="Redo (Ctrl+Y)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
+          </svg>
+        </button>
+
+        <!-- Version / Auto-Updater Trigger -->
+        <button class="tb-btn mono" id="updaterBtn" title="Check for Updates">
+          <span id="versionLabel">v6.1.0</span>
+        </button>
+
+        <!-- Account & Mailcow Verification Trigger -->
+        <button class="tb-btn account-pill-btn" id="accountTopBtn" title="Candel Account, Mailcow Verification & Cloud Sync">
+          <span class="account-mini-dot" id="accountTopAvatar">G</span>
+          <span id="accountTopLabel" style="font-size:11px;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Account</span>
+        </button>
+
+        <!-- Full Settings & API Key Vault Center (Ctrl+,) -->
+        <button class="tb-btn icon-only" id="aiSettingsBtn" title="Settings, API Key Vault, Risk Guardrails & Mailcow (Ctrl+,)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="tb-btn icon-only" id="themeToggleBtn" title="Toggle Dark / Light Theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Toggle Right Sidebar -->
+        <button class="tb-btn icon-only is-active" id="sidebarToggleBtn" title="Toggle Right Panel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M15 3v18"/>
+          </svg>
+        </button>
+
+        <div class="v-sep"></div>
+
+        <!-- MA Music Bare Window Controls (14x14 crisp vector SVGs) -->
+        <div class="window-controls">
+          <button class="win-btn" id="winMinBtn" title="Minimize">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="win-btn" id="winMaxBtn" title="Maximize">
+            <svg id="winMaxSvg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <button class="win-btn win-close" id="winCloseBtn" title="Close">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         MAIN WORKSPACE ROW: Left Drawing Rail | Center Chart+Dock | Right Panel
+         ==================================================================== -->
+    <div class="workspace-row">
+      <!-- LEFT TRADINGVIEW DRAWING RAIL ISLAND -->
+      <aside class="island toolrail-island" id="drawingRail">
+        <button class="tool-btn is-active" data-tool="cursor" title="Crosshair / Select & Edit Objects (Esc)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2.5"/>
+          </svg>
+        </button>
+
+        <div class="h-sep"></div>
+
+        <button class="tool-btn" data-tool="trend_line" title="Trend Line (Alt+T)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M5 19L19 5"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="ray" title="Trend Ray">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 18L20 6"/><circle cx="4" cy="18" r="2"/><path d="M15 6h5v5"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="horizontal_line" title="Horizontal Line (Alt+H)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M3 12h18"/><circle cx="12" cy="12" r="2.2"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="horizontal_ray" title="Horizontal Ray">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M6 12h15"/><circle cx="6" cy="12" r="2.2"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="parallel_channel" title="Parallel Trend Channel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 15L19 5M5 20L20 10"/><circle cx="4" cy="15" r="1.7"/><circle cx="19" cy="5" r="1.7"/>
+          </svg>
+        </button>
+
+        <div class="h-sep"></div>
+
+        <button class="tool-btn" data-tool="fib_retracement" title="Fibonacci Retracement (Alt+F)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M3 5h18M3 10h18M3 15h18M3 19h18"/><path d="M5 19L19 5" stroke-dasharray="2 2"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" id="advToolsBtn" title="Pitchforks, Fib Extensions, Gann, XABCD Harmonics & Elliott Waves">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="4 18 9 6 15 15 20 5"/><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="15" r="1.7"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="anchored_vwap" title="Click-to-Anchor VWAP (AVWAP)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="5" cy="17" r="2.3"/><path d="M7 16c3-6 7-8 13-9"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="frvp" title="Fixed-Range Volume Profile (Drag Range)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round">
+            <path d="M5 4v16M19 4v16M5 8h9M5 12h13M5 16h7"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="rectangle" title="Rectangle / Supply & Demand Zone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="4" y="6" width="16" height="12" rx="2"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="long_position" title="Long Position Risk/Reward Tool">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <rect x="4" y="4" width="16" height="9" rx="1.5" stroke="#14b897"/>
+            <rect x="4" y="13" width="16" height="7" rx="1.5" stroke="#f23645"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="short_position" title="Short Position Risk/Reward Tool">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <rect x="4" y="4" width="16" height="7" rx="1.5" stroke="#f23645"/>
+            <rect x="4" y="11" width="16" height="9" rx="1.5" stroke="#14b897"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="callout" title="Text / Callout Note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M5 6h14M12 6v13M8 19h8"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn" data-tool="measure" title="Price & Date Range Ruler (or Shift + Drag)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v4M11 8v3M15 8v4"/>
+          </svg>
+        </button>
+
+        <div class="h-sep"></div>
+
+        <!-- Magnet Snap to OHLC -->
+        <button class="tool-btn" id="magnetBtn" title="Magnet Mode — Snap Drawings to Candle OHLC">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M6 8h3M15 8h3"/>
+          </svg>
+        </button>
+
+        <!-- 1-Click AI Structure Overlay -->
+        <button class="tool-btn" id="railAiStructureBtn" title="AI Auto-Map Institutional Structure & R:R">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b4c5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.1 5.1L19.2 10.2l-5.1 2.1L12 17.4l-2.1-5.1L4.8 10.2l5.1-2.1L12 3z"/>
+          </svg>
+        </button>
+
+        <!-- Hide/Show All Drawings -->
+        <button class="tool-btn" id="hideDrawingsBtn" title="Show / Hide Drawings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+
+        <!-- Clear Drawings -->
+        <button class="tool-btn" id="clearDrawingsBtn" title="Delete All Unlocked Drawings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>
+          </svg>
+        </button>
+      </aside>
+
+      <!-- CENTER COLUMN: MULTI-CHART GRID ISLAND + COLLAPSIBLE BOTTOM DOCK -->
+      <div class="center-column">
+        <section class="island chart-island">
+          <div class="chart-grid grid-1x1" id="chartGrid">
+            <!-- PANE 0: Primary Interactive Multi-Pane TradingView Stage -->
+            <div class="chart-stage" id="chartStage" data-pane="0">
+              <canvas id="chartGlCanvas" class="chart-gl-layer"></canvas>
+              <canvas id="chartCanvas"></canvas>
+
+              <!-- TradingView Top-Left Interactive Legend -->
+              <div class="tv-legend">
+                <div class="tv-legend-main">
+                  <span class="tv-symbol-title" id="legendSymbolBtn">
+                    <span id="liveDot" class="live-dot"></span>
+                    <span id="legendTitleText">NVDA · NVIDIA Corp. · 15m · YAHOO</span>
+                  </span>
+                  <button type="button" class="gpu-ws-badge mono" id="gpuWsTelemetryBadge" title="WebGL2 Instanced GLSL ES 3.00 (120 FPS) · Live Market Stream — Click to toggle WebGL2 GPU / Canvas2D">
+                    <span class="gpu-ws-dot" id="gpuWsDot"></span>
+                    <span id="gpuWsBadgeText">WebGL2 · LIVE 120 FPS</span>
+                  </button>
+                  <div class="tv-ohlc-row mono" id="legendOhlc"></div>
+                </div>
+                <div class="tv-ind-list" id="legendIndicators"></div>
+              </div>
+
+              <!-- Crosshair Y-Axis "+" Quick Action Button -->
+              <button class="crosshair-plus-btn" id="crosshairPlusBtn" title="Quick Actions at Crosshair Price">+</button>
+
+              <!-- Floating Glass Selected Object Property Bar -->
+              <div class="floating-obj-bar" id="floatingObjBar">
+                <span id="objBarType" style="font-size:11px;font-weight:600;padding:0 5px;color:var(--text-secondary);">Object</span>
+                <div class="v-sep"></div>
+                <button class="swatch-btn" data-color="#b4c5ff" style="background:#b4c5ff"></button>
+                <button class="swatch-btn" data-color="#14b897" style="background:#14b897"></button>
+                <button class="swatch-btn" data-color="#f23645" style="background:#f23645"></button>
+                <button class="swatch-btn" data-color="#f59e0b" style="background:#f59e0b"></button>
+                <button class="swatch-btn" data-color="#38bdf8" style="background:#38bdf8"></button>
+                <button class="swatch-btn" data-color="#ffffff" style="background:#ffffff"></button>
+                <div class="v-sep"></div>
+                <button class="tb-btn" id="objWidthBtn" title="Cycle Line Width">2px</button>
+                <button class="tb-btn" id="objDashBtn" title="Toggle Solid / Dashed">Solid</button>
+                <button class="tb-btn" id="objLabelBtn" title="Edit Text / Label">Label</button>
+                <button class="tb-btn" id="objPromoteBtn" title="Promote AI Drawing to Human Layer" style="display:none;color:var(--accent-pill);">Keep</button>
+                <button class="tb-btn" id="objLockBtn" title="Lock / Unlock">Unlock</button>
+                <button class="tb-btn icon-only" id="objDeleteBtn" title="Delete (Del)" style="color:var(--tv-down-bright);">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Inline Chart AI Command Bar (Ctrl+J) -->
+              <div class="inline-ai-bar" id="inlineAiBar">
+                <div class="inline-ai-input-row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b4c5ff" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 3l2.1 5.1L19.2 10.2l-5.1 2.1L12 17.4l-2.1-5.1L4.8 10.2l5.1-2.1L12 3z"/>
+                  </svg>
+                  <input
+                    type="text"
+                    id="inlineAiInput"
+                    class="inline-ai-input"
+                    placeholder="Ask Candel AI (with live Vision + OHLCV) to map structure, AVWAP, Fibs, or R:R..."
+                  />
+                  <button class="tb-btn is-expressive" id="inlineAiRunBtn">Run</button>
+                  <button class="tb-btn icon-only" id="inlineAiCloseBtn" title="Close (Esc)">✕</button>
+                </div>
+                <div class="inline-ai-chips">
+                  <button class="ai-chip" data-ai-prompt="Map institutional support, resistance & order blocks">Order Blocks & S/R</button>
+                  <button class="ai-chip" data-ai-prompt="Anchor VWAP to the major swing low">Swing AVWAP</button>
+                  <button class="ai-chip" data-ai-prompt="Plot swing Fibonacci retracement with golden pocket">Swing Fib</button>
+                  <button class="ai-chip" data-ai-prompt="Draw Andrews pitchfork across recent pivots">Pitchfork</button>
+                  <button class="ai-chip" data-ai-prompt="Map 5-point XABCD harmonic PRZ pattern">XABCD Harmonic</button>
+                  <button class="ai-chip" data-ai-prompt="Project 5-wave Elliott impulse structure">Elliott 1-5</button>
+                  <button class="ai-chip" data-ai-prompt="Build an ATR-calibrated 2.5R Long Position setup">Long 2.5R Setup</button>
+                  <button class="ai-chip" data-ai-prompt="Build an ATR-calibrated 2.4R Short Position setup">Short 2.4R Setup</button>
+                  <button class="ai-chip" id="inlineMtfPrepChip" style="color:#22d3ee;border-color:rgba(34,211,238,0.35);">1D→4H→15m Desk Prep</button>
+                  <button class="ai-chip" data-ai-council="true">4-Agent Council Verdict</button>
+                  <button class="ai-chip" data-ai-prompt="Clear all AI layers">Clear AI</button>
+                </div>
+              </div>
+
+              <!-- Floating Bar & Intrabar Tick Replay Transport + Timeline Scrubber Bar -->
+              <div class="replay-bar" id="replayBar">
+                <span style="font-size:10.5px;font-weight:700;color:var(--accent-pill);padding-right:2px;">REPLAY</span>
+                <button class="tb-btn" id="replayPlayBtn" style="height:26px;padding:0 7px;font-size:11px;">▶ Play</button>
+                <button class="tb-btn" id="replayStepBtn" style="height:26px;padding:0 7px;font-size:11px;">Step +1</button>
+                <button class="tb-btn mono is-active" id="replayGranularityBtn" style="height:26px;padding:0 7px;font-size:10.8px;" title="Toggle Replay Granularity: 4× Intrabar OHLC Tick vs Full Bar">4× Tick</button>
+                <button class="tb-btn mono" id="replaySpeedBtn" style="height:26px;padding:0 6px;font-size:11px;" title="Cycle Replay Speed (1× / 5× / 10× / 25× / 50×)">1×</button>
+                <div class="replay-scrubber-group">
+                  <input type="range" id="replayScrubberRange" class="replay-scrubber" min="15" max="360" value="280" title="Interactive Timeline Bar Scrubber" />
+                  <span class="mono replay-pos-lbl" id="replayBarPosText">Bar #280 / 360</span>
+                </div>
+                <div class="v-sep"></div>
+                <button class="tb-btn" id="replayBuyBtn" style="height:26px;padding:0 7px;font-size:11px;color:var(--tv-up-bright);font-weight:600;">Buy Mkt</button>
+                <button class="tb-btn" id="replaySellBtn" style="height:26px;padding:0 7px;font-size:11px;color:var(--tv-down-bright);font-weight:600;">Sell Mkt</button>
+                <button class="tb-btn" id="replayFlatBtn" style="height:26px;padding:0 7px;font-size:11px;">Flatten</button>
+                <div class="v-sep"></div>
+                <span class="mono" id="replayStatsText" style="font-size:10.8px;color:var(--text-secondary);white-space:nowrap;">Eq $10,000.00 · Bar 280/360 · 4× Tick</span>
+                <button class="tb-btn icon-only" id="replayExitBtn" style="width:26px;height:26px;" title="Exit Bar Replay">✕</button>
+              </div>
+
+              <!-- Jump to Latest Bar Button -->
+              <button class="jump-latest-btn" id="jumpLatestBtn" title="Scroll to Real-Time Bar">»</button>
+
+              <!-- Bottom-Right Price Scale Mode Controls (%, log, auto) -->
+              <div class="chart-scale-controls">
+                <button class="scale-pill" id="scalePctBtn" title="Percentage Scale (%)">%</button>
+                <button class="scale-pill" id="scaleLogBtn" title="Logarithmic Scale (L)">log</button>
+                <button class="scale-pill is-active" id="scaleAutoBtn" title="Auto-Fit Price Scale (Alt+R)">auto</button>
+              </div>
+            </div>
+
+            <!-- AUXILIARY MULTI-CHART SPLIT PANES (2x1 & 2x2) -->
+            <div class="aux-pane" data-pane="1">
+              <div class="aux-pane-header">
+                <span id="auxSym1">NVDA</span>
+                <button class="aux-tf-pill mono" data-aux-tf="1">1h</button>
+                <button class="aux-tf-pill" data-aux-promote="1" title="Swap into Main Pane">⇄</button>
+              </div>
+              <canvas id="auxCanvas1"></canvas>
+            </div>
+
+            <div class="aux-pane" data-pane="2">
+              <div class="aux-pane-header">
+                <span id="auxSym2">BTCUSDT</span>
+                <button class="aux-tf-pill mono" data-aux-tf="2">15m</button>
+                <button class="aux-tf-pill" data-aux-promote="2" title="Swap into Main Pane">⇄</button>
+              </div>
+              <canvas id="auxCanvas2"></canvas>
+            </div>
+
+            <div class="aux-pane" data-pane="3">
+              <div class="aux-pane-header">
+                <span id="auxSym3">SPY</span>
+                <button class="aux-tf-pill mono" data-aux-tf="3">1D</button>
+                <button class="aux-tf-pill" data-aux-promote="3" title="Swap into Main Pane">⇄</button>
+              </div>
+              <canvas id="auxCanvas3"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLLAPSIBLE BOTTOM DOCK ISLAND (Paper Trading | Script | Strategy Tester | Screener | Alerts) -->
+        <section class="island dock-island" id="bottomDock">
+          <div class="dock-header">
+            <div class="dock-tabs">
+              <button class="dock-tab" data-dock="paper">Paper <span id="paperPosBadge" class="mono" style="opacity:0.75;"></span></button>
+              <button class="dock-tab" data-dock="script">Script</button>
+              <button class="dock-tab" data-dock="tester">Tester</button>
+              <button class="dock-tab" data-dock="quant">Quant &amp; Lake <span class="wasm-badge" style="padding:0 4.5px;font-size:9px;">v6.1</span></button>
+              <button class="dock-tab" data-dock="options">Options <span class="wasm-badge" style="padding:0 4.5px;font-size:9px;color:#5eead4;">3D</span></button>
+              <button class="dock-tab" data-dock="exec">Algo Exec <span class="wasm-badge" style="padding:0 4.5px;font-size:9px;">SOR</span></button>
+              <button class="dock-tab" data-dock="alpha">Alpha Lab <span class="wasm-badge" style="padding:0 4.5px;font-size:9px;color:#fbbf24;">HMM</span></button>
+              <button class="dock-tab" data-dock="macro">Macro &amp; RAG <span class="wasm-badge" style="padding:0 4.5px;font-size:9px;color:#5eead4;">EDGAR</span></button>
+              <button class="dock-tab" data-dock="fix">FIX &amp; CRO <span class="wasm-badge" style="padding:0 4.5px;font-size:9px;color:#b4c5ff;">4.4</span></button>
+              <button class="dock-tab" data-dock="screener">Screener</button>
+              <button class="dock-tab" data-dock="alerts">Alerts <span id="alertsCountBadge" class="mono" style="opacity:0.7;">(0)</span></button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto;justify-content:flex-end;">
+              <span id="statusFooterText" style="font-size:11px;color:var(--text-tertiary);">Ready · Workspace Auto-Saved · Ctrl+J Inline Chart AI</span>
+              <button class="tb-btn icon-only" id="dockToggleBtn" title="Expand / Collapse Dock">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M18 15l-6-6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="dock-body">
+            <!-- 1. LIVE PAPER TRADING DESK + DRAGGABLE CHART BRACKETS + AI TRADE COACH -->
+            <div class="dock-pane is-active" id="dock-paper">
+              <div class="paper-layout">
+                <div class="paper-ticket">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:11.5px;font-weight:600;" id="paperTicketSymbol">Order Ticket · NVDA</span>
+                    <select id="paperOrderType" class="text-input" style="height:24px;max-width:95px;font-size:11px;">
+                      <option value="market">Market</option>
+                      <option value="limit">Limit</option>
+                    </select>
+                  </div>
+                  <div class="paper-ticket-grid">
+                    <input type="number" step="any" id="paperLimitInput" class="text-input mono" style="height:26px;font-size:11.5px;" placeholder="Limit Price (Mkt)" disabled />
+                    <input type="number" step="0.1" id="paperRiskPctInput" class="text-input mono" style="height:26px;font-size:11.5px;" value="1.0" title="Account Risk % (used when SL is set)" placeholder="Risk %" />
+                  </div>
+                  <div class="paper-ticket-grid">
+                    <input type="number" step="any" id="paperSlInput" class="text-input mono" style="height:26px;font-size:11.5px;" placeholder="Stop-Loss (drag)" />
+                    <input type="number" step="any" id="paperTpInput" class="text-input mono" style="height:26px;font-size:11.5px;" placeholder="Take-Profit (drag)" />
+                  </div>
+                  <div class="paper-ticket-grid" style="margin-top:2px;">
+                    <button class="tb-btn btn-buy" id="paperBuyBtn" style="height:29px;">Buy / Long</button>
+                    <button class="tb-btn btn-sell" id="paperSellBtn" style="height:29px;">Sell / Short</button>
+                  </div>
+                  <div style="display:flex;gap:5px;margin-top:2px;">
+                    <button class="tb-btn" id="paperAutoBracketBtn" style="flex:1;height:25px;background:var(--fill);font-size:11px;">Auto 2.5R ATR</button>
+                    <button class="tb-btn" id="paperCoachBtn" style="flex:1;height:25px;background:var(--fill);color:var(--accent-pill);font-size:11px;">✦ AI Coach</button>
+                  </div>
+                </div>
+
+                <div class="tester-layout" style="padding:8px 10px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <div style="display:flex;align-items:center;gap:14px;font-size:11.5px;" class="mono">
+                      <span>Equity: <b id="paperEqVal">$100,000.00</b></span>
+                      <span>uPnL: <b id="paperUpnlVal">$0.00</b></span>
+                      <span>Realized: <b id="paperRpnlVal">$0.00</b></span>
+                      <span>Win Rate: <b id="paperWrVal">0.0%</b></span>
+                      <span>Avg R: <b id="paperAvgRVal">—</b></span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:4px;">
+                      <button class="tb-btn is-active" data-ptab="positions" style="height:23px;font-size:11px;">Positions & Working</button>
+                      <button class="tb-btn" data-ptab="history" style="height:23px;font-size:11px;">Trade Journal</button>
+                      <button class="tb-btn" id="paperResetBtn" style="height:23px;font-size:11px;">Reset</button>
+                      <button class="tb-btn kill-pill-btn" id="paperKillSwitchBtn" style="height:23px;font-size:11px;" title="Cancel all working orders, flatten all open positions & engage pre-trade RiskEngine lockout">⚡ Kill-Switch</button>
+                      <button class="tb-btn is-expressive" id="paperDisarmKillBtn" style="height:23px;font-size:11px;display:none;" title="Disarm Emergency Kill-Switch Lockout">Unlock Desk</button>
+                    </div>
+                  </div>
+                  <div class="data-table-wrap" style="flex:1 1 auto;">
+                    <table class="data-table">
+                      <thead id="paperTableHead">
+                        <tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry / Limit</th><th>Stop-Loss</th><th>Take-Profit</th><th>uPnL</th><th></th></tr>
+                      </thead>
+                      <tbody id="paperTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Candel Script Editor -->
+            <div class="dock-pane" id="dock-script">
+              <div class="script-pane-layout">
+                <div class="script-toolbar" style="width:208px;min-width:208px;">
+                  <div style="font-size:11px;font-weight:600;color:var(--text-secondary);">Candel Script & Pine v5</div>
+                  <select id="scriptPresetSelect" class="text-input" style="height:27px;font-size:11.5px;">
+                    <option value="ema_cross">EMA 9/21 Momentum Cross</option>
+                    <option value="rsi_rev">RSI 14 Mean Reversion</option>
+                    <option value="donchian">Donchian 20 Breakout</option>
+                    <option value="fast_impulse">Fast EMA 5/13 Impulse</option>
+                    <option value="pine_v5_demo">Pine v5: Bollinger + RSI</option>
+                  </select>
+                  <button class="tb-btn is-expressive" id="runBacktestBtn" style="width:100%;height:29px;">Compile & Backtest</button>
+                  <div style="display:flex;gap:4px;width:100%;">
+                    <button class="tb-btn" id="transpilePineBtn" style="flex:1;height:26px;background:var(--fill);font-size:11px;" title="Transpile TradingView Pine Script v5 into Candel Script">Pine v5 → Candel</button>
+                    <button class="tb-btn" id="wasmPluginsModalBtn" style="flex:1;height:26px;background:var(--fill);color:#22d3ee;font-size:11px;" title="Manage Sandboxed .wasm Indicator Plugins">.wasm SDK</button>
+                  </div>
+                  <button class="tb-btn" id="openQuantHubBtn" style="width:100%;height:26px;background:rgba(180,197,255,0.13);color:var(--accent-pill);font-size:11px;">◈ Open Quant Hub (SHA-256)</button>
+                  <button class="tb-btn" id="evolveStrategyBtn" style="width:100%;height:26px;background:var(--fill);font-size:11px;">AI Walk-Forward Evolve</button>
+                  <button class="tb-btn" id="clearScriptPlotsBtn" style="width:100%;height:24px;font-size:11px;">Clear Script Overlay</button>
+                </div>
+                <textarea id="scriptSourceEditor" class="script-editor" spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <!-- 3. Strategy Tester -->
+            <div class="dock-pane" id="dock-tester">
+              <div class="tester-layout">
+                <div class="kpi-strip" id="testerKpis">
+                  <div class="kpi-card"><div class="kpi-lbl">Net Profit</div><div class="kpi-val mono" id="kpiNetProfit">—</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Win Rate</div><div class="kpi-val mono" id="kpiWinRate">—</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Profit Factor</div><div class="kpi-val mono" id="kpiPf">—</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Sharpe Ratio</div><div class="kpi-val mono" id="kpiSharpe">—</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Max Drawdown</div><div class="kpi-val mono" id="kpiDd">—</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Monte Carlo Profit Prob</div><div class="kpi-val mono" id="kpiMc">—</div></div>
+                </div>
+                <div class="tester-split">
+                  <div class="equity-box"><canvas id="equityCanvas"></canvas></div>
+                  <div class="data-table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>#</th><th>Side</th><th>Entry</th><th>Exit</th><th>Return</th><th>Net PnL</th><th>Reason</th></tr>
+                      </thead>
+                      <tbody id="tradesTableBody">
+                        <tr><td colspan="7" style="text-align:center;color:var(--text-tertiary);padding:18px;">Click "Compile & Backtest" to run zero-lookahead simulation + 500-run Monte Carlo.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.5 PHASE 5 QUANT CLUSTER: RAYON 2D PARAMETER SURFACE HEATMAP (DSR/CPCV) & MULTI-ASSET PORTFOLIO ENGINE -->
+            <div class="dock-pane" id="dock-quant">
+              <div class="quant-layout">
+                <div class="quant-sidebar">
+                  <div class="seg-control compact" id="quantModeTabs">
+                    <button type="button" class="seg-btn is-active expressive" data-qmode="sweep">2D Sweep</button>
+                    <button type="button" class="seg-btn" data-qmode="portfolio">Portfolio</button>
+                    <button type="button" class="seg-btn" data-qmode="lake">WGSL &amp; Lake</button>
+                  </div>
+
+                  <!-- Sweep Controls -->
+                  <div id="quantSweepControls" style="display:flex;flex-direction:column;gap:5px;">
+                    <select id="sweepTemplateSelect" class="text-input" style="height:26px;font-size:11px;">
+                      <option value="ema_cross">EMA Fast × Slow Crossover</option>
+                      <option value="rsi_mean_reversion">RSI × Baseline EMA Reversion</option>
+                      <option value="donchian_breakout">Donchian Entry × Exit Breakout</option>
+                    </select>
+                    <div class="paper-ticket-grid">
+                      <input type="text" id="sweepFastRangeInput" class="text-input mono" style="height:25px;font-size:11px;" value="5..23:2" title="Fast Min..Max:Step" />
+                      <input type="text" id="sweepSlowRangeInput" class="text-input mono" style="height:25px;font-size:11px;" value="16..52:4" title="Slow Min..Max:Step" />
+                    </div>
+                    <input type="text" id="quantWorkerUrlInput" class="text-input mono" style="height:25px;font-size:10.5px;" placeholder="LAN daemon URL (blank = local rayon)" />
+                    <div style="display:flex;gap:4px;">
+                      <button type="button" class="tb-btn is-expressive" id="runQuantSweepBtn" style="flex:1.2;height:27px;font-size:11px;">Run Sweep</button>
+                      <button type="button" class="tb-btn" id="applySweepWinnerBtn" style="flex:1;height:27px;background:var(--fill);font-size:10.5px;" title="Inject 8-Neighbor Plateau Optimal Script into Editor">Apply ★</button>
+                    </div>
+                  </div>
+
+                  <!-- Portfolio Controls -->
+                  <div id="quantPortfolioControls" style="display:none;flex-direction:column;gap:5px;">
+                    <select id="portPresetSelect" class="text-input" style="height:26px;font-size:11px;">
+                      <option value="NASDAQ:NVDA,NASDAQ:AAPL,NASDAQ:MSFT,AMEX:SPY">US Mega-Cap Tech + SPY</option>
+                      <option value="BINANCE:BTCUSDT,BINANCE:ETHUSDT,BINANCE:SOLUSDT">Crypto Majors (BTC / ETH / SOL)</option>
+                      <option value="NASDAQ:NVDA,AMEX:SPY,BINANCE:BTCUSDT,BINANCE:ETHUSDT">Cross-Asset Equities + Crypto</option>
+                    </select>
+                    <input type="text" id="portSymbolsInput" class="text-input mono" style="height:25px;font-size:10.5px;" value="NASDAQ:NVDA,NASDAQ:AAPL,NASDAQ:MSFT,AMEX:SPY" />
+                    <select id="portWeightingSelect" class="text-input" style="height:25px;font-size:11px;">
+                      <option value="inverse_volatility">Inverse-Vol Risk Parity (1/σ)</option>
+                      <option value="equal_weight">Equal Weight (1/N)</option>
+                      <option value="momentum_tilt">Momentum-Tilted Parity</option>
+                    </select>
+                    <button type="button" class="tb-btn is-expressive" id="runQuantPortfolioBtn" style="width:100%;height:27px;font-size:11px;">Run Portfolio Engine</button>
+                  </div>
+
+                  <!-- Phase 7 (v3.2): WGSL 3D Cube Sweep & .clake L3 MBO Lakehouse Controls -->
+                  <div id="quantLakeControls" style="display:none;flex-direction:column;gap:5px;">
+                    <div style="font-size:10.5px;color:var(--text-tertiary);">3D Cube: Fast × Slow × ATR Stop + <code>.clake</code> L3 MBO</div>
+                    <div class="paper-ticket-grid">
+                      <input type="text" id="cubeFastInput" class="text-input mono" style="height:25px;font-size:11px;" value="5..23:2" title="Fast EMA Min..Max:Step" />
+                      <input type="text" id="cubeSlowInput" class="text-input mono" style="height:25px;font-size:11px;" value="18..58:4" title="Slow EMA Min..Max:Step" />
+                    </div>
+                    <input type="text" id="cubeAtrMultsInput" class="text-input mono" style="height:25px;font-size:11px;" value="1.5, 2.0, 2.5, 3.0, 3.5" title="ATR Stop Multipliers (3rd Dimension)" />
+                    <div style="display:flex;gap:4px;">
+                      <button type="button" class="tb-btn is-expressive" id="runLakeCubeBtn" style="flex:1.25;height:27px;font-size:11px;">Run 3D + Lake</button>
+                      <button type="button" class="tb-btn" id="applyCubeWinnerBtn" style="flex:1;height:27px;background:var(--fill);font-size:10.5px;" title="Inject Optimal 3D Plateau Script">Apply 3D ★</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Output Stage -->
+                <div class="tester-layout" style="padding:7px 11px;">
+                  <!-- Mode A: 2D Parameter Stability Surface Heatmap -->
+                  <div id="quantSweepStage" style="display:flex;flex-direction:column;gap:6px;height:100%;">
+                    <div class="kpi-strip" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+                      <div class="kpi-card"><div class="kpi-lbl">Cluster Throughput</div><div class="kpi-val mono" id="qkpiSpeed" style="font-size:12px;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">★ Plateau Winner</div><div class="kpi-val mono" id="qkpiPlateau" style="font-size:12px;color:#fbbf24;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">Deflated Sharpe (DSR)</div><div class="kpi-val mono" id="qkpiDsr" style="font-size:12px;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">CPCV Median OOS</div><div class="kpi-val mono" id="qkpiCpcv" style="font-size:12px;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">Overfit Prob (PBO)</div><div class="kpi-val mono" id="qkpiPbo" style="font-size:12px;">—</div></div>
+                    </div>
+                    <div class="heatmap-stage">
+                      <canvas id="sweepHeatmapCanvas"></canvas>
+                      <div class="heatmap-footer mono" id="sweepCellDetailText">
+                        Click "Run Sweep" to evaluate 100+ parameter combinations across multi-core rayon threads with 8-neighbor plateau scoring, DSR &amp; CPCV.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mode B: Cross-Sectional Multi-Asset Portfolio Backtest & Correlation Matrix -->
+                  <div id="quantPortfolioStage" style="display:none;flex-direction:column;gap:6px;height:100%;">
+                    <div class="kpi-strip" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+                      <div class="kpi-card"><div class="kpi-lbl">Portfolio Return</div><div class="kpi-val mono" id="pkpiRet" style="font-size:12px;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">Portfolio Sharpe</div><div class="kpi-val mono" id="pkpiSharpe" style="font-size:12px;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">Max Drawdown</div><div class="kpi-val mono" id="pkpiDd" style="font-size:12px;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">Diversification Ratio</div><div class="kpi-val mono" id="pkpiDiv" style="font-size:12px;color:#22d3ee;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">Effective Bets (N)</div><div class="kpi-val mono" id="pkpiBets" style="font-size:12px;">—</div></div>
+                    </div>
+                    <div class="tester-split" style="grid-template-columns:250px 1fr;min-height:110px;">
+                      <div class="equity-box"><canvas id="portfolioEquityCanvas"></canvas></div>
+                      <div class="data-table-wrap">
+                        <table class="data-table">
+                          <thead>
+                            <tr><th>Sleeve</th><th>Weight</th><th>Net PnL</th><th>Return</th><th>Sharpe</th><th>Ann Vol</th><th>Cross-Asset Correlations</th></tr>
+                          </thead>
+                          <tbody id="portfolioTableBody">
+                            <tr><td colspan="7" style="text-align:center;color:var(--text-tertiary);padding:16px;">Click "Run Portfolio Engine" to simulate risk-parity sleeves &amp; Pearson correlations.</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Mode C: Phase 7 (v3.2) WGSL 3D Cube Sweep & Columnar .clake L3 MBO Lakehouse -->
+                  <div id="quantLakeStage" style="display:none;flex-direction:column;gap:6px;height:100%;">
+                    <div class="kpi-strip" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+                      <div class="kpi-card"><div class="kpi-lbl">3D Cube Throughput</div><div class="kpi-val mono" id="lkpiSpeed" style="font-size:11.5px;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">★ 3D Plateau Winner</div><div class="kpi-val mono" id="lkpiWinner" style="font-size:11.5px;color:#fbbf24;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">.clake Compression</div><div class="kpi-val mono" id="lkpiComp" style="font-size:11.5px;color:#5eead4;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">L3 MBO OFI / Cancel:Fill</div><div class="kpi-val mono" id="lkpiMbo" style="font-size:11.5px;">—</div></div>
+                      <div class="kpi-card"><div class="kpi-lbl">VPIN Flow Toxicity</div><div class="kpi-val mono" id="lkpiVpin" style="font-size:11.5px;">—</div></div>
+                    </div>
+                    <div class="tester-split" style="grid-template-columns:1.1fr 1fr;min-height:112px;">
+                      <div class="data-table-wrap">
+                        <table class="data-table">
+                          <thead>
+                            <tr><th>Rank</th><th>3D Cube (F / S / ATR)</th><th>3D Plateau</th><th>Sharpe</th><th>Return</th><th>Max DD</th></tr>
+                          </thead>
+                          <tbody id="cubeTopTableBody">
+                            <tr><td colspan="6" style="text-align:center;color:var(--text-tertiary);padding:14px;">Click "Run 3D + Lake" to benchmark WGSL 3D Cube &amp; .clake L3 MBO replay.</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <pre id="wgslKernelPreview" class="wgsl-code-box mono">// WebGPU / wgpu @compute @workgroup_size(64, 1, 1) kernel &amp; CLK1 lakehouse manifest will appear here...</pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.8 PHASE 8 (v3.5): 3D SVI/SABR OPTIONS VOLATILITY SURFACE, GREEKS & MULTI-LEG PAYOFF DESK -->
+            <div class="dock-pane" id="dock-options">
+              <div class="quant-layout">
+                <div class="quant-sidebar" style="width:224px;min-width:224px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:11px;font-weight:700;color:var(--text-secondary);">3D SVI/SABR &amp; Multi-Leg</span>
+                    <span class="sha-badge" id="optArbFreeBadge" style="font-size:9.5px;padding:1px 6px;">g(k) ≥ 0 ✓</span>
+                  </div>
+                  <select id="optPresetSelect" class="text-input" style="height:26px;font-size:11px;">
+                    <option value="iron_condor">Short Iron Condor (30D Harvest)</option>
+                    <option value="broken_wing_butterfly">Put Broken-Wing Butterfly (Skew)</option>
+                    <option value="long_straddle">Long ATM Straddle (14D Vol)</option>
+                    <option value="bull_call_spread">Bull Call Vertical Spread (30D)</option>
+                    <option value="calendar_spread">ATM Call Calendar (14D / 60D)</option>
+                    <option value="gamma_scalp_0dte">Delta-Neutral Long Gamma Scalp</option>
+                  </select>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" class="tb-btn is-expressive" id="runOptionsAnalyzeBtn" style="flex:1.25;height:27px;font-size:11px;">Calibrate &amp; Price</button>
+                    <button type="button" class="tb-btn" id="optDeltaHedgePaperBtn" style="flex:1;height:27px;background:var(--fill);font-size:10.5px;" title="Route Net Delta Hedge Order to Paper Desk">Hedge Δ</button>
+                  </div>
+                  <div class="greeks-mini-grid mono" id="optGreeksMiniGrid">
+                    <div><span>Δ</span><b id="ogDelta">—</b></div>
+                    <div><span>Γ</span><b id="ogGamma">—</b></div>
+                    <div><span>Θ/d</span><b id="ogTheta">—</b></div>
+                    <div><span>ν/1%</span><b id="ogVega">—</b></div>
+                    <div><span>Vanna</span><b id="ogVanna">—</b></div>
+                    <div><span>Charm</span><b id="ogCharm">—</b></div>
+                    <div><span>Vomma</span><b id="ogVomma">—</b></div>
+                    <div><span>Speed</span><b id="ogSpeed">—</b></div>
+                  </div>
+                </div>
+
+                <div class="tester-layout" style="padding:7px 11px;">
+                  <div class="kpi-strip" style="grid-template-columns:repeat(6,minmax(0,1fr));">
+                    <div class="kpi-card"><div class="kpi-lbl">30D ATM IV / Rank</div><div class="kpi-val mono" id="okpiAtmIv" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">VRP (IV − 20D RV)</div><div class="kpi-val mono" id="okpiVrp" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">25Δ Skew (RR / BF)</div><div class="kpi-val mono" id="okpiSkew" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Net Debit / Credit</div><div class="kpi-val mono" id="okpiDebit" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Max Profit / Max Loss</div><div class="kpi-val mono" id="okpiMaxPl" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Prob. of Profit &amp; BE</div><div class="kpi-val mono" id="okpiPop" style="font-size:11.5px;color:#5eead4;">—</div></div>
+                  </div>
+
+                  <div class="options-canvas-grid">
+                    <div class="opt-canvas-card">
+                      <div class="opt-canvas-hdr mono">
+                        <span>3D SVI + SABR Vol Surface</span>
+                        <span id="optRegimeLbl" style="color:var(--accent-pill);">Contango</span>
+                      </div>
+                      <canvas id="volSurface3dCanvas"></canvas>
+                    </div>
+                    <div class="opt-canvas-card">
+                      <div class="opt-canvas-hdr mono">
+                        <span id="optPayoffTitle">Multi-Leg Payoff (Expiry Solid · T+0 Dashed)</span>
+                        <span id="optLegsSummaryLbl" style="color:var(--text-tertiary);">4 Legs</span>
+                      </div>
+                      <canvas id="optionsPayoffCanvas"></canvas>
+                    </div>
+                    <div class="data-table-wrap" style="min-height:110px;">
+                      <table class="data-table">
+                        <thead>
+                          <tr><th>IV \ Spot</th><th>-15%</th><th>-10%</th><th>-5%</th><th>0%</th><th>+5%</th><th>+10%</th><th>+15%</th></tr>
+                        </thead>
+                        <tbody id="optStressTableBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.9 PHASE 9 (v4.0): INSTITUTIONAL EXECUTION ALGOS, CROSS-VENUE SOR & POST-TRADE TCA -->
+            <div class="dock-pane" id="dock-exec">
+              <div class="quant-layout">
+                <div class="quant-sidebar" style="width:220px;min-width:220px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                    <span style="font-size:11px;font-weight:700;color:var(--text-secondary);white-space:nowrap;">Algo Exec · SOR</span>
+                    <span class="sha-badge" id="execSorBadge" style="font-size:9.5px;padding:1px 6px;">TCA · OFI</span>
+                  </div>
+                  <select id="execAlgoSelect" class="text-input" style="height:26px;font-size:11px;">
+                    <option value="almgren_chriss">Almgren-Chriss Optimal IS</option>
+                    <option value="vwap">Intraday U-Curve VWAP</option>
+                    <option value="twap">Uniform Time-Sliced TWAP</option>
+                    <option value="pov">Percentage of Volume (POV)</option>
+                    <option value="iceberg">Synthetic Iceberg Reserve</option>
+                  </select>
+                  <div class="paper-ticket-grid">
+                    <select id="execSideSelect" class="text-input" style="height:25px;font-size:11px;" title="Parent Order Side">
+                      <option value="buy">Buy / Accum</option>
+                      <option value="sell">Sell / Liquidate</option>
+                    </select>
+                    <input type="number" step="5000" min="1000" id="execNotionalInput" class="text-input mono" style="height:25px;font-size:11px;" value="250000" title="Target Notional ($ USD)" placeholder="Notional $" />
+                  </div>
+                  <div class="paper-ticket-grid">
+                    <input type="number" step="1" min="2" max="64" id="execSlicesInput" class="text-input mono" style="height:25px;font-size:11px;" value="16" title="Horizon Child Slices" placeholder="Slices" />
+                    <input type="number" step="0.1" min="0.1" max="5.0" id="execUrgencyInput" class="text-input mono" style="height:25px;font-size:11px;" value="1.2" title="Almgren-Chriss Urgency λ" placeholder="Urgency λ" />
+                  </div>
+                  <button type="button" class="tb-btn is-expressive" id="runExecSimBtn" style="width:100%;height:25px;font-size:11px;">Simulate &amp; Route SOR</button>
+                  <div style="display:flex;gap:4px;width:100%;">
+                    <button type="button" class="tb-btn exec-live-btn" id="execLiveToggleBtn" style="flex:1.35;height:24px;font-size:10.8px;padding:0 6px;" title="Start / Stop Real-Time 900ms Child-Slice SOR Execution Runner">▶ Live SOR</button>
+                    <select id="execLiveTargetSelect" class="text-input mono" style="flex:0.85;height:24px;font-size:10.5px;padding:0 4px;" title="Live SOR Child Slice Destination">
+                      <option value="paper">Paper</option>
+                      <option value="testnet">Testnet</option>
+                    </select>
+                  </div>
+                  <button type="button" class="tb-btn" id="execSendPaperBtn" style="width:100%;height:24px;background:rgba(20,184,151,0.14);color:#5eead4;border:1px solid rgba(20,184,151,0.3);font-size:10.8px;" title="Route First Child Slice into Live Paper Trading Desk">Route Slice → Paper</button>
+                  <div id="execSlicePreviewText" class="mono" style="font-size:10px;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Slice #1 ready · Max POV 12.5%</div>
+                </div>
+
+                <div class="tester-layout" style="padding:7px 11px;gap:6px;overflow:hidden;">
+                  <div class="kpi-strip" style="grid-template-columns:repeat(6,minmax(0,1fr));">
+                    <div class="kpi-card"><div class="kpi-lbl">Avg Fill vs Arrival</div><div class="kpi-val mono" id="ekpiFillArrival" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Impl. Shortfall (IS)</div><div class="kpi-val mono" id="ekpiShortfall" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">VWAP Alpha / Slippage</div><div class="kpi-val mono" id="ekpiVwapSlip" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Spread &amp; Impact</div><div class="kpi-val mono" id="ekpiSpreadImpact" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Maker Fill &amp; Fee</div><div class="kpi-val mono" id="ekpiMakerFee" style="font-size:11.5px;color:#14b897;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">OFI Toxicity Guards</div><div class="kpi-val mono" id="ekpiToxicity" style="font-size:11.5px;color:var(--accent-pill);">—</div></div>
+                  </div>
+
+                  <div class="exec-stage-grid">
+                    <div class="opt-canvas-card">
+                      <div class="opt-canvas-hdr mono">
+                        <span id="execTrajectoryTitle">Liquidation Trajectory (Rem. Inv % vs TWAP)</span>
+                        <span><span style="color:#14b897;">●</span> Maker · <span style="color:#fbbf24;">●</span> Taker/Re-Peg</span>
+                      </div>
+                      <canvas id="execTrajectoryCanvas"></canvas>
+                    </div>
+                    <div class="data-table-wrap" style="min-height:0;">
+                      <table class="data-table">
+                        <thead>
+                          <tr><th>Venue</th><th>Bid / Ask</th><th>Maker/Taker bps</th><th>Routed $</th><th>Share %</th><th>Eff. Price</th></tr>
+                        </thead>
+                        <tbody id="execSorTableBody">
+                          <tr><td colspan="6" style="text-align:center;color:var(--text-tertiary);padding:14px;">Click "Simulate &amp; Route SOR" to compute Almgren-Chriss schedule, cross-venue SOR split &amp; TCA.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.10 PHASE 10 (v4.0): 5-AGENT AUTONOMOUS ALPHA LAB, BARRA FACTORS & 3-STATE HMM REGIME -->
+            <div class="dock-pane" id="dock-alpha">
+              <div class="quant-layout">
+                <div class="quant-sidebar" style="width:224px;min-width:224px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                    <span style="font-size:11px;font-weight:700;color:var(--text-secondary);white-space:nowrap;">Alpha Lab · HMM</span>
+                    <span class="sha-badge" id="alphaShadowBadge" style="font-size:9.5px;padding:1px 6px;">Shadow ✓</span>
+                  </div>
+
+                  <div class="hmm-regime-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                      <span id="alphaRegimeName" style="font-size:11px;font-weight:700;color:#14b897;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">3-State HMM Regime</span>
+                      <span class="mono" id="alphaSizingPill" style="font-size:10px;font-weight:700;color:var(--accent-pill);">1.00×</span>
+                    </div>
+                    <div class="hmm-prob-bar" title="3-State HMM Posterior Probabilities (Bull / Balanced Mean-Rev / High-Vol Crisis)">
+                      <div class="hmm-prob-seg bull" id="hmmProbBullBar" style="width:34%;"></div>
+                      <div class="hmm-prob-seg meanrev" id="hmmProbMeanRevBar" style="width:33%;"></div>
+                      <div class="hmm-prob-seg crisis" id="hmmProbCrisisBar" style="width:33%;"></div>
+                    </div>
+                    <div id="hmmProbLegend" class="mono" style="font-size:9.5px;color:var(--text-tertiary);display:flex;justify-content:space-between;">
+                      <span style="color:#14b897;">Bull —%</span>
+                      <span style="color:#b4c5ff;">Bal —%</span>
+                      <span style="color:#f43f5e;">Crisis —%</span>
+                    </div>
+                    <div class="hmm-metrics-list mono">
+                      <div><span>BOCPD Changepoint</span><b id="alphaBocpdVal">—</b></div>
+                      <div><span>Tensor MLP Conviction</span><b id="alphaMlpVal">—</b></div>
+                      <div><span>Sizing Mult</span><b id="alphaSizingMultVal">—</b></div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="tb-btn is-expressive" id="runAlphaLabBtn" style="width:100%;height:26px;font-size:11px;">Run 5-Agent Lab</button>
+                  <button type="button" class="tb-btn" id="promoteAlphaWinnerBtn" style="width:100%;height:25px;background:rgba(180,197,255,0.14);color:var(--accent-pill);border:1px solid rgba(180,197,255,0.28);font-size:11px;" title="Load Winning Alpha Candel Script into Studio & Run 500-Path Backtest">Promote ★ → Studio</button>
+                </div>
+
+                <div class="tester-layout" style="padding:7px 11px;gap:6px;overflow:hidden;">
+                  <div class="kpi-strip" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+                    <div class="kpi-card"><div class="kpi-lbl">★ Promoted Alpha</div><div class="kpi-val mono" id="akpiWinner" style="font-size:11.5px;color:#fbbf24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">OOS / 3× Stress SR</div><div class="kpi-val mono" id="akpiSharpe" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">DSR / Overfit PBO</div><div class="kpi-val mono" id="akpiDsrPbo" style="font-size:11.5px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Idiosyncratic Alpha</div><div class="kpi-val mono" id="akpiIdioIr" style="font-size:11.5px;color:#14b897;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">5-Agent Funnel</div><div class="kpi-val mono" id="akpiFunnel" style="font-size:11.5px;color:var(--accent-pill);">—</div></div>
+                  </div>
+
+                  <div class="alpha-stage-grid">
+                    <div class="data-table-wrap" style="min-height:0;">
+                      <table class="data-table">
+                        <thead>
+                          <tr><th>Formula / Alpha</th><th>OOS SR</th><th>3× Stress</th><th>PBO %</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="alphaCandidatesTableBody">
+                          <tr><td colspan="5" style="text-align:center;color:var(--text-tertiary);padding:14px;">Click "Run 5-Agent Lab" to evolve AST formulas, stress 3× spread &amp; select top alphas.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="data-table-wrap" style="min-height:0;">
+                      <table class="data-table">
+                        <thead>
+                          <tr><th>Factor</th><th>Raw β</th><th>t-Stat</th><th>Attrib %</th><th>Neutral β</th></tr>
+                        </thead>
+                        <tbody id="alphaFactorsTableBody">
+                          <tr><td colspan="5" style="text-align:center;color:var(--text-tertiary);padding:14px;">6-Factor Barra OLS attribution &amp; orthogonalization.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.11 PHASE 11 (v5.0): SOVEREIGN NSS MACRO CURVE, FED LIQUIDITY, PIT EDGAR & ZERO-LEAK TEMPORAL RAG -->
+            <div class="dock-pane" id="dock-macro">
+              <div class="quant-layout">
+                <div class="quant-sidebar" style="width:220px;min-width:220px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                    <span style="font-size:11px;font-weight:700;color:var(--text-secondary);white-space:nowrap;">Macro · Temporal RAG</span>
+                    <span class="sha-badge" id="macroLeakBadge" style="font-size:9.5px;padding:1px 6px;color:#14b897;border-color:rgba(20,184,151,0.36);background:rgba(20,184,151,0.16);">Zero-Leak ✓</span>
+                  </div>
+                  <select id="macroShockSelect" class="text-input" style="height:26px;font-size:11px;" title="Sovereign Curve Parallel / Slope Shock Scenario">
+                    <option value="0">Baseline Sovereign Curve (0 bp)</option>
+                    <option value="50">+50 bps Hawkish FOMC Shock</option>
+                    <option value="-50">-50 bps Emergency Rate Cut</option>
+                    <option value="35">+35 bps Hot CPI Re-Accel</option>
+                    <option value="-35">-35 bps Growth Scare Flight</option>
+                  </select>
+                  <div class="paper-ticket-grid">
+                    <input type="number" step="1" min="0" id="macroPinBarInput" class="text-input mono" style="height:25px;font-size:10.8px;" placeholder="Auto 5σ Bar" title="Optional Candle Bar Index (τ ≤ T_bar Zero-Leak Pin)" />
+                    <input type="text" id="macroRagQueryInput" class="text-input" style="height:25px;font-size:10.8px;" placeholder="Why did this bar spike?" title="Causal Temporal RAG Question" />
+                  </div>
+                  <button type="button" class="tb-btn is-expressive" id="runMacroSuiteBtn" style="width:100%;height:26px;font-size:11px;">Run Macro &amp; Temporal RAG</button>
+                  <button type="button" class="tb-btn" id="macroFocusSpikeBtn" style="width:100%;height:25px;background:rgba(20,184,151,0.14);color:#5eead4;border:1px solid rgba(20,184,151,0.3);font-size:10.8px;" title="Center Chart on Pinned Spike Bar &amp; Show Exact Timestamp / z-Score">Focus Pinned Spike on Chart</button>
+                  <div id="macroNssSummaryText" class="mono" style="font-size:9.8px;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">NSS β0 — · β1 — · τ1 —</div>
+                </div>
+
+                <div class="tester-layout" style="padding:7px 11px;gap:6px;overflow:hidden;">
+                  <div class="kpi-strip" style="grid-template-columns:repeat(6,minmax(0,1fr));">
+                    <div class="kpi-card"><div class="kpi-lbl">Fed Net Liquidity</div><div class="kpi-val mono" id="mkpiNetLiq" style="font-size:11.3px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">2s10s / 3m10y Slope</div><div class="kpi-val mono" id="mkpiCurveSlope" style="font-size:11.3px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">SOFR-IORB &amp; Regime</div><div class="kpi-val mono" id="mkpiSofrRegime" style="font-size:11.3px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Pinned Spike Bar</div><div class="kpi-val mono" id="mkpiPinnedBar" style="font-size:11.3px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Zero-Leak Mask</div><div class="kpi-val mono" id="mkpiZeroLeak" style="font-size:11.3px;color:#14b897;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Top RAG Citation</div><div class="kpi-val mono" id="mkpiTopCitation" style="font-size:11.3px;color:#b4c5ff;">—</div></div>
+                  </div>
+
+                  <div class="macro-stage-grid">
+                    <div class="opt-canvas-card">
+                      <div class="opt-canvas-hdr mono">
+                        <span id="macroCurveCardTitle">NSS Sovereign Curve (1M–30Y)</span>
+                        <span><span style="color:#b4c5ff;">●</span> UST · <span style="color:#fbbf24;">●</span> Shock · <span style="color:#14b897;">●</span> Bund</span>
+                      </div>
+                      <canvas id="macroYieldCurveCanvas"></canvas>
+                    </div>
+
+                    <div class="data-table-wrap" style="min-height:0;">
+                      <table class="data-table">
+                        <thead>
+                          <tr><th>Source</th><th>Headline</th><th>Metric</th><th>z-Impact</th></tr>
+                        </thead>
+                        <tbody id="macroEventsTableBody">
+                          <tr><td colspan="4" style="text-align:center;color:var(--text-tertiary);padding:14px;">Click "Run Macro &amp; Temporal RAG" to load point-in-time EDGAR 8-K/10-Q &amp; on-chain events.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="temporal-rag-card">
+                      <div class="temporal-rag-hdr mono">
+                        <span style="color:var(--accent-pill);font-weight:700;">Candle-Pinned Temporal RAG</span>
+                        <span id="macroRagBarBadge" style="color:#14b897;">τ ≤ T_bar ✓</span>
+                      </div>
+                      <div class="temporal-rag-synthesis" id="macroRagSynthesisText">
+                        Select or auto-detect a high-σ candle to synthesize point-in-time SEC EDGAR filings, FOMC statements &amp; institutional flow with strict zero-future-leakage masking.
+                      </div>
+                      <div class="temporal-rag-citations" id="macroRagCitationsList"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.12 PHASE 12 (v5.0): FIX 4.4 EXECUTION GATEWAY, FIDO2/TPM ENCLAVE ATTESTATION & PROP CRO MULTI-POD RISK -->
+            <div class="dock-pane" id="dock-fix">
+              <div class="quant-layout">
+                <div class="quant-sidebar" style="width:220px;min-width:220px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                    <span style="font-size:11px;font-weight:700;color:var(--text-secondary);white-space:nowrap;">FIX 4.4 · Prop CRO</span>
+                    <span class="sha-badge" id="fixEnclaveBadge" style="font-size:9.5px;padding:1px 6px;">FIDO2 ✓</span>
+                  </div>
+                  <select id="fixEnclaveSelect" class="text-input" style="height:26px;font-size:11px;" title="Hardware Key Attestation Provider">
+                    <option value="fido2_yubikey">FIDO2 / YubiKey 5C Bio</option>
+                    <option value="tpm2_win_hello">Windows Hello TPM 2.0</option>
+                    <option value="macos_secure_enclave">macOS Secure Enclave</option>
+                  </select>
+                  <div class="paper-ticket-grid">
+                    <select id="fixSideSelect" class="text-input" style="height:25px;font-size:11px;" title="FIX Tag 54 Order Side">
+                      <option value="buy">Buy / Long</option>
+                      <option value="sell">Sell / Short</option>
+                    </select>
+                    <input type="number" step="50" min="1" id="fixQtyInput" class="text-input mono" style="height:25px;font-size:11px;" value="500" title="FIX Tag 38 OrderQty" placeholder="Qty" />
+                  </div>
+                  <div class="paper-ticket-grid">
+                    <input type="text" id="fixSenderInput" class="text-input mono" style="height:25px;font-size:10.5px;" value="CANDEL_PROP_01" title="FIX Tag 49 SenderCompID" placeholder="SenderCompID" />
+                    <input type="text" id="fixTargetInput" class="text-input mono" style="height:25px;font-size:10.5px;" value="PRIME_ECN_NY4" title="FIX Tag 56 TargetCompID" placeholder="TargetCompID" />
+                  </div>
+                  <select id="fixCrossSelect" class="text-input" style="height:25px;font-size:11px;" title="Prop-Desk Internal Multi-Pod Midpoint Crossing">
+                    <option value="true">Internal Pod Cross: ON</option>
+                    <option value="false">Direct ECN Only: OFF</option>
+                  </select>
+                  <button type="button" class="tb-btn is-expressive" id="runFixGatewayBtn" style="width:100%;height:26px;font-size:11px;">Attest &amp; Route FIX 4.4</button>
+                  <button type="button" class="tb-btn" id="copyFixWireBtn" style="width:100%;height:25px;background:rgba(180,197,255,0.13);color:var(--accent-pill);border:1px solid rgba(180,197,255,0.28);font-size:10.8px;" title="Copy Raw SOH/Pipe FIX 4.4 Session Frames to Clipboard">Copy Raw FIX 4.4 Wire</button>
+                </div>
+
+                <div class="tester-layout" style="padding:7px 11px;gap:6px;overflow:hidden;">
+                  <div class="kpi-strip" style="grid-template-columns:repeat(6,minmax(0,1fr));">
+                    <div class="kpi-card"><div class="kpi-lbl">FIX 4.4 Session</div><div class="kpi-val mono" id="fkpiSession" style="font-size:11.3px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Enclave Signature</div><div class="kpi-val mono" id="fkpiEnclave" style="font-size:11.3px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Firm Gross / Net</div><div class="kpi-val mono" id="fkpiExposure" style="font-size:11.3px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Firm 99% VaR / CVaR</div><div class="kpi-val mono" id="fkpiVarCvar" style="font-size:11.3px;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">Internal Pod Cross</div><div class="kpi-val mono" id="fkpiPodCross" style="font-size:11.3px;color:#14b897;">—</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl">QUIC Mesh &amp; Wire</div><div class="kpi-val mono" id="fkpiQuicWire" style="font-size:11.3px;color:#b4c5ff;">—</div></div>
+                  </div>
+
+                  <div class="fix-stage-grid">
+                    <div class="data-table-wrap" style="min-height:0;">
+                      <table class="data-table">
+                        <thead>
+                          <tr><th>Pod</th><th>Net Qty</th><th>Gross $</th><th>PnL</th><th>99% VaR</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="fixPodsTableBody">
+                          <tr><td colspan="6" style="text-align:center;color:var(--text-tertiary);padding:14px;">Click "Attest &amp; Route FIX 4.4" to evaluate multi-pod CRO netting &amp; VaR limits.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="data-table-wrap" style="min-height:0;">
+                      <table class="data-table">
+                        <thead>
+                          <tr><th>Seq</th><th>MsgType</th><th>FIX 4.4 Tag=Value Frame</th><th>Tag10</th><th>µs</th></tr>
+                        </thead>
+                        <tbody id="fixBlotterTableBody">
+                          <tr><td colspan="5" style="text-align:center;color:var(--text-tertiary);padding:14px;">FIX 4.4 Logon (35=A), NewOrderSingle (35=D) &amp; ExecutionReport (35=8) wire blotter.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Multi-Asset Market Screener -->
+            <div class="dock-pane" id="dock-screener">
+              <div class="tester-layout">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:5px;" id="screenerRuleBtns">
+                    <button class="tb-btn is-expressive" data-rule="breakout">60-Bar Breakout</button>
+                    <button class="tb-btn" data-rule="squeeze_expansion">Bollinger Squeeze</button>
+                    <button class="tb-btn" data-rule="trend_pullback">EMA 20 Pullback</button>
+                    <button class="tb-btn" data-rule="oversold_reversal">Oversold RSI</button>
+                    <button class="tb-btn" data-rule="high_momentum">Strong Trend</button>
+                  </div>
+                  <span style="font-size:11px;color:var(--text-tertiary);" id="screenerSummary">Scans live Stocks, ETFs & Crypto</span>
+                </div>
+                <div class="data-table-wrap" style="flex:1 1 auto;">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Instrument</th><th>Last Price</th><th>Signal Score</th><th>Setup Rationale</th></tr>
+                    </thead>
+                    <tbody id="screenerTableBody">
+                      <tr><td colspan="4" style="text-align:center;color:var(--text-tertiary);padding:18px;">Select a scan rule above to screen your multi-asset universe.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Multi-Condition Expression, Drawing-Intersection & Webhook Alerts -->
+            <div class="dock-pane" id="dock-alerts">
+              <div class="tester-layout">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <select id="alertCondSelect" class="text-input" style="max-width:136px;height:28px;font-size:11.5px;">
+                    <option value="above">Crossing Up ≥</option>
+                    <option value="below">Crossing Down ≤</option>
+                  </select>
+                  <select id="alertDrawingSelect" class="text-input" style="max-width:170px;height:28px;font-size:11.5px;" title="Trigger on Static Price or On-Chart Trendline / Ray / Pitchfork">
+                    <option value="">Target: Static Price</option>
+                  </select>
+                  <input type="number" step="any" id="alertPriceInput" class="text-input mono" style="max-width:112px;height:28px;font-size:11.5px;" placeholder="Price" />
+                  <select id="alertFilterSelect" class="text-input" style="max-width:158px;height:28px;font-size:11.5px;" title="Multi-Condition Technical Filter">
+                    <option value="none">Filter: Any Regime</option>
+                    <option value="rsi_lt_35">AND RSI(14) &lt; 35</option>
+                    <option value="rsi_gt_68">AND RSI(14) &gt; 68</option>
+                    <option value="vol_spike_1_5x">AND Vol ≥ 1.5× Avg</option>
+                  </select>
+                  <input type="text" id="alertWebhookInput" class="text-input mono" style="max-width:185px;height:28px;font-size:11px;" placeholder="Webhook URL (Discord/Bot)" />
+                  <input type="text" id="alertNoteInput" class="text-input" style="max-width:140px;height:28px;font-size:11.5px;" placeholder="Note" />
+                  <button class="tb-btn is-expressive" id="createAlertSubmitBtn" style="height:28px;">Create Alert</button>
+                </div>
+                <div class="data-table-wrap" style="flex:1 1 auto;">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Symbol</th><th>Trigger Expression</th><th>Target</th><th>Status</th><th>Delivery / Note</th><th></th></tr>
+                    </thead>
+                    <tbody id="alertsTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR ISLAND: Watchlist | AI Copilot | Council (4) | Object Tree -->
+      <aside class="island sidebar-island" id="rightSidebar">
+        <div class="sidebar-header">
+          <div class="seg-control" id="sidebarTabs">
+            <button class="seg-btn is-active" data-side="watchlist">Markets</button>
+            <button class="seg-btn" data-side="dom">DOM</button>
+            <button class="seg-btn" data-side="copilot">AI</button>
+            <button class="seg-btn" data-side="council">Council</button>
+            <button class="seg-btn" data-side="objects">Objects</button>
+          </div>
+        </div>
+
+        <!-- PANE 1: Multi-Asset Watchlist + TradingView Symbol Key Stats -->
+        <div class="sidebar-pane is-active" id="side-watchlist">
+          <div class="wl-controls">
+            <div class="seg-control compact" id="assetFilterTabs">
+              <button class="seg-btn is-active expressive" data-filter="ALL">All</button>
+              <button class="seg-btn" data-filter="STOCK">Stocks</button>
+              <button class="seg-btn" data-filter="ETF">ETFs</button>
+              <button class="seg-btn" data-filter="CRYPTO">Crypto</button>
+            </div>
+            <div class="input-row">
+              <input type="text" id="wlFilterInput" class="text-input" placeholder="Filter or add ticker (ASML, SPY, SOLUSDT)..." />
+              <button class="tb-btn" id="wlAddBtn" style="background:var(--fill);height:30px;">Add</button>
+            </div>
+          </div>
+
+          <div class="wl-list" id="watchlistContainer"></div>
+
+          <!-- Symbol Details & Key Technical Stats -->
+          <div class="keystats-card">
+            <div class="ks-top">
+              <div>
+                <div style="font-weight:600;font-size:12.5px;" id="ksTitle">NVDA · NVIDIA Corp.</div>
+                <div style="font-size:10.5px;color:var(--text-tertiary);" id="ksRegime">Regime: Balanced</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="ks-price mono" id="ksPrice">—</div>
+                <div class="mono" style="font-size:11px;" id="ksChange">—</div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-tertiary);margin-bottom:3px;" class="mono">
+                <span id="ksLow">L —</span>
+                <span>Session Range</span>
+                <span id="ksHigh">H —</span>
+              </div>
+              <div class="ks-range-bar">
+                <div class="ks-range-fill" id="ksRangeFill" style="left:0%;right:0%;"></div>
+                <div class="ks-range-dot" id="ksRangeDot" style="left:50%;"></div>
+              </div>
+            </div>
+            <div class="ks-grid mono">
+              <div class="ks-row"><span>VWAP (D)</span><span id="ksVwap">—</span></div>
+              <div class="ks-row"><span>RSI (14)</span><span id="ksRsi">—</span></div>
+              <div class="ks-row"><span>ATR (14)</span><span id="ksAtr">—</span></div>
+              <div class="ks-row"><span>ADX (14)</span><span id="ksAdx">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 2: Conversational Chart-Native AI Copilot -->
+        <div class="sidebar-pane" id="side-copilot">
+          <div class="ai-layers-bar">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.04em;">AI Chart Layers</span>
+              <span id="aiEngineBadge" style="font-size:10.5px;color:var(--accent-pill);cursor:pointer;">Quant Engine · Configure BYOK</span>
+            </div>
+            <div class="layer-toggle-row">
+              <span>AI: Structure (Fibs & Channels)</span>
+              <button class="ma-switch is-on" data-layer="AI: Structure"><span class="ma-switch-thumb"></span></button>
+            </div>
+            <div class="layer-toggle-row">
+              <span>AI: Liquidity (Order Blocks & AVWAP)</span>
+              <button class="ma-switch is-on" data-layer="AI: Liquidity"><span class="ma-switch-thumb"></span></button>
+            </div>
+            <div class="layer-toggle-row">
+              <span>AI: Scenarios (Long / Short R:R)</span>
+              <button class="ma-switch is-on" data-layer="AI: Scenarios"><span class="ma-switch-thumb"></span></button>
+            </div>
+          </div>
+
+          <div class="ai-feed" id="copilotFeed"></div>
+
+          <div class="ai-composer">
+            <div class="inline-ai-chips">
+              <button class="ai-chip" data-side-prompt="Map key order blocks and VWAP levels">Order Blocks</button>
+              <button class="ai-chip" data-side-prompt="Anchor VWAP to swing low">AVWAP</button>
+              <button class="ai-chip" data-side-prompt="Plot swing Fibonacci retracement">Fib</button>
+              <button class="ai-chip" data-side-prompt="Plan a 2.5R Long setup">Long R:R</button>
+            </div>
+            <div class="input-row">
+              <input type="text" id="copilotInput" class="text-input" placeholder="Ask about structure, levels, setups..." />
+              <button class="tb-btn is-expressive" id="copilotSendBtn" style="height:30px;">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 3: 4-Agent Parallel Market Council -->
+        <div class="sidebar-pane" id="side-council">
+          <div style="padding:10px;border-bottom:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:7px;">
+            <div style="font-size:11.5px;color:var(--text-secondary);">
+              Convenes 4 independent agents (<b>Structure</b>, <b>Orderflow</b>, <b>Macro Volatility</b>, and <b>Devil's Advocate</b>) on live OHLCV, drawings & Vision PNG.
+            </div>
+            <button class="tb-btn is-expressive" id="conveneCouncilBtn" style="width:100%;height:32px;">Convene 4-Agent Market Council</button>
+          </div>
+          <div class="ai-feed" id="councilFeed">
+            <div style="padding:20px 10px;text-align:center;color:var(--text-tertiary);font-size:12px;">
+              Click above to run a multi-agent thesis & risk check on the active symbol.
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 1.5: Interactive L2 Orderbook & DOM Execution Ladder -->
+        <div class="sidebar-pane" id="side-dom">
+          <div class="dom-header-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:600;" id="domHeaderTitle">L2 DOM · NVDA</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span id="domSourceBadge" class="symbol-badge stock">L2 DEPTH</span>
+                <button class="tb-btn" id="domRefreshBtn" style="height:22px;font-size:10.5px;padding:0 7px;background:var(--fill);">Sync</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-secondary);" class="mono">
+              <span id="domBidPctLbl" style="color:var(--tv-up-bright);">Bid 50%</span>
+              <span id="domSpreadLbl">Spread —</span>
+              <span id="domAskPctLbl" style="color:var(--tv-down-bright);">Ask 50%</span>
+            </div>
+            <div class="dom-imbalance-track">
+              <div class="dom-imbalance-bid" id="domImbalanceBar" style="width:50%;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--text-tertiary);">
+              <span>Click Bid = Buy Limit · Click Ask = Sell Limit</span>
+              <span class="mono" id="domMicroPriceLbl">Micro —</span>
+            </div>
+            <div class="dom-tape-notes" id="domTapeNotes"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 78px 1fr;padding:4px 12px;font-size:10px;color:var(--text-tertiary);border-bottom:1px solid var(--border-subtle);" class="mono">
+            <span style="text-align:right;">BID SIZE</span>
+            <span style="text-align:center;">PRICE</span>
+            <span>ASK SIZE</span>
+          </div>
+          <div class="dom-ladder-wrap mono" id="domLadderList"></div>
+        </div>
+
+        <!-- PANE 4: TradingView Object Tree & Disk Workspace Manager -->
+        <div class="sidebar-pane" id="side-objects">
+          <div style="padding:9px 10px;border-bottom:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:11.5px;font-weight:600;" id="objTreeHeader">Object Tree · NVDA</span>
+            <span style="font-size:10.5px;color:var(--tv-up-bright);">● Disk Auto-Save</span>
+          </div>
+          <div class="obj-tree-list" id="objectTreeList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING GLASS MENUS (Chart Type, Multi-Chart Layout & Context Menu)
+       ====================================================================== -->
+  <div class="glass-menu" id="chartTypeMenu">
+    <button class="menu-item is-selected" data-ctype="candles"><span class="menu-item-left">Candles</span></button>
+    <button class="menu-item" data-ctype="hollow_candles"><span class="menu-item-left">Hollow Candles</span></button>
+    <button class="menu-item" data-ctype="bars_ohlc"><span class="menu-item-left">Bars (OHLC)</span></button>
+    <button class="menu-item" data-ctype="heikin_ashi"><span class="menu-item-left">Heikin Ashi</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-ctype="line"><span class="menu-item-left">Line</span></button>
+    <button class="menu-item" data-ctype="step_line"><span class="menu-item-left">Step Line</span></button>
+    <button class="menu-item" data-ctype="area"><span class="menu-item-left">Area</span></button>
+    <button class="menu-item" data-ctype="baseline"><span class="menu-item-left">Baseline</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-ctype="footprint"><span class="menu-item-left">Footprint (Bid × Ask + CVD)</span></button>
+    <button class="menu-item" data-ctype="tpo"><span class="menu-item-left">TPO Market Profile (A–Z)</span></button>
+    <button class="menu-item" data-ctype="renko"><span class="menu-item-left">Renko (ATR)</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-ctype="volume_bars"><span class="menu-item-left">Volume Bars (Info-Driven)</span></button>
+    <button class="menu-item" data-ctype="dollar_bars"><span class="menu-item-left">Dollar-Notional Bars</span></button>
+    <button class="menu-item" data-ctype="tick_imbalance"><span class="menu-item-left">Tick-Imbalance Bars + VPIN</span></button>
+  </div>
+
+  <div class="glass-menu" id="advToolsMenu">
+    <button class="menu-item" data-adv-tool="andrews_pitchfork"><span class="menu-item-left">Andrews Pitchfork (3-Pt)</span></button>
+    <button class="menu-item" data-adv-tool="schiff_pitchfork"><span class="menu-item-left">Schiff Pitchfork (3-Pt)</span></button>
+    <button class="menu-item" data-adv-tool="modified_schiff_pitchfork"><span class="menu-item-left">Modified Schiff Pitchfork</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-adv-tool="fib_extension"><span class="menu-item-left">Trend-Based Fib Extension (3-Pt)</span></button>
+    <button class="menu-item" data-adv-tool="fib_time_zone"><span class="menu-item-left">Fib Time Zones (1..55)</span></button>
+    <button class="menu-item" data-adv-tool="fib_fan"><span class="menu-item-left">Fib Speed Resistance Fan</span></button>
+    <button class="menu-item" data-adv-tool="gann_box"><span class="menu-item-left">Gann Box &amp; Grid</span></button>
+    <button class="menu-item" data-adv-tool="gann_fan"><span class="menu-item-left">Gann Fan (1×8 .. 8×1)</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-adv-tool="harmonic_xabcd"><span class="menu-item-left">XABCD Harmonic Pattern (5-Pt)</span></button>
+    <button class="menu-item" data-adv-tool="elliott_impulse"><span class="menu-item-left">Elliott Impulse Wave (0–5)</span></button>
+    <button class="menu-item" data-adv-tool="elliott_correction"><span class="menu-item-left">Elliott A-B-C Correction</span></button>
+  </div>
+
+  <div class="glass-menu" id="layoutMenu">
+    <button class="menu-item is-selected" data-layout="1x1"><span class="menu-item-left">1×1 Single Chart</span></button>
+    <button class="menu-item" data-layout="2x1"><span class="menu-item-left">2×1 Dual Split (Multi-Timeframe)</span></button>
+    <button class="menu-item" data-layout="2x2"><span class="menu-item-left">2×2 Quad Desk</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" id="toggleSyncSymbolBtn"><span class="menu-item-left">✓ Sync Symbol Across Panes</span></button>
+    <button class="menu-item" id="toggleSyncCrosshairBtn"><span class="menu-item-left">✓ Sync Crosshair Timestamp</span></button>
+  </div>
+
+  <div class="glass-menu" id="chartContextMenu"></div>
+
+  <!-- ======================================================================
+       MODALS (Symbol Search Ctrl+K | Indicators fx | AI Settings | Updater)
+       ====================================================================== -->
+  <!-- 1. Symbol Search & Compare Modal -->
+  <div class="modal-backdrop" id="symbolModal">
+    <div class="glass-dialog">
+      <div class="dialog-header">
+        <span class="dialog-title" id="symbolModalTitle">Symbol Search</span>
+        <button class="tb-btn icon-only" data-close-modal="symbolModal">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="input-row">
+          <input type="text" id="symbolModalInput" class="text-input" style="height:34px;font-size:13px;" placeholder="Search ticker or type any Yahoo/Binance symbol (e.g. NVDA, ASML, SPY, BTCUSDT)..." />
+          <button class="tb-btn is-expressive" id="symbolModalGoBtn" style="height:34px;">Load</button>
+        </div>
+        <div class="seg-control compact" id="symbolModalTabs">
+          <button class="seg-btn is-active expressive" data-mfilter="ALL">All</button>
+          <button class="seg-btn" data-mfilter="STOCK">Stocks</button>
+          <button class="seg-btn" data-mfilter="ETF">ETFs</button>
+          <button class="seg-btn" data-mfilter="CRYPTO">Crypto</button>
+        </div>
+        <div class="catalog-list" id="symbolModalList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Indicators (fx) Search & Configuration Modal -->
+  <div class="modal-backdrop" id="indicatorsModal">
+    <div class="glass-dialog">
+      <div class="dialog-header">
+        <span class="dialog-title">Indicators, Metrics & Oscillators</span>
+        <button class="tb-btn icon-only" data-close-modal="indicatorsModal">✕</button>
+      </div>
+      <div class="dialog-body">
+        <input type="text" id="indSearchInput" class="text-input" style="height:34px;" placeholder="Search indicators (EMA, SMA, Bollinger Bands, Session VWAP, Supertrend, RSI, MACD...)" />
+        <div class="catalog-list" id="indCatalogList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Indicator Parameter Settings Modal -->
+  <div class="modal-backdrop" id="indConfigModal">
+    <div class="glass-dialog" style="width:380px;">
+      <div class="dialog-header">
+        <span class="dialog-title" id="indConfigTitle">Indicator Settings</span>
+        <button class="tb-btn icon-only" data-close-modal="indConfigModal">✕</button>
+      </div>
+      <div class="dialog-body" id="indConfigBody"></div>
+    </div>
+  </div>
+
+  <!-- 4. UNIFIED 6-TAB SETTINGS CENTER: API KEY VAULT, ACCOUNTS, MAILCOW, RISK & PREFS -->
+  <div class="modal-backdrop" id="aiSettingsModal">
+    <div class="glass-dialog settings-dialog">
+      <div class="dialog-header" style="padding:11px 16px;">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span class="dialog-title">Candel Settings, Accounts &amp; API Key Vault</span>
+          <span class="wasm-badge" id="settingsVaultCountBadge">0 Keys Active</span>
+        </div>
+        <button class="tb-btn icon-only" data-close-modal="aiSettingsModal">✕</button>
+      </div>
+
+      <div class="settings-shell">
+        <!-- LEFT NAVIGATION RAIL -->
+        <nav class="settings-nav">
+          <div class="settings-user-card" id="settingsNavAccountCard">
+            <span class="settings-avatar" id="settingsNavAvatar">G</span>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="settingsNavName">Local Guest Desk</div>
+              <div style="font-size:10.5px;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="settingsNavStatus">Click to sign in / verify</div>
+            </div>
+          </div>
+
+          <button class="settings-nav-btn is-active" data-stab="api-keys">
+            <span>🔑 API Key Vault</span>
+            <span style="font-size:10.5px;opacity:0.75;" class="mono" id="navKeysBadge">13</span>
+          </button>
+          <button class="settings-nav-btn" data-stab="account">
+            <span>👤 Account &amp; Sync</span>
+            <span style="font-size:10px;opacity:0.8;" id="navAcctBadge">OTP</span>
+          </button>
+          <button class="settings-nav-btn" data-stab="mailcow">
+            <span>✉️ Mailcow &amp; SMTP</span>
+            <span style="font-size:10px;opacity:0.8;" id="navMailcowBadge">SMTP</span>
+          </button>
+          <button class="settings-nav-btn" data-stab="risk">
+            <span>🛡️ Risk Guardrails</span>
+            <span style="font-size:10px;opacity:0.8;" id="navRiskBadge">ON</span>
+          </button>
+          <button class="settings-nav-btn" data-stab="appearance">
+            <span>🎨 Chart &amp; Hotkeys</span>
+          </button>
+          <button class="settings-nav-btn" data-stab="about">
+            <span>⚡ Updates &amp; System</span>
+          </button>
+        </nav>
+
+        <!-- RIGHT TAB CONTENT AREA -->
+        <div class="settings-content">
+          <!-- TAB 1: PRO MULTI-SERVICE API KEY VAULT -->
+          <div class="settings-tab-pane is-active" id="stab-api-keys">
+            <div>
+              <div class="settings-sec-title">API Key Vault — AI Providers &amp; Live Brokers</div>
+              <div class="settings-sec-sub">
+                All credentials stay strictly on your machine inside an atomic <code>0600</code> local vault (<code>vault_v1.json</code>). Every card validates key prefixes immediately and lets you test live latency &amp; model/account access in one click.
+              </div>
+            </div>
+
+            <div class="vault-banner">
+              <div style="display:flex;flex-direction:column;gap:3px;flex:1;">
+                <span style="font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.04em;">Active Chart AI Engine (Ctrl+J Copilot &amp; 4-Agent Council)</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <select id="aiProviderSelect" class="text-input" style="height:30px;max-width:340px;">
+                    <option value="offline">Built-In Rust Quant Engine (Offline / Zero API Key)</option>
+                    <option value="openai">OpenAI (GPT-4o / o3-mini)</option>
+                    <option value="anthropic">Anthropic (Claude Sonnet / Opus)</option>
+                    <option value="gemini">Google Gemini (2.5 Pro / Flash)</option>
+                    <option value="openrouter">OpenRouter (300+ Models)</option>
+                    <option value="openai_compat">OpenAI-Compatible (vLLM / llama.cpp / :8000/v1)</option>
+                    <option value="ollama">Ollama Local Daemon (:11434)</option>
+                  </select>
+                  <button class="tb-btn is-expressive" id="saveActiveEngineBtn" style="height:30px;">Apply Engine</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11.5px;color:var(--text-secondary);">Live Canvas PNG Vision</span>
+                <button class="ma-switch is-on" id="aiVisionSwitch"><span class="ma-switch-thumb"></span></button>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div class="seg-control compact" id="vaultCategoryTabs" style="width:360px;">
+                <button class="seg-btn is-active expressive" data-vcat="ALL">All Services (13)</button>
+                <button class="seg-btn" data-vcat="ai_provider">AI Models (6)</button>
+                <button class="seg-btn" data-vcat="broker_exchange">Live Brokers (7)</button>
+              </div>
+              <span style="font-size:11px;color:var(--text-tertiary);">Masked after save · Never transmitted to candel.app</span>
+            </div>
+
+            <datalist id="discoveredModelsList"></datalist>
+            <div class="vault-grid" id="vaultCardsContainer"></div>
+          </div>
+
+          <!-- TAB 2: CANDEL ACCOUNT & MAILCOW 6-DIGIT VERIFICATION -->
+          <div class="settings-tab-pane" id="stab-account">
+            <div>
+              <div class="settings-sec-title">Candel Account &amp; Workspace Sync</div>
+              <div class="settings-sec-sub">
+                Create a verified Candel account using 6-digit Mailcow email verification, or run completely offline. Self-hosters can point Sync URL to their own <code>candel-daemon</code> + Mailcow stack.
+              </div>
+            </div>
+            <div id="accountViewContainer"></div>
+
+            <!-- PHASE 6 (v3.0): XCHACHA20-POLY1305 E2EE CRDT SYNC & MOBILE COMPANION -->
+            <div class="vault-card" id="e2eeSyncCard" style="margin-top:6px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:7px;">
+                    <span>🔒 End-to-End Encrypted CRDT Workspace Sync</span>
+                    <span class="sha-badge">XChaCha20-Poly1305</span>
+                  </div>
+                  <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">
+                    Zero-knowledge <code>LWW-Element-Map</code> CRDT replicates drawings, custom watchlists, alerts &amp; kill-switch state. Relay sees only blinded channel IDs &amp; authenticated ciphertext.
+                  </div>
+                </div>
+                <button class="tb-btn" id="openMobileCompanionBtn" type="button" style="height:28px;background:rgba(20,184,151,0.14);color:#5eead4;border:1px solid rgba(20,184,151,0.3);">
+                  📱 Mobile Companion &amp; Kill-Switch
+                </button>
+              </div>
+
+              <div class="sync-telemetry-strip mono">
+                <span>Channel: <b id="syncChannelReadout" style="color:var(--accent-pill);">ch_local_vault</b></span>
+                <span>KDF: <b>PBKDF2-SHA256 (100k)</b></span>
+                <span id="syncStatsReadout">Lamport L1 · 0 Drawings · Armed</span>
+              </div>
+
+              <div class="settings-grid-2">
+                <div class="field-group">
+                  <label class="field-lbl">Client-Only E2EE Sync Passphrase (Never leaves device)</label>
+                  <input type="password" id="syncPassphraseInput" class="text-input mono" placeholder="Enter shared high-entropy sync passphrase..." />
+                </div>
+                <div class="field-group">
+                  <label class="field-lbl">Blinded Relay URL (Optional candel-daemon, blank = local)</label>
+                  <input type="text" id="syncRelayUrlInput" class="text-input mono" placeholder="http://127.0.0.1:8787 or https://sync.yourdomain.com" />
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;">
+                <span id="syncActionStatus" class="mono" style="font-size:11px;color:var(--text-tertiary);">Ready for conflict-free E2EE push / pull merge.</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="tb-btn" id="syncPullBtn" type="button" style="height:29px;background:var(--fill);">↓ Pull &amp; CRDT Merge</button>
+                  <button class="tb-btn is-expressive" id="syncPushBtn" type="button" style="height:29px;padding:0 13px;">↑ Seal &amp; Push E2EE</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: MAILCOW SMTP & REST API CONFIGURATION -->
+          <div class="settings-tab-pane" id="stab-mailcow">
+            <div>
+              <div class="settings-sec-title">Mailcow Mailserver Integration (SMTPS / STARTTLS + API)</div>
+              <div class="settings-sec-sub">
+                Connect your Mailcow Postfix submission endpoint (<code>465</code> implicit TLS or <code>587</code> STARTTLS) so Candel dispatches branded 6-digit account verification OTP emails directly from your domain.
+              </div>
+            </div>
+
+            <div class="vault-card">
+              <div class="layer-toggle-row">
+                <span style="font-weight:600;">Enable Live Mailcow Verification Email Delivery</span>
+                <button class="ma-switch" id="mcEnabledSwitch"><span class="ma-switch-thumb"></span></button>
+              </div>
+
+              <div class="settings-grid-2">
+                <div class="field-group">
+                  <label class="field-lbl">Mailcow Hostname (e.g. mail.candel.app)</label>
+                  <input type="text" id="mcHostInput" class="text-input mono" placeholder="mail.yourdomain.com" />
+                </div>
+                <div style="display:grid;grid-template-columns:96px 1fr;gap:8px;">
+                  <div class="field-group">
+                    <label class="field-lbl">SMTP Port</label>
+                    <input type="number" id="mcPortInput" class="text-input mono" value="465" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-lbl">Encryption Mode</label>
+                    <select id="mcTlsSelect" class="text-input">
+                      <option value="implicit_tls">Implicit TLS (:465 SMTPS)</option>
+                      <option value="start_tls">STARTTLS (:587 Submission)</option>
+                      <option value="plain">Plain Relay (Local/LAN Test)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-grid-2">
+                <div class="field-group">
+                  <label class="field-lbl">Sender Name</label>
+                  <input type="text" id="mcFromNameInput" class="text-input" value="Candel Security" />
+                </div>
+                <div class="field-group">
+                  <label class="field-lbl">From Email Address (Mailcow Mailbox / Alias)</label>
+                  <input type="email" id="mcFromEmailInput" class="text-input mono" placeholder="noreply@yourdomain.com" />
+                </div>
+              </div>
+
+              <div class="settings-grid-2">
+                <div class="field-group">
+                  <label class="field-lbl">Mailcow Mailbox Username</label>
+                  <input type="text" id="mcUserInput" class="text-input mono" placeholder="noreply@yourdomain.com" />
+                </div>
+                <div class="field-group">
+                  <label class="field-lbl">Mailcow Mailbox / App Password</label>
+                  <input type="password" id="mcPassInput" class="text-input mono" placeholder="Leave blank to keep saved password" />
+                </div>
+              </div>
+
+              <div class="settings-grid-2">
+                <div class="field-group">
+                  <label class="field-lbl">Mailcow Web URL (Optional for REST Health Check)</label>
+                  <input type="text" id="mcApiUrlInput" class="text-input mono" placeholder="https://mail.yourdomain.com" />
+                </div>
+                <div class="field-group">
+                  <label class="field-lbl">Mailcow Read-Only X-API-Key (Optional)</label>
+                  <input type="password" id="mcApiKeyInput" class="text-input mono" placeholder="Leave blank to keep saved X-API-Key" />
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:6px;flex:1;">
+                  <input type="email" id="mcTestRecipientInput" class="text-input mono" style="max-width:230px;" placeholder="Test recipient email (optional)" />
+                  <button class="tb-btn" id="mcTestBtn" style="height:30px;background:var(--fill);">Test Handshake &amp; Send OTP</button>
+                </div>
+                <button class="tb-btn is-expressive" id="mcSaveBtn" style="height:30px;padding:0 14px;">Save Mailcow Config</button>
+              </div>
+              <div id="mcStatusReadout" class="mono" style="font-size:11px;color:var(--text-secondary);display:none;padding:8px 10px;border-radius:8px;background:var(--fill);"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: HARD-CODED RUST RISK ENGINE GUARDRAILS (PHASE 3 v1.6) -->
+          <div class="settings-tab-pane" id="stab-risk">
+            <div>
+              <div class="settings-sec-title">Unbypassable Rust Prop-Desk Risk Guardrails</div>
+              <div class="settings-sec-sub">
+                Enforced deterministically inside Rust before any Paper, DOM, or Live Broker order executes — preventing oversize risk, missing stop-losses, or daily drawdown tilt.
+              </div>
+            </div>
+
+            <div class="vault-banner">
+              <div>
+                <div style="font-size:12px;font-weight:600;" id="riskStatusBannerTitle">Risk Gatekeeper: ARMED</div>
+                <div style="font-size:11px;color:var(--text-secondary);" class="mono" id="riskStatusBannerSub">Daily Drawdown: 0.00% / 4.00% limit</div>
+              </div>
+              <button class="ma-switch is-on" id="riskEnabledSwitch"><span class="ma-switch-thumb"></span></button>
+            </div>
+
+            <div class="vault-card">
+              <div class="layer-toggle-row">
+                <span>Require Stop-Loss on Every Order (Reject unbracketed orders)</span>
+                <button class="ma-switch" id="riskReqSlSwitch"><span class="ma-switch-thumb"></span></button>
+              </div>
+
+              <div class="settings-grid-2">
+                <div class="field-group">
+                  <label class="field-lbl">Max Risk Per Trade (% of Account Equity)</label>
+                  <input type="number" step="0.1" id="riskMaxPerTradeInput" class="text-input mono" value="2.5" />
+                </div>
+                <div class="field-group">
+                  <label class="field-lbl">Daily Max Drawdown Circuit Breaker (%)</label>
+                  <input type="number" step="0.25" id="riskMaxDailyDdInput" class="text-input mono" value="4.0" />
+                </div>
+              </div>
+
+              <div class="settings-grid-2">
+                <div class="field-group">
+                  <label class="field-lbl">Max Concurrent Open Positions</label>
+                  <input type="number" step="1" id="riskMaxPosInput" class="text-input mono" value="8" />
+                </div>
+                <div class="field-group">
+                  <label class="field-lbl">Max Portfolio Notional Leverage (×)</label>
+                  <input type="number" step="0.5" id="riskMaxLevInput" class="text-input mono" value="3.0" />
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap;">
+                <div style="display:flex;gap:6px;">
+                  <button class="tb-btn kill-pill-btn" id="riskTriggerKillBtn" type="button" style="height:31px;padding:0 12px;">⚡ Emergency Flatten All &amp; Lock Desk</button>
+                  <button class="tb-btn" id="riskDisarmKillBtn" type="button" style="height:31px;background:var(--fill);display:none;">Unlock Kill-Switch</button>
+                </div>
+                <button class="tb-btn is-expressive" id="saveRiskConfigBtn" style="height:31px;padding:0 16px;">Save Risk Guardrails</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: CHART, APPEARANCE & KEYBOARD SHORTCUTS -->
+          <div class="settings-tab-pane" id="stab-appearance">
+            <div>
+              <div class="settings-sec-title">Chart Appearance, Overlays &amp; Shortcuts</div>
+              <div class="settings-sec-sub">Customize your MA Music dark/light shell, default institutional layers, and TradingView keyboard workflow.</div>
+            </div>
+
+            <div class="vault-card">
+              <div class="layer-toggle-row">
+                <span>Interface Theme (OLED Pitch-Black Dark / Crisp Daylight)</span>
+                <button class="tb-btn" id="settingsThemeToggleBtn" style="height:28px;background:var(--fill);">Switch Theme</button>
+              </div>
+              <div class="layer-toggle-row">
+                <span>Magnet Mode (Snap drawing anchors to Candle OHLC)</span>
+                <button class="ma-switch" id="settingsMagnetSwitch"><span class="ma-switch-thumb"></span></button>
+              </div>
+              <div class="layer-toggle-row">
+                <span>Options GEX Walls, ±1σ Expected Move Cone &amp; Catalysts</span>
+                <button class="ma-switch" id="settingsGexSwitch"><span class="ma-switch-thumb"></span></button>
+              </div>
+            </div>
+
+            <div class="vault-card">
+              <div style="font-size:12px;font-weight:600;margin-bottom:2px;">Keyboard Shortcuts</div>
+              <div class="settings-grid-2 mono" style="font-size:11px;color:var(--text-secondary);">
+                <div><b>Ctrl + K</b> — Symbol Search</div>
+                <div><b>Ctrl + J</b> — Inline Vision AI Copilot</div>
+                <div><b>Ctrl + ,</b> — Settings &amp; API Key Vault</div>
+                <div><b>/</b> — Indicators &amp; .wasm Catalog</div>
+                <div><b>Alt + T / H / F</b> — Trend / H-Line / Fib</div>
+                <div><b>Alt + A / R</b> — Quick Alert / Reset View</div>
+                <div><b>Ctrl + Z / Y</b> — Atomic CommandBus Undo/Redo</div>
+                <div><b>Shift + Drag</b> — Price &amp; Bar Measure Ruler</div>
+                <div><b>← / → / + / -</b> — Pan &amp; Zoom Chart</div>
+                <div><b>Home / End</b> — Earliest / Latest Bars</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 6: SOFTWARE UPDATES & SYSTEM -->
+          <div class="settings-tab-pane" id="stab-about">
+            <div>
+              <div class="settings-sec-title">Candel Native Shell &amp; Self-Updater</div>
+              <div class="settings-sec-sub">Pure-Rust frameless native desktop application verified against GitHub Releases <code>SHA256SUMS.txt</code>.</div>
+            </div>
+            <div class="vault-card" id="settingsAboutUpdaterBox">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:13.5px;font-weight:700;">Candel Desktop <span class="mono" style="color:var(--accent-pill);" id="aboutVersionText">v6.1.0</span></div>
+                  <div style="font-size:11.5px;color:var(--text-secondary);">GNU AGPL-3.0-or-later · Copyright (C) 2026 MahanYTT</div>
+                </div>
+                <button class="tb-btn is-expressive" id="aboutCheckUpdatesBtn" style="height:30px;">Check for Updates</button>
+              </div>
+              <div id="aboutUpdateStatus" style="font-size:12px;color:var(--text-secondary);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. MA Music Style Software Update Modal -->
+  <div class="modal-backdrop" id="updateModal">
+    <div class="glass-dialog" style="width:420px;">
+      <div class="dialog-header">
+        <span class="dialog-title">Candel Software Update</span>
+        <button class="tb-btn icon-only" data-close-modal="updateModal">✕</button>
+      </div>
+      <div class="dialog-body" id="updateModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 6. Sandboxed WebAssembly (.wasm) Extension Registry Modal -->
+  <div class="modal-backdrop" id="wasmModal">
+    <div class="glass-dialog" style="width:500px;">
+      <div class="dialog-header">
+        <span class="dialog-title">Sandboxed WebAssembly (.wasm) Plugin Host</span>
+        <button class="tb-btn icon-only" data-close-modal="wasmModal">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div style="font-size:12px;color:var(--text-secondary);">
+          Pure-Rust <code>\0asm</code> VM with deterministic per-bar CPU fuel caps and zero filesystem/network ambient authority. Export <code>on_bar(open, high, low, close, volume) -&gt; f64</code> from Rust, C, or Zig.
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <button class="tb-btn" id="wasmReloadBtn" style="height:29px;background:var(--fill);">↻ Hot-Reload Plugins Folder</button>
+          <label class="tb-btn is-expressive" style="height:29px;cursor:pointer;">
+            <span>+ Install .wasm Binary</span>
+            <input type="file" id="wasmUploadInput" accept=".wasm" style="display:none;" />
+          </label>
+        </div>
+        <div class="catalog-list" id="wasmPluginList" style="max-height:260px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. PHASE 6 (v3.0) OPEN QUANT HUB — SHA-256 VERIFIED STRATEGY & TEAR-SHEET REGISTRY -->
+  <div class="modal-backdrop" id="quantHubModal">
+    <div class="glass-dialog" style="width:min(760px, 95vw);max-height:min(650px, 88vh);">
+      <div class="dialog-header">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span class="dialog-title">Open Quant Hub — Strategy &amp; Tear-Sheet Registry</span>
+          <span class="sha-badge">SHA-256 Content-Addressed</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="tb-btn is-expressive" id="toggleHubPublishBtn" type="button" style="height:27px;font-size:11.5px;">+ Publish Active Script</button>
+          <button class="tb-btn icon-only" data-close-modal="quantHubModal">✕</button>
+        </div>
+      </div>
+      <div class="dialog-body" style="gap:10px;">
+        <div id="hubPublishDrawer" class="vault-card" style="display:none;gap:8px;">
+          <div style="font-size:12px;font-weight:600;color:var(--accent-pill);">Sign &amp; Publish Current Studio Script to Open Quant Hub</div>
+          <div class="settings-grid-2">
+            <input type="text" id="hubPubTitleInput" class="text-input" placeholder="Strategy Title (e.g. Regime ATR Breakout v2)" />
+            <input type="text" id="hubPubTagsInput" class="text-input" placeholder="Tags comma-separated (Momentum, Crypto, Equities)" />
+          </div>
+          <input type="text" id="hubPubDescInput" class="text-input" placeholder="Concise institutional thesis & execution notes..." />
+          <div style="display:flex;justify-content:flex-end;gap:6px;">
+            <button class="tb-btn" id="hubPubCancelBtn" type="button" style="height:28px;background:var(--fill);">Cancel</button>
+            <button class="tb-btn is-expressive" id="hubPublishSubmitBtn" type="button" style="height:28px;padding:0 14px;">Compute SHA-256 &amp; Publish</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div class="seg-control compact" id="hubFilterTabs" style="width:390px;">
+            <button class="seg-btn is-active expressive" data-hkind="ALL">All Verified</button>
+            <button class="seg-btn" data-hkind="candel_strategy">Candel DSL</button>
+            <button class="seg-btn" data-hkind="pine_v5_strategy">Pine v5</button>
+            <button class="seg-btn" data-hkind="orderflow_system">Orderflow</button>
+          </div>
+          <input type="text" id="hubSearchInput" class="text-input" style="max-width:250px;height:30px;font-size:12px;" placeholder="Filter packages, tags, authors..." />
+        </div>
+
+        <div class="hub-grid" id="quantHubList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

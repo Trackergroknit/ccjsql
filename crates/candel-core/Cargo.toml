@@ -1,0 +1,19 @@
+[package]
+name = "candel-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Core market data types, drawing catalog, and unified Human-AI ChartCommand bus for Candel."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+uuid = { version = "1.11", default-features = false, features = ["std", "serde"] }
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+uuid.workspace = true
